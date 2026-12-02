@@ -20,17 +20,7 @@ Plutôt que de s'appuyer sur une grammaire descriptive inspirée des langues nat
 ## Contenu du dépôt
 
 * [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les-mots.md) —Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
-
-* [Sons](./sounds) — Extraits sonores de mots et de phrases fictives *(écoutables sur la [page GitHub Pages](https://lucasborboleta.github.io/nuudiri/))*.
-
-  | Type | Extrait audio |
-  | :--- | :--- |
-  | **M1** | <audio controls src="./sounds/Nuudiri--M1-sample.mp3"></audio> |
-  | **M2** | <audio controls src="./sounds/Nuudiri--M2-sample.mp3"></audio> |
-  | **M3** | <audio controls src="./sounds/Nuudiri--M3-sample.mp3"></audio> |
-  | **M4** | <audio controls src="./sounds/Nuudiri--M4-sample.mp3"></audio> |
-  | **Phrases** | <audio controls src="./sounds/Nuudiri--sentences-sample.mp3"></audio> |
-
+* [Sons](./sounds) — Extraits sonores de mots et de phrases fictives
 
 * [Syntaxe](./docs/nuudiri--interpretation-en-graphes-de-sa-syntaxe.md) — Spécification de la syntaxe, de son interprétation en graphes emboîtés (illustrée par des diagrammes Mermaid) et des règles d'horodatage pragmatique.
 
