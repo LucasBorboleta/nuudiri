@@ -19,9 +19,9 @@ Plutôt que de s'appuyer sur une grammaire descriptive inspirée des langues nat
 
 ## Contenu du dépôt
 
-* [Sons](./sounds)— Extraits sonores de mots et de phrases fictives.
+* [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les-mots.md) —Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
 
-* [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les mots.md) —Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
+* [Sons](./sounds)— Extraits sonores de mots et de phrases fictives.
 
 * [Syntaxe](./docs/nuudiri--interpretation-en-graphes-de-sa-syntaxe.md) — Spécification de la syntaxe, de son interprétation en graphes emboîtés (illustrée par des diagrammes Mermaid) et des règles d'horodatage pragmatique.
 
