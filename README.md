@@ -3,7 +3,7 @@
 
 Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique.
 
-Plutôt que de s'appuyer sur une grammaire descriptive inspirée des langues naturelles, le Nuudiri est spécifié comme un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique partagée entre les locuteurs, modélisée par des **graphes de dépendance emboîtés**.
+Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue naturelle, la mise au point de sa grammaire s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique modélisée par des **graphes de dépendance emboîtés**, partagée entre les locuteurs.
 
 <img src="./pictures/Nuudiri-flag.png" width="200" alt="Nuudiri" />
 
@@ -22,7 +22,7 @@ Plutôt que de s'appuyer sur une grammaire descriptive inspirée des langues nat
 * [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les-mots.md) —Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
 * [Sons](./sounds) — Extraits sonores de mots et de phrases fictives
 
-* [Syntaxe](./docs/nuudiri--interpretation-en-graphes-de-sa-syntaxe.md) — Spécification de la syntaxe, de son interprétation en graphes emboîtés (illustrée par des diagrammes Mermaid) et des règles d'horodatage pragmatique.
+* [Syntaxe](./docs/nuudiri--interpretation-en-graphes-de-la-syntaxe.md) — Spécification de la syntaxe, de son interprétation en graphes emboîtés (illustrée par des diagrammes Mermaid) et des règles d'horodatage pragmatique.
 
 ## Statut
 

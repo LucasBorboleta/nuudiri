@@ -2,10 +2,10 @@
 
 ## Introduction
 
-Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.
+Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
 
 ### Principes directeurs
-* **Auto-ségrégation lexicale :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un document dédié) garantissent l'isolation automatique des mots dans le flux sonore.
+* **Auto-ségrégation lexicale :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un [document dédié](./nuudiri--une-morphologie-isolant-automatiquement-les-mots.md)) garantissent l'isolation automatique des mots dans le flux sonore.
 * **Invariabilité morphologique :** Les lexèmes sont strictement invariables ; toute relation grammaticale est portée par la structure.
 * **Non-ambiguïté syntaxique et sémantique :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
 * **Arguments implicites résolus :** L'omission d'arguments est permise sans ambiguïté grâce à la gestion explicite de contextes. Ce principe reproduit l'économie d'effort des locuteurs tout en leur offrant des leviers d'attention et d'emphase.
@@ -50,7 +50,7 @@ Ce modèle de temps discret induit un **ordre total** sur les étapes de constru
 
 *(Note graphique : dans les diagrammes ci-dessous, les horodatages pragmatiques `@t_k` sont omis sur les cas élémentaires 1 et 2 pour la lisibilité, puis illustrés sur les cas contextuels 3 et 4).*
 
-C'est une excellente idée : cela rend immédiatement concret le rôle de l'horodatage pragmatique dès le tout premier exemple. Sur le plan **sémantique** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
+Sur le plan **sémantique** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
 
 Voici la section **Cas 1** réécrite (sans imbrication de blocs de code, pour un copier-coller propre depuis le navigateur). Tu pourras également retirer la note qui indiquait que les horodatages étaient omis sur le Cas 1.
 
