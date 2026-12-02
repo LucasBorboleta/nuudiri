@@ -1,0 +1,257 @@
+# Nuudiri : interprétation en graphes de la syntaxe
+
+## Introduction
+
+Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.
+
+### Principes directeurs
+* **Auto-ségrégation lexicale :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un document dédié) garantissent l'isolation automatique des mots dans le flux sonore.
+* **Invariabilité morphologique :** Les lexèmes sont strictement invariables ; toute relation grammaticale est portée par la structure.
+* **Non-ambiguïté syntaxique et sémantique :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
+* **Arguments implicites résolus :** L'omission d'arguments est permise sans ambiguïté grâce à la gestion explicite de contextes. Ce principe reproduit l'économie d'effort des locuteurs tout en leur offrant des leviers d'attention et d'emphase.
+* **Délimitation explicite des schémas :** Utilisation de particules en préposition (constructeurs), en postposition interne (séparateurs d'arguments `$a`) et en postposition finale (clôtures `$e`).
+* **Limitation de la récursivité :** La syntaxe privilégie des mécanismes linéaires et contextuels pour éviter l'empilement récursif de schémas emboîtés, tout en conservant la capacité de représenter des structures complexes. Il ne s'agit pas de faire parler les locuteurs dans un langage de programmation à la Lisp ! Toutefois, certains emboîtements bien définis et limités sont permis, là encore, pour soutenir un principe d'économie d'effort des locuteurs.
+* **Indépendance vis-à-vis des langues naturelles :** Les choix architecturaux sont guidés par la clarté logique et cognitive plutôt que par le calque des langues existantes — même si l'on retrouvera, par convergence, des mécanismes présents dans certaines langues naturelles.
+
+### Architecture générale : le Tableau Noir et la Machine Virtuelle
+L'interprétation d'un discours en Nuudiri repose sur la synchronisation entre les interlocuteurs de deux espaces :
+1. **Le Tableau Noir (*Blackboard*) :** L'espace de représentation sémantique (analogue à une zone de dessin). Il contient un **univers de graphes emboîtés**, mouvant et en construction permanente.
+2. **Le Contexte d'Exécution (Machine Virtuelle) :** Un ensemble de registres et de pointeurs (thèmes, foyer d'attention, tampons d'attente) qui mémorisent les étapes de construction et permettent de relier les instructions linéaires aux éléments déjà tracés sur le tableau noir.
+
+---
+
+## 1. L'Univers des Graphes Emboîtés (Modèle Sémantique)
+
+Avant de définir le jeu d'instructions (les constructeurs syntaxiques), nous définissons les objets mathématiques qui se dessinent sur le Tableau Noir.
+
+### 1.1. Primitives et inspiration théorique
+Notre guide historique pour cette modélisation — bien que nous nous en écarterons sur plusieurs points d'ingénierie — est la **syntaxe structurale de Lucien Tesnière** (grammaire de dépendance et notion de *stemma*), où le verbe constitue le **nœud régissant** qui commande ses subordonnés. Nous utilisons toutefois la terminologie grammaticale usuelle (**Sujet**, **Verbe**, **Objet**, **Qualificatif**, **Circonstant**) comme étiquettes principales.
+
+L'univers sémantique sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
+* **Nœuds atomiques ($v \in V$) :** Représentent des concepts, des entités ou des prédicats instanciés (ex. : `manger`, `homme`, `pomme`). Chaque instanciation crée un identifiant unique (`n1`, `n2`, etc.), permettant de distinguer deux occurrences d'un même concept ou de pointer plusieurs fois vers la même instance.
+* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `qual`, `when`, etc.). On distingue deux catégories d'arcs :
+  * *Les arcs directs :* posés explicitement par l'acte de parole courant.
+  * *Les arcs de coréférence (ou de résolution) :* déduits par la machine virtuelle lors de la résolution d'un argument implicite, d'une reprise thématique ou d'une anaphore.
+* **Graphes emboîtés ($g \in \mathcal{G}$) :** Un sous-graphe délimité (une « boîte » sur le tableau noir) regroupant un ensemble de nœuds et d'arcs.
+  * *Réification :* Tout graphe $g \in \mathcal{G}$ peut servir de sommet (source ou cible) pour un arc situé à un niveau supérieur, permettant de qualifier ou de situer une relation entière.
+  * *Perméabilité des frontières :* Le mécanisme de mise en boîte autorise aussi bien le **pointage global** de la boîte entière depuis l'extérieur que le **pointage direct d'un nœud interne** à une boîte depuis l'extérieur (coréférence et reprise thématique).
+
+#### Horodatage pragmatique des actes de construction
+Afin de capturer la dynamique pragmatique du discours (progression thématique, ajouts tardifs, focus d'attention et récence), chaque opération élémentaire effectuée sur le Tableau Noir reçoit une **étiquette temporelle discrète** ($t_0, t_1, t_2, \dots \in \mathbb{N}$) correspondant à l'horloge des actes d'énonciation (à ne pas confondre avec le temps grammatical interne à l'énoncé) :
+* **Création d'un nœud ($v@t_k$) :** enregistre l'instant d'introduction du référent dans le discours.
+* **Pose d'un arc direct ou de coréférence ($e@t_k$) :** enregistre l'instant où la relation est assertée ou résolue.
+* **Mise en boîte ($g@t_k$) :** enregistre l'instant où un ensemble d'éléments est encapsulé en un sous-graphe réifié.
+
+Ce modèle de temps discret induit un **ordre total** sur les étapes de construction du graphe, permettant aux interlocuteurs de conserver la trace exacte du cheminement discursif.
+
+---
+
+### 1.2. Validation sur des cas d'école
+
+*(Note graphique : dans les diagrammes ci-dessous, les horodatages pragmatiques `@t_k` sont omis sur les cas élémentaires 1 et 2 pour la lisibilité, puis illustrés sur les cas contextuels 3 et 4).*
+
+C'est une excellente idée : cela rend immédiatement concret le rôle de l'horodatage pragmatique dès le tout premier exemple. Sur le plan **sémantique** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
+
+Voici la section **Cas 1** réécrite (sans imbrication de blocs de code, pour un copier-coller propre depuis le navigateur). Tu pourras également retirer la note qui indiquait que les horodatages étaient omis sur le Cas 1.
+
+---
+
+#### Cas 1 : Le schéma Sujet-Verbe-Objet (`$svo`), ses variantes (`$vso`, `$osv`) et l'horodatage pragmatique
+
+> **Énoncé cible :** « Un homme mange une pomme. »
+
+Le constructeur `$svo` correspond au schéma canonique **Sujet-Verbe-Objet**. Ses variantes `$vso` (Verbe-Sujet-Objet) et `$osv` (Objet-Sujet-Verbe) permettent au locuteur de moduler l'emphase en plaçant respectivement l'action ou le patient en tête d'énoncé.
+
+D'un point de vue **strictement sémantique** (topologie du graphe), ces trois syntaxes construisent la même relation : le **Verbe** (`manger`) est le nœud racine, d'où partent deux arcs vers le **Sujet** (`homme`, *prime actant* chez Tesnière) et l'**Objet** (`pomme`, *second actant*).
+
+En revanche, l'**horodatage pragmatique** (`@t1`, `@t2`, `@t3`, `@t4`) révèle la différence dynamique entre les trois énoncés :
+
+* Chaque mot lexical instancie un nœud à son instant d'énonciation (`@t1`, `@t2`, `@t3`).
+* Un arc ne peut être tracé sur le Tableau Noir que lorsque ses deux extrémités (le verbe régissant et l'argument) existent.
+* La clôture `$e` finalise et encapsule la boîte (`g1 @t4`).
+
+##### 1.1. Forme canonique `$svo` (Sujet $\rightarrow$ Verbe $\rightarrow$ Objet)
+
+* *Syntaxe :* `$svo homme $a manger $a pomme $e`
+* *Chronologie :* `homme` est introduit en premier (`@t1`) et mis en attente. À l'arrivée de `manger` (`@t2`), l'arc `sujet` est aussitôt tracé (`@t2`). À l'arrivée de `pomme` (`@t3`), l'arc `objet` est tracé (`@t3`). La particule `$e` ferme la boîte (`g1 @t4`).
+
+```mermaid
+flowchart TD
+    subgraph g1 [g1 @t4 - Schema svo]
+        n2(n2 manger @t2) -->|sujet @t2| n1(n1 homme @t1)
+        n2 -->|objet @t3| n3(n3 pomme @t3)
+    end
+
+```
+
+##### 1.2. Variante verbale `$vso` (Verbe $\rightarrow$ Sujet $\rightarrow$ Objet)
+
+* *Syntaxe :* `$vso manger $a homme $a pomme $e`
+* *Chronologie :* Le nœud racine `manger` est posé dès `@t1`. Chaque argument est immédiatement rattaché au fil de l'eau sans mise en attente : `homme` à `@t2`, puis `pomme` à `@t3`. La clôture `$e` ferme la boîte (`g1 @t4`).
+
+```mermaid
+flowchart TD
+    subgraph g1 [g1 @t4 - Schema vso]
+        n1(n1 manger @t1) -->|sujet @t2| n2(n2 homme @t2)
+        n1 -->|objet @t3| n3(n3 pomme @t3)
+    end
+
+```
+
+##### 1.3. Variante objectale `$osv` (Objet $\rightarrow$ Sujet $\rightarrow$ Verbe)
+
+* *Syntaxe :* `$osv pomme $a homme $a manger $e`
+* *Chronologie :* L'objet `pomme` (`@t1`) puis le sujet `homme` (`@t2`) sont posés en attente sur le Tableau Noir (effet de mise en relief et de suspens). Ce n'est qu'à l'arrivée du verbe `manger` (`@t3`) que les deux arcs `sujet` et `objet` sont simultanément tracés (`@t3`), avant la fermeture de la boîte (`g1 @t4`).
+
+```mermaid
+flowchart TD
+    subgraph g1 [g1 @t4 - Schema osv]
+        n3(n3 manger @t3) -->|sujet @t3| n2(n2 homme @t2)
+        n3 -->|objet @t3| n1(n1 pomme @t1)
+    end
+
+```
+
+#### Cas 2 : Les chaînes de qualification (`$x`, `$q`) et leur emboîtement dans `$svo`
+
+Ce cas illustre deux mécanismes complémentaires :
+1. **La construction autonome d'une chaîne de qualification (`$x`, `$q`)** et ses règles d'élision des particules.
+2. **L'emboîtement d'une chaîne de qualification** comme argument à l'intérieur d'un schéma prédicatif (`$svo`).
+
+D'un point de vue logique, chaque qualificatif (épithète ou adverbe chez Tesnière) agit comme un **prédicat unaire** dont l'argument est le nœud qualifié : « petit homme » s'interprète comme $\text{petit}(\text{homme})$, et « très grand » comme $\text{très}(\text{grand})$. Conformément à la règle générale du Tableau Noir (**tout arc va de l'opérateur vers son argument**), chaque qualificatif pointe vers l'élément qu'il modifie via l'arc étiqueté **`qual`** (lu « qualifie »).
+
+##### 2.1. Mécanique des chaînes de qualification autonomes
+
+La syntaxe générale d'une chaîne de qualification est :
+`$x <tête> $q <qual_1> <qual_2> ... $q <qual'_1> <qual'_2> ... $e`
+
+Deux règles d'associativité régissent l'interprétation :
+* **Juxtaposition (associativité à droite) :** Dans `grand très`, le dernier terme qualifie le précédent (`très` $\xrightarrow{\text{qual}}$ `grand`), lequel qualifie la tête (`grand` $\xrightarrow{\text{qual}}$ `chapeau`).
+* **Séparateur `$q` (ramification parallèle) :** Chaque occurrence de `$q` rattache une nouvelle branche indépendante directement au nœud tête (`chapeau`).
+
+Pour alléger le discours, la grammaire autorise l'**élision contrôlée** des particules :
+* L'encadrement `$x ... $e` peut être omis (les deux particules sont alors omises ensemble).
+* La première occurrence de `$q` (juste après le nœud tête) peut être omise.
+
+**Exemple A (chaîne simple) :** « un petit homme »
+* *Forme explicite complète :* `$x homme $q petit $e`
+* *Forme abrégée (sans `$x`/`$e` ni premier `$q`) :* `homme petit`
+
+```mermaid
+flowchart TD
+    n1(n1 homme)
+    q1[q1 petit] -.->|qual| n1
+```
+
+**Exemple B (chaîne ramifiée et composée) :** « un très grand chapeau vert clair »
+* *Forme explicite complète :* `$x chapeau $q grand très $q vert clair $e`
+* *Forme abrégée (omission du premier `$q`) :* `$x chapeau grand très $q vert clair $e`
+* *Forme minimale (omission de `$x`, `$e` et du premier `$q`) :* `chapeau grand très $q vert clair`
+
+*(Note : dans cette chaîne, la particule `$q` avant `vert` est obligatoire pour éviter que `vert` ne qualifie `très`).*
+
+```mermaid
+flowchart TD
+    n1(n1 chapeau)
+    q1[q1 grand] -.->|qual| n1
+    q2[q2 très] -.->|qual| q1
+    q3[q3 vert] -.->|qual| n1
+    q4[q4 clair] -.->|qual| q3
+```
+
+##### 2.2. Emboîtement des chaînes de qualification dans le schéma `$svo`
+> **Énoncé cible :** « Un petit homme porte un très grand chapeau vert clair. »
+
+Lorsqu'un argument d'un schéma prédicatif (`$svo`, `$vso`, `$osv`) est un syntagme qualifié, la chaîne de qualification s'insère directement à la position de cet argument (délimitée par `$a` et `$e`).
+
+* *Variante 1 — Forme explicite (toutes particules apparentes) :*  
+  `$svo $x homme $q petit $e $a porter $a $x chapeau $q grand très $q vert clair $e $e`
+* *Variante 2 — Forme semi-abrégée (maintien des `$x ... $e` d'emboîtement, omission des premiers `$q`) :*  
+  `$svo $x homme petit $e $a porter $a $x chapeau grand très $q vert clair $e $e`
+* *Variante 3 — Forme compacte (omission des `$x ... $e` grâce aux bornes `$a` et `$e` du schéma englobant) :*  
+  `$svo homme petit $a porter $a chapeau grand très $q vert clair $e`
+
+**Graphe résultant sur le Tableau Noir (identique pour les trois variantes) :**
+
+```mermaid
+flowchart TD
+    subgraph g1 [g1 Prédication qualifiée]
+        n1(n1 porter) -->|sujet| n2(n2 homme)
+        n1 -->|objet| n3(n3 chapeau)
+
+        q1[q1 petit] -.->|qual| n2
+        q2[q2 grand] -.->|qual| n3
+        q3[q3 très] -.->|qual| q2
+        q4[q4 vert] -.->|qual| n3
+        q5[q5 clair] -.->|qual| q4
+    end
+```
+
+---
+
+#### Cas 3 : La thématisation et la trace pragmatique (`$abo`)
+> **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. Il l'aime. Il l'aime beaucoup. »
+
+Cet exemple met en évidence la distinction entre **arcs directs** (flèches pleines) et **arcs de coréférence thématique** (flèches pointillées `coref`), ainsi que l'horodatage pragmatique ($t_1 \to t_4$) des étapes de construction :
+
+* *À $t_1$ (Thématisation) :* `$abo homme $a pomme $e` $\rightarrow$ instancie `n1: homme @t1` et `n2: pomme @t1`.
+* *À $t_2$ (Prédication 1) :* `$vso manger $e` $\rightarrow$ instancie la boîte `g1 @t2` avec le verbe `v1: manger @t2` et résout par coréférence (`@t2`) les arguments omis vers `n1` et `n2`.
+* *À $t_3$ (Prédication 2) :* `$vso aimer $e` $\rightarrow$ instancie `g2 @t3` avec `v2: aimer @t3` et résout ses arguments vers `n1` et `n2`.
+* *À $t_4$ (Prédication 3) :* `$vso aimer beaucoup $e` $\rightarrow$ instancie `g3 @t4` avec `v3: aimer @t4` qualifié par `beaucoup @t4`.
+
+```mermaid
+flowchart TD
+    n1(n1 homme @t1)
+    n2(n2 pomme @t1)
+
+    subgraph g1 [g1 @t2]
+        v1(v1 manger @t2)
+    end
+    subgraph g2 [g2 @t3]
+        v2(v2 aimer @t3)
+    end
+    subgraph g3 [g3 @t4]
+        v3(v3 aimer @t4)
+        q1[beaucoup @t4] -.->|qual @t4| v3
+    end
+
+    v1 -.->|sujet coref @t2| n1
+    v1 -.->|objet coref @t2| n2
+    v2 -.->|sujet coref @t3| n1
+    v2 -.->|objet coref @t3| n2
+    v3 -.->|sujet coref @t4| n1
+    v3 -.->|objet coref @t4| n2
+```
+
+---
+
+#### Cas 4 : L'emboîtement de graphes et les circonstants (`$pre`, `$post`)
+> **Énoncé cible :** « Quand j'étais enfant, je buvais du lait chaque matin. »
+
+Lorsque le circonstant (au sens de Tesnière) est une proposition complète (`quand j'étais enfant`) ou un syntagme circonstanciel (`chaque matin`), le tableau noir matérialise des boîtes distinctes reliées à la prédication principale $g_2$ par des arcs circonstanciels (`when`), tandis que le référent `n1: moi` est partagé grâce à la perméabilité des frontières :
+
+* *À $t_1$ (Circonstant antéposé) :* `$pre $when $svo moi $a enfant $e $e` $\rightarrow$ crée la boîte `g1 @t1` et la place en attente.
+* *À $t_2$ (Prédication principale) :* `$svo moi $a boire $a lait $e` $\rightarrow$ crée la boîte `g2 @t2`, résout la coréférence sur `n1: moi`, et rattache aussitôt `g1` à `g2` (`when @t2`).
+* *À $t_3$ (Circonstant postposé) :* `$post $when matin chaque $e` $\rightarrow$ crée la boîte `g3 @t3` et la rattache rétroactivement à `g2` (`when @t3`).
+
+```mermaid
+flowchart TD
+    n1(n1 moi @t1)
+
+    subgraph g1 [g1 @t1 Circonstant antéposé]
+        v1(v1 être @t1) -->|attribut @t1| n2(n2 enfant @t1)
+    end
+    subgraph g2 [g2 @t2 Prédication principale]
+        v2(v2 boire @t2) -->|objet @t2| n3(n3 lait @t2)
+    end
+    subgraph g3 [g3 @t3 Circonstant postposé]
+        n4(n4 matin @t3)
+        q1[chaque @t3] -.->|qual @t3| n4
+    end
+
+    v1 -->|sujet @t1| n1
+    v2 -.->|sujet coref @t2| n1
+    g2 ==>|when @t2| g1
+    g2 ==>|when @t3| g3
+```
+
