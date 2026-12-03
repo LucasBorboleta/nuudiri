@@ -24,7 +24,7 @@ Le « Nuudiri » utilise les schémas « $C_1 V_1$ » et « $C_1 V_{1a} V_{1b} C
 
 Un sous-ensemble du finnois a été utilisé par les consonnes et les voyelles, afin de profiter de la fonction « prononciation » de « Google Translate ».
 
-> **Licence :** ![](./pictures/CC-BY-NC-SA.png)Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA.
+> **Licence :** ![](../pictures/CC-BY-NC-SA.png)Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA.
 
 ---
 
@@ -46,11 +46,13 @@ Les sous-structures de voyelles utilisées dans les mots de 2, 3 et 4 syllabes s
 
 Les mots ont les structures suivantes :
 
-* $\text{Mot} \leftarrow M1 / M2 / M3 / M4$
-* $M1 \leftarrow (C\ V) \quad \&(C / \varepsilon)$
-* $M2 \leftarrow (C\ Vx\ Vy)\ (C\ Vy) \quad \&(C / \varepsilon) \quad \&\&(Vx\ Vy \leftarrow V2a\ V2e / V2e\ V2a)$
-* $M3 \leftarrow (C\ V3)\ (C\ V)\ (C\ V) \quad \&(C / \varepsilon)$
-* $M4 \leftarrow (C\ V4)\ (C\ V)\ (C\ V)\ (C\ V) \quad \&(C / \varepsilon)$
+```text
+Mot ← M1 / M2 / M3 / M4
+M1  ← (C V)                     &(C / ε)
+M2  ← (C Vx Vy) (C Vy)          &(C / ε)  &&(Vx Vy ← V2a V2e / V2e V2a)
+M3  ← (C V3) (C V) (C V)        &(C / ε)
+M4  ← (C V4) (C V) (C V) (C V)  &(C / ε)
+```
 
 **Commentaires :**
 
