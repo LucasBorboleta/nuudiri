@@ -47,17 +47,18 @@ Les mots ont les structures suivantes :
 
 ```text
 Mot ← M1 / M2 / M3 / M4
-M1  ← (C V)                     &(C / ω)
-M2  ← (C Vx Vy) (C Vy)          &(C / ω)  &&(Vx Vy ← V2a V2e / V2e V2a)
-M3  ← (C V3) (C V) (C V)        &(C / ω)
-M4  ← (C V4) (C V) (C V) (C V)  &(C / ω)
+M1  ← (C V)                     &(C/ω)
+M2  ← (C Vx Vy) (C Vy)          &(C/ω)  @(Vx Vy ← V2a V2e / V2e V2a)
+M3  ← (C V3) (C V) (C V)        &(C/ω)
+M4  ← (C V4) (C V) (C V) (C V)  &(C/ω)
 ```
 
 **Commentaires :**
 
+* Dans l'expression `M2`, les deux occurrences de `Vy` désignent la même voyelle.
 * Le symbole `ω` signifie « fin du flux ».
-* L'expression`&(prédicat)` signifie satisfaire le `prédicat` *dans le flux* de caractères, mais *sans consommer* les caractères.
-* L'expression `&&(prédicat)` est à satisfaire *hors du flux* de caractères.
+* L'expression `&(prédicat)` signifie satisfaire le `prédicat` *dans le flux* de caractères, mais *sans consommer* les caractères.
+* L'expression `@(prédicat)` spécifie une assignation anticipée de variables à satisfaire. 
 * Une paire `V V` n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément lorsqu'elles sont distinctes (exemple `iu`), et elles peuvent se prononcer comme une seule voyelle distinctement allongée lorsqu'elles sont répétées (exemple `aa`).
 
 ---
