@@ -59,9 +59,9 @@ M4  ← (C V4) (C V) (C V) (C V)  &(C / ε)
 **Commentaires :**
 
 * Le symbole `ε` signifie « une chaîne de caractères vide ».
-* L'expression « $\&(\text{prédicat})$ » signifie satisfaire le « prédicat » dans le flux de caractères, mais sans consommer les caractères.
-* L'expression « $\&\&(\text{prédicat})$ » est à satisfaire hors du flux de caractères.
-* Une paire $V\ V$ n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément.
+* L'expression`&(prédicat)` signifie satisfaire le `prédicat` *dans le flux* de caractères, mais *sans consommer* les caractères.
+* L'expression «`&&(prédicat)` est à satisfaire *hors du flux* de caractères.
+* Une paire `V V` n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément.
 
 ---
 
