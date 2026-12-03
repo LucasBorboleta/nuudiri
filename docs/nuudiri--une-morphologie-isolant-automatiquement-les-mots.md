@@ -97,8 +97,8 @@ Le point en fin de chaque mot permet de générer une pause entre chaque mot dan
 | je. | liumu. | dootodu. | peenopire. |
 | se. | leuru. | haapudu. | viiriratu. |
 | le. | laili. | luureda. | miikivosu. |
-| tu. | kiupu. | loohura. | meepujoji. |
-| vu. | soeve. | luujeho. | miilusero. |
+| tu. | kiupu. | loohura. | meepujoje. |
+| vu. | soeve. | luujeho. | miilusera. |
 | ja. | laeke. | kuudomu. | tiisomata. |
 | sa. | diojo. | haakoke. | liilunasa. |
 | ti. | taipi. | paasido. | neejimono. |
@@ -106,10 +106,10 @@ Le point en fin de chaque mot permet de générer une pause entre chaque mot dan
 | vo. | heuju. | juujivi. | niinutodo. |
 | mu. | heovo. | luurahu. | jeenajeno. |
 | te. | keoko. | noonuji. | meesakuva. |
-| ka. | moivi. | ruurara. | niininudi. |
+| ka. | moivi. | ruurara. | niininude. |
 | di. | haeje. | duutoto. | tiidadeso. |
-| hu. | nueme. | huukinu. | diinutoru. |
-| je. | riuju. | laakuje. | seemumalo. |
+| hu. | nueme. | huukinu. | tiinutoru. |
+| je. | riuju. | laakuje. | seemumala. |
 | ki. | maete. | ruulade. | jiihiloji. |
 | ri. | noete. | juulipe. | teeditodi. |
 
