@@ -1,8 +1,5 @@
 # Nuudiri : une morphologie isolant automatiquement les mots
 
-*(version 2026-1202-2106)*
-
----
 
 ## Sommaire
 
