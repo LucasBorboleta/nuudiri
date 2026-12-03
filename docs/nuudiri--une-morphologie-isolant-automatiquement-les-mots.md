@@ -15,7 +15,7 @@
 
 Ce document construit une grammaire pour une langue fictive, le « Nuudiri », qui isole automatiquement les mots.
 
-L'idée est de contraindre le schéma « $C_1 V_1 C_2 V_2 \dots C_n V_n$ », où « $C$ » et « $V$ » sont respectivement une consonne et une voyelle, de façon à déterminer automatiquement la fin de la séquence.
+L'idée est d'adapter et de contraindre le schéma « $C_1 V_1 C_2 V_2 \dots C_n V_n$ », où « $C$ » et « $V$ » sont respectivement une consonne et une voyelle, de façon à déterminer automatiquement la fin de la séquence.
 
 Le « Nuudiri » utilise les schémas « $C_1 V_1$ » et « $C_1 V_{1a} V_{1b} C_2 V_2 \dots C_n V_n$ ».
 
