@@ -19,7 +19,7 @@ L'idée est de contraindre le schéma « $C_1 V_1 C_2 V_2 \dots C_n V_n$ », où
 
 Le « Nuudiri » utilise les schémas « $C_1 V_1$ » et « $C_1 V_{1a} V_{1b} C_2 V_2 \dots C_n V_n$ ».
 
-Un sous-ensemble du finnois a été utilisé par les consonnes et les voyelles, afin de profiter de la fonction « prononciation » de « Google Translate ».
+Un sous-ensemble du finnois a été utilisé pour les consonnes et les voyelles, afin de profiter de la fonction « prononciation » de « Google Translate ».
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
@@ -47,18 +47,18 @@ Les mots ont les structures suivantes :
 
 ```text
 Mot ← M1 / M2 / M3 / M4
-M1  ← (C V)                     &(C / ε)
-M2  ← (C Vx Vy) (C Vy)          &(C / ε)  &&(Vx Vy ← V2a V2e / V2e V2a)
-M3  ← (C V3) (C V) (C V)        &(C / ε)
-M4  ← (C V4) (C V) (C V) (C V)  &(C / ε)
+M1  ← (C V)                     &(C / ω)
+M2  ← (C Vx Vy) (C Vy)          &(C / ω)  &&(Vx Vy ← V2a V2e / V2e V2a)
+M3  ← (C V3) (C V) (C V)        &(C / ω)
+M4  ← (C V4) (C V) (C V) (C V)  &(C / ω)
 ```
 
 **Commentaires :**
 
-* Le symbole `ε` signifie « une chaîne de caractères vide ».
+* Le symbole `ω` signifie « fin du flux ».
 * L'expression`&(prédicat)` signifie satisfaire le `prédicat` *dans le flux* de caractères, mais *sans consommer* les caractères.
-* L'expression «`&&(prédicat)` est à satisfaire *hors du flux* de caractères.
-* Une paire `V V` n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément.
+* L'expression `&&(prédicat)` est à satisfaire *hors du flux* de caractères.
+* Une paire `V V` n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément lorsqu'elles sont distinctes (exemple `iu`), et elles peuvent se prononcer comme une seule voyelle distinctement allongée lorsqu'elles sont répétées (exemple `aa`).
 
 ---
 
