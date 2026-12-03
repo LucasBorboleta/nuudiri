@@ -24,7 +24,7 @@ Le « Nuudiri » utilise les schémas « $C_1 V_1$ » et « $C_1 V_{1a} V_{1b} C
 
 Un sous-ensemble du finnois a été utilisé par les consonnes et les voyelles, afin de profiter de la fonction « prononciation » de « Google Translate ».
 
-> **Licence :** ![](../pictures/CC-BY-NC-SA.png)Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA.
+> **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
 ---
 
@@ -33,16 +33,18 @@ Un sous-ensemble du finnois a été utilisé par les consonnes et les voyelles, 
 Les règles de formation, ou plutôt de reconnaissance, des mots sont exprimées dans un formalisme adapté des « grammaires analysantes » ou « PEG » en anglais (*Ford 2004 : Parsing Expression Grammars, A Recognition Based Syntactic Foundation*).
 
 Les consonnes et les voyelles sont :
-
-* $C \leftarrow$ « d » / « h » / « j » / « k » / « l » / « m » / « n » / « p » / « r » / « s » / « t » / « v »
-* $V \leftarrow$ « a » / « e » / « i » / « o » / « u »
+```text
+C ← « d » / « h » / « j » / « k » / « l » / « m » / « n » / « p » / « r » / « s » / « t » / « v »
+V ← « a » / « e » / « i » / « o » / « u »
+```
 
 Les sous-structures de voyelles utilisées dans les mots de 2, 3 et 4 syllabes sont :
-
-* $V2a \leftarrow$ « a » / « o » / « u »
-* $V2e \leftarrow$ « e » / « i »
-* $V3 \leftarrow$ « aa » / « oo » / « uu »
-* $V4 \leftarrow$ « ee » / « ii »
+```text
+V2a ← « a » / « o » / « u »
+V2e ← « e » / « i »
+V3  ← « aa » / « oo » / « uu »
+V4  ← « ee » / « ii »
+```
 
 Les mots ont les structures suivantes :
 
@@ -56,7 +58,7 @@ M4  ← (C V4) (C V) (C V) (C V)  &(C / ε)
 
 **Commentaires :**
 
-* Le symbole « $\varepsilon$ » signifie « une chaîne de caractères vide ».
+* Le symbole `ε` signifie « une chaîne de caractères vide ».
 * L'expression « $\&(\text{prédicat})$ » signifie satisfaire le « prédicat » dans le flux de caractères, mais sans consommer les caractères.
 * L'expression « $\&\&(\text{prédicat})$ » est à satisfaire hors du flux de caractères.
 * Une paire $V\ V$ n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément.
