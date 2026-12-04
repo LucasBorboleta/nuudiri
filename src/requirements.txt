@@ -1,0 +1,6 @@
+pydub
+requests
+
+# pydub requires "ffmpeg" to be installed :
+# - winget install ffmpeg
+# - "path" env variable to be adapted

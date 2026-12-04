@@ -89,30 +89,28 @@ Ratios par rapport à la combinatoire libre « $CV \dots CV$ » de même nombre 
 
 ## 4. Génération de mots aléatoires
 
-Le point en fin de chaque mot permet de générer une pause entre chaque mot dans « Google Translate ».
-
 | $M1$ | $M2$ | $M3$ | $M4$ |
 | :--- | :--- | :--- | :--- |
-| ro. | hiudu. | vuujoju. | heevinoda. |
-| mo. | hoeke. | roojoje. | peetotari. |
-| je. | liumu. | dootodu. | peenopire. |
-| se. | leuru. | haapudu. | viiriratu. |
-| le. | laili. | luureda. | miikivosu. |
-| tu. | kiupu. | loohura. | meepujoje. |
-| vu. | soeve. | luujeho. | miilusera. |
-| ja. | laeke. | kuudomu. | tiisomata. |
-| sa. | diojo. | haakoke. | liilunasa. |
-| ti. | taipi. | paasido. | neejimono. |
-| ve. | veava. | saaheho. | meeruture. |
-| vo. | heuju. | juujivi. | niinutodo. |
-| mu. | heovo. | luurahu. | jeenajeno. |
-| te. | keoko. | noonuji. | meesakuva. |
-| ka. | moivi. | ruurara. | niininude. |
-| di. | haeje. | duutoto. | tiidadeso. |
-| hu. | nueme. | huukinu. | tiinutoru. |
-| je. | riuju. | laakuje. | seemumala. |
-| ki. | maete. | ruulade. | jiihiloji. |
-| ri. | noete. | juulipe. | teeditodi. |
+| ro | hiudu | vuujoju | heevinoda |
+| mo | hoeke | roojoje | peetotari |
+| je | liumu | dootodu | peenopire |
+| se | leuru | haapudu | viiriratu |
+| le | laili | luureda | miikivosu |
+| tu | kiupu | loohura | meepujoje |
+| vu | soeve | luujeho | miilusera |
+| ja | laeke | kuudomu | tiisomata |
+| sa | diojo | haakoke | liilunasa |
+| ti | taipi | paasido | neejimono |
+| ve | veava | saaheho | meeruture |
+| vo | heuju | juujivi | niinutodo |
+| mu | heovo | luurahu | jeenajeno |
+| te | keoko | noonuji | meesakuva |
+| ka | moivi | ruurara | niininude |
+| di | haeje | duutoto | tiidadeso |
+| hu | nueme | huukinu | tiinutoru |
+| je | riuju | laakuje | seemumala |
+| ki | maete | ruulade | jiihiloji |
+| ri | noete | juulipe | teeditodi |
 
 ---
 
