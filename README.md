@@ -7,6 +7,8 @@ Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue natu
 
 <p align="center">
   <img src="./pictures/nuudiri-flag.png" width="250" alt="Nuudiri" />
+</p>
+<p align="center">
   <img src="./pictures/parler-droite.jpeg" width="200" alt="parler" /><img src="./pictures/parler-gauche.jpeg" width="200" alt="parler" />
 </p>
 
