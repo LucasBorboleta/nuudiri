@@ -39,10 +39,28 @@ flowchart TD
 
 ## Contenu du dépôt
 
-* [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les-mots.md) —Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
-* [Sons](./sounds/) — Extraits sonores de mots et de phrases fictives
+* [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les-mots.md) — Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
+* [Sons](./sounds/) — Extraits sonores de mots et de phrases fictives.
 * [Syntaxe](./docs/nuudiri--interpretation-en-graphes-de-la-syntaxe.md) — Spécification de la syntaxe, de son interprétation en graphes emboîtés (illustrée par des diagrammes Mermaid) et des règles d'horodatage pragmatique.
 
 ## Statut
 
 En cours de rédaction et de formalisation.
+
+## Inspirations et lectures
+
+Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures (et compréhensions certainement incomplètes ! ) des travaux suivants ont directement inspiré ce projet :
+
+* **Lucien Tesnière**, *Éléments de syntaxe structurale* (1959) — pour la grammaire de dépendance, la notion de valence et la représentation structurale des énoncés.
+* **Sylvain Kahane** — pour ses travaux sur la formalisation de la syntaxe de dépendance et sa traduction anglaise de référence de l'ouvrage de Tesnière (avec Timothy Osborne, *Elements of Structural Syntax*, 2015).
+* **John F. Sowa**, *Conceptual Structures: Information Processing in Mind and Machine* (1984) — pour l'invention des graphes conceptuels (*Conceptual Graphs*) comme formalisme de représentation des connaissances.
+* **Michel Chein et Marie-Laure Mugnier**, *Graph-based Knowledge Representation: Computational Foundations of Conceptual Graphs* (2009) — pour la formalisation mathématique et algorithmique des graphes conceptuels, en particulier les graphes emboîtés (*nested conceptual graphs*).
+
+## Transparence sur l'assistance IA
+
+La conception linguistique du Nuudiri (phonologie, morphologie, syntaxe en graphes emboîtés et choix d'ingénierie) est entièrement humaine.
+
+Ce projet s'appuie ponctuellement sur l'assistance de **Google Gemini** comme outil de travail pour :
+* la rédaction et la mise en forme de la documentation (Markdown, Mermaid, Docsify / GitHub Pages) ;
+* le développement de scripts utilitaires (notamment la génération audio par synthèse vocale) ;
+* la création d'illustrations de présentation.
