@@ -56,6 +56,12 @@ Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures
 * **John F. Sowa**, *Conceptual Structures: Information Processing in Mind and Machine* (1984) — pour l'invention des graphes conceptuels (*Conceptual Graphs*) comme formalisme de représentation des connaissances.
 * **Michel Chein et Marie-Laure Mugnier**, *Graph-based Knowledge Representation: Computational Foundations of Conceptual Graphs* (2009) — pour la formalisation mathématique et algorithmique des graphes conceptuels, en particulier les graphes emboîtés (*nested conceptual graphs*).
 
+## Motivations
+
+* **Le chemin autant que la destination :** le Nuudiri est avant tout un projet personnel, où le plaisir de la recherche, de la formalisation et de l'expérimentation compte autant que le résultat final.
+* **Concilier l'oral et le formel :** l'ambition est d'explorer la tension entre une langue véritablement destinée à être parlée et un cadre théorique sous-jacent rigoureux (l'interprétation de sa syntaxe en graphes emboîtés).
+* **Une démarche sans prétention universelle :** ce projet ne vise ni l'universalité ni l'amélioration de la condition humaine — même si ce sont là de nobles rêves — mais simplement l'exploration de concepts qui me passionnent.
+
 ## Transparence sur l'assistance IA
 
 La conception linguistique du Nuudiri (phonologie, morphologie, syntaxe en graphes emboîtés et choix d'ingénierie) est entièrement humaine.
