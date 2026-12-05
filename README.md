@@ -42,7 +42,9 @@ flowchart TD
     end
 ```
 
-## Contenu du dépôt
+## Description détaillée
+
+Le Nuudiri est décrit en plusieurs mémos thématiques, accompagnés d'extraits sonores :
 
 * [Morphologie](./docs/nuudiri--une-morphologie-isolant-automatiquement-les-mots.md) — Spécification de la phonologie et de la morphologie (schémas $M_1$ à $M_4$).
 * [Sons](./sounds/) — Extraits sonores de mots et de phrases fictives.
