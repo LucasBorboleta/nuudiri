@@ -1,5 +1,10 @@
 # Nuudiri
 
+<div class="github-only">
+  <blockquote>
+    <strong>Lecture recommandée :</strong> pour profiter pleinement de la mise en page, des formules et des extraits audio, consultez la <a href="https://lucasborboleta.github.io/nuudiri/">version en ligne (GitHub Pages)</a>.
+  </blockquote>
+</div>
 
 Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique.
 
