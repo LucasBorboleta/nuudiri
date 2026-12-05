@@ -12,7 +12,7 @@ Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue natu
   <img src="./pictures/parler-droite.jpeg" width="200" alt="parler" /><img src="./pictures/parler-gauche.jpeg" width="200" alt="parler" />
 </p>
 
-> ![](./pictures/CC-BY-NC-SA.png) *Nuudiri, une langue construite. Copyright (C) 2023 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) ; licence Creative Commons BY-NC-SA*
+> ![](./pictures/CC-BY-NC-SA.png) *Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) ; licence Creative Commons BY-NC-SA*
 
 ## Principes fondamentaux
 
