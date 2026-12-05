@@ -49,7 +49,7 @@ En cours de rédaction et de formalisation.
 
 ## Inspirations et lectures
 
-Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures (et compréhensions certainement incomplètes ! ) des travaux suivants ont directement inspiré ce projet :
+Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures (et compréhensions certainement incomplètes !) des travaux suivants ont directement inspiré ce projet :
 
 * **Lucien Tesnière**, *Éléments de syntaxe structurale* (1959) — pour la grammaire de dépendance, la notion de valence et la représentation structurale des énoncés.
 * **Sylvain Kahane** — pour ses travaux sur la formalisation de la syntaxe de dépendance et sa traduction anglaise de référence de l'ouvrage de Tesnière (avec Timothy Osborne, *Elements of Structural Syntax*, 2015).
@@ -58,9 +58,9 @@ Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures
 
 ## Motivations
 
-* **Le chemin autant que la destination :** le Nuudiri est avant tout un projet personnel, où le plaisir de la recherche, de la formalisation et de l'expérimentation compte autant que le résultat final.
-* **Concilier l'oral et le formel :** l'ambition est d'explorer la tension entre une langue véritablement destinée à être parlée et un cadre théorique sous-jacent rigoureux (l'interprétation de sa syntaxe en graphes emboîtés).
-* **Une démarche sans prétention universelle :** ce projet ne vise ni l'universalité ni l'amélioration de la condition humaine — même si ce sont là de nobles rêves — mais simplement l'exploration de concepts qui me passionnent.
+* Le Nuudiri est avant tout un projet personnel, où le plaisir de construire et de tâtonner compte autant que le résultat final.
+* J'essaie de concilier une langue réellement faite pour être parlée avec une mécanique interne bien posée (l'interprétation de sa syntaxe en graphes).
+* Ce projet ne vise ni l'universalité ni l'amélioration de la condition humaine — même si ce sont là de nobles rêves.
 
 ## Transparence sur l'assistance IA
 
