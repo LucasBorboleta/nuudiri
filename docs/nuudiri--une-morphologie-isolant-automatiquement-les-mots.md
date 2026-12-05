@@ -47,7 +47,6 @@ Les mots ont les structures suivantes :
 
 ```text
 Mot ← M1 / M2 / M3 / M4
-Mot ← M1 / M2 / M3 / M4
 M1  ← (C V)                      &(C/ω)
 M2  ← (C Vx Vy) (C Vy)           &(C/ω)  @(Vx Vy ← Va Ve / Ve Va)
 M3  ← (C Wa) (C V) (C Va)        &(C/ω)
@@ -63,8 +62,6 @@ M4  ← (C We) (C V) (C V) (C Ve)  &(C/ω)
 * Une paire `V V` n'est jamais prononcée comme une diphtongue. Ses deux voyelles sont prononcées séparément lorsqu'elles sont distinctes (exemple `iu`), et elles peuvent se prononcer comme une seule voyelle distinctement allongée lorsqu'elles sont répétées (exemple `aa`).
 
 ---
-
-## 3. Dénombrement des combinaisons
 
 ## 3. Dénombrement des combinaisons
 
