@@ -5,8 +5,10 @@ Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selo
 
 Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue naturelle, la mise au point de sa grammaire s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique modélisée par des **graphes de dépendance emboîtés**, partagée entre les locuteurs.
 
-<img src="./pictures/nuudiri-flag.png" width="250" alt="Nuudiri" /><img src="./pictures/parler-droite.jpeg" width="200" alt="parler" /><img src="./pictures/parler-gauche.jpeg" width="200" alt="parler" />
-
+<p align="center">
+  <img src="./pictures/nuudiri-flag.png" width="250" alt="Nuudiri" />
+  <img src="./pictures/parler-droite.jpeg" width="200" alt="parler" /><img src="./pictures/parler-gauche.jpeg" width="200" alt="parler" />
+</p>
 
 > ![](./pictures/CC-BY-NC-SA.png) *Nuudiri, une langue construite. Copyright (C) 2023 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) ; licence Creative Commons BY-NC-SA*
 
