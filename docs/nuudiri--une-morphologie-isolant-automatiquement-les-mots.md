@@ -13,13 +13,13 @@
 
 ## 1. Introduction
 
-Ce document construit une grammaire pour une langue fictive, le « Nuudiri », qui isole automatiquement les mots.
+Ce document contribue à la construction d'une langue fictive, le « Nuudiri », qui isole automatiquement les mots.
 
 L'idée est d'adapter et de contraindre le schéma « $C_1 V_1 C_2 V_2 \dots C_n V_n$ », où « $C$ » et « $V$ » sont respectivement une consonne et une voyelle, de façon à déterminer automatiquement la fin de la séquence.
 
 Le « Nuudiri » utilise les schémas « $C_1 V_1$ » et « $C_1 V_{1a} V_{1b} C_2 V_2 \dots C_n V_n$ ».
 
-Un sous-ensemble du finnois a été utilisé pour les consonnes et les voyelles, afin de profiter de la fonction « prononciation » de « Google Translate ».
+L'inventaire des consonnes et des voyelles est emprunté à un sous-ensemble du finnois, une langue à l'orthographe très régulière et connue pour sa distinction nette entre voyelles brèves et longues. Ce choix permet en outre, pour effectuer facilement des expériences auditives, de s'appuyer directement sur les moteurs modernes de synthèse vocale (*Text-to-Speech*) disponibles pour cette langue vivante.
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
