@@ -12,6 +12,7 @@ import io
 import os
 import re
 import sys
+import time
 
 import pydub
 import requests
@@ -22,6 +23,8 @@ VOICE_NAME = "fi-FI-Wavenet-B"
 LANGUAGE_CODE = "fi-FI"
 SPEAKING_RATE = 0.80  # 1.0 is normal speed; 0.85-0.95 is slightly slower
 PITCH = 0.0           # Semitones, from -20.0 to +20.0
+
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 TTS_ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
@@ -72,6 +75,40 @@ def sentence_to_ssml(sentence, long_vowels=True):
     return "<speak>" + " ".join(phoneme_tags) + "</speak>"
 
 
+def post_with_retry(
+    url: str,
+    params: dict | None = None,
+    payload: dict | None = None,
+    max_retries: int = 3,
+    base_delay: float = 1.0,
+    timeout: float = 30.0,
+) -> requests.Response:
+    """Send a POST request with automatic retry on transient network or server errors."""
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = requests.post(url, params=params, json=payload, timeout=timeout)
+            if response.status_code not in RETRYABLE_STATUS_CODES:
+                return response
+
+            error_msg = f"HTTP {response.status_code}"
+        except requests.RequestException as exc:
+            error_msg = str(exc)
+
+        if attempt == max_retries:
+            raise RuntimeError(
+                f"Request failed after {max_retries} attempts: {error_msg}"
+            )
+
+        delay = base_delay * (2 ** (attempt - 1))  # 1s, 2s, 4s...
+        print(
+            f"Attempt {attempt}/{max_retries} failed ({error_msg}). "
+            f"Retrying in {delay:.1f}s..."
+        )
+        time.sleep(delay)
+
+    raise RuntimeError("Unreachable")
+
+
 def synthesize_ssml_to_segment(api_key, ssml_text):
     """Call Google Cloud TTS REST API with SSML and return a pydub AudioSegment."""
     payload = {
@@ -87,11 +124,11 @@ def synthesize_ssml_to_segment(api_key, ssml_text):
         },
     }
 
-    response = requests.post(
+    response = post_with_retry(
         TTS_ENDPOINT,
         params={"key": api_key},
-        json=payload,
-        timeout=30,
+        payload=payload,
+        timeout=30.0,
     )
     if not response.ok:
         raise RuntimeError(f"Google Cloud TTS error {response.status_code}: {response.text}")
