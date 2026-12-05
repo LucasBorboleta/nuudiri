@@ -37,20 +37,21 @@ V ← « a » / « e » / « i » / « o » / « u »
 
 Les sous-structures de voyelles utilisées dans les mots de 2, 3 et 4 syllabes sont :
 ```text
-V2a ← « a » / « o » / « u »
-V2e ← « e » / « i »
-V3  ← « aa » / « oo » / « uu »
-V4  ← « ee » / « ii »
+Va ← « a » / « o » / « u »
+Ve ← « e » / « i »
+Wa ← « aa » / « oo » / « uu »
+We ← « ee » / « ii »
 ```
 
 Les mots ont les structures suivantes :
 
 ```text
 Mot ← M1 / M2 / M3 / M4
-M1  ← (C V)                     &(C/ω)
-M2  ← (C Vx Vy) (C Vy)          &(C/ω)  @(Vx Vy ← V2a V2e / V2e V2a)
-M3  ← (C V3) (C V) (C V)        &(C/ω)
-M4  ← (C V4) (C V) (C V) (C V)  &(C/ω)
+Mot ← M1 / M2 / M3 / M4
+M1  ← (C V)                      &(C/ω)
+M2  ← (C Vx Vy) (C Vy)           &(C/ω)  @(Vx Vy ← Va Ve / Ve Va)
+M3  ← (C Wa) (C V) (C Va)        &(C/ω)
+M4  ← (C We) (C V) (C V) (C Ve)  &(C/ω)
 ```
 
 **Commentaires :**
@@ -65,96 +66,97 @@ M4  ← (C V4) (C V) (C V) (C V)  &(C/ω)
 
 ## 3. Dénombrement des combinaisons
 
-| $C$ | $V$ | $Vx\ Vy$ | $V3$ | $V4$ |
+## 3. Dénombrement des combinaisons
+
+| $C$ | $V$ | $Vx\ Vy$ | $Wa$ | $We$ |
 | :--- | :--- | :--- | :--- | :--- |
 | 12 | 5 | 12 | 3 | 2 |
-| | **$C\ V$** | **$C\ Vx\ Vy\ Vy$** | **$C\ V3$** | **$C\ V4$** |
+| | **$C\ V$** | **$C\ Vx\ Vy\ Vy$** | **$C\ Wa$** | **$C\ We$** |
 | | 60 | 144 | 36 | 24 |
 | | **$M1$** | **$M2$** | **$M3$** | **$M4$** |
-| | 60 | 1 728 | 129 600 | 5 184 000 |
+| | 60 | 1 728 | 77 760 | 2 073 600 |
 | | | **$M1 + M2$** | **$M1 + M2 + M3$** | **$M1 + M2 + M3 + M4$** |
-| | | 1 788 | 131 388 | 5 315 388 |
+| | | 1 788 | 79 548 | 2 153 148 |
 
 Ratios par rapport à la combinatoire libre « $CV \dots CV$ » de même nombre de syllabes :
 
 | $M1$ | $M2$ | $M3$ | $M4$ |
 | :--- | :--- | :--- | :--- |
-| 60 | 1 728 | 129 600 | 5 184 000 |
+| 60 | 1 728 | 77 760 | 2 073 600 |
 | **CV** | **CVCV** | **CVCVCV** | **CVCVCVCV** |
 | 60 | 3 600 | 216 000 | 12 960 000 |
 | **$M1$ / CV** | **$M2$ / CVCV** | **$M3$ / CVCVCV** | **$M4$ / CVCVCVCV** |
-| 100 % | 48 % | 60 % | 40 % |
+| 100 % | 48 % | 36 % | 16 % |
+
 
 ---
 
-## 4. Génération de mots aléatoires
+## 4. Random word generation
 
 | $M1$ | $M2$ | $M3$ | $M4$ |
 | :--- | :--- | :--- | :--- |
-| ro | hiudu | vuujoju | heevinoda |
-| mo | hoeke | roojoje | peetotari |
-| je | liumu | dootodu | peenopire |
-| se | leuru | haapudu | viiriratu |
-| le | laili | luureda | miikivosu |
-| tu | kiupu | loohura | meepujoje |
-| vu | soeve | luujeho | miilusera |
-| ja | laeke | kuudomu | tiisomata |
-| sa | diojo | haakoke | liilunasa |
-| ti | taipi | paasido | neejimono |
-| ve | veava | saaheho | meeruture |
-| vo | heuju | juujivi | niinutodo |
-| mu | heovo | luurahu | jeenajeno |
-| te | keoko | noonuji | meesakuva |
-| ka | moivi | ruurara | niininude |
-| di | haeje | duutoto | tiidadeso |
-| hu | nueme | huukinu | tiinutoru |
-| je | riuju | laakuje | seemumala |
-| ki | maete | ruulade | jiihiloji |
-| ri | noete | juulipe | teeditodi |
+| se | seada | laakanu | siimidite |
+| vi | leapa | loosusu | neeratiti |
+| mu | paimi | maavisa | liikokete |
+| da | siunu | daahesu | keerosoni |
+| je | teumu | paakada | hiimenute |
+| le | laete | taajuta | diivijine |
+| me | reumu | maarulo | neenusopi |
+| pe | taere | puupuma | hiiseleli |
+| ji | niala | poovaku | niisahere |
+| ku | meuhu | toomedo | jiisijose |
+| hi | naene | poolora | hiijosari |
+| di | tiuku | vuukoto | jiinehile |
+| lu | roete | hooturu | heesomuni |
+| vu | miaja | paakomo | miilukeve |
+| jo | teada | roojusa | meerohaje |
+| va | reata | paaluko | siivolehe |
+| to | soele | luuluku | niijanome |
+| ta | jiaha | naalaso | neemetuke |
+| me | saere | naaviho | piisaruhe |
+| mo | leuhu | vaarimu | peesasani |
 
----
+## 5. Random sentence generation
 
-## 5. Génération de phrases aléatoires
+Weights per word class: $M1 = 40$ ; $M2 = 50$ ; $M3 = 15$ ; $M4 = 5$.
 
-Avec les poids suivants par type de mot : $M1 = 40$ ; $M2 = 50$ ; $M3 = 15$ ; $M4 = 5$.
-
-1. vuipi po na ji te pooreta si lu.
-2. viusu loede.
-3. jiudu sooharu kueje.
-4. mu liupu mu rooresu sa pe paeke suunupa.
-5. jaahajo ju loere ru vuidi ne heevejija ka.
-6. tuusuko.
-7. na.
-8. me do koene huili seemideme.
-9. no noisi taede nuene laamanu pa joorali reaha.
-10. pa paele pu.
-11. roehe jiojo peojo raele vo.
-12. poehe.
-13. peupu.
-14. hi teunu jeaka he leala.
-15. ho la deejajote si juujujo peoro ve liono.
-16. ti noepe ra dairi kaahene.
-17. me.
-18. dioro je.
-19. vaakido.
-20. soeke nu keusu.
-21. siumu deedosave do deaha peumu koeje ju po.
-22. he.
-23. noele muuviko.
-24. muede ki.
-25. ta na naamoju pe noivi li vu huiri.
-26. suimi.
-27. ma paivi jueje meunu vaavijo.
-28. kaeke hi.
-29. keaja.
-30. riidijiho duese miaha.
-31. kooviko no ko laaloli ja.
-32. miudu.
-33. koeke ru laivi reutu veumu saiki me puehe.
-34. siuvu.
-35. deerakino diupu heaka ja ti.
-36. ro.
-37. saeke veelumahe tuiki.
-38. neunu.
-39. me soivi deudu hioho do va hi leala.
-40. heedovura mi ni di veava.
+1. deata.
+2. pi liovo vaahupu vo pu.
+3. le.
+4. ro ki sa loonora he.
+5. duukeno measa.
+6. poopaju laeme leuku.
+7. po hoolevu dueke je kuutavo soele te viava.
+8. siata.
+9. nioho ja toisi.
+10. me.
+11. ke tu ri su voepe.
+12. loini.
+13. maidi ruere.
+14. jaipi haene.
+15. vu.
+16. su.
+17. noipi pi poeve le nuete.
+18. keetupivi hu taiki paeme na.
+19. sairi.
+20. diopo saete jaamato ja hiuvu teada doiti raete.
+21. nueke.
+22. jeuru seutu taeve diapa ni.
+23. moodevo jiudu niala joiji vaapulu hu saepe veapa.
+24. jo.
+25. teopo ho na vaivi piada kuumapa tiikomali diana.
+26. voene laehe kaamilu po doete.
+27. ke liono.
+28. toiti.
+29. tiovo pa rueve ji seodo.
+30. hueve vi.
+31. heunu riisilipi moere so juene li piala riipumene.
+32. poeme si do piala so.
+33. tiono.
+34. riaka duiti ruuniva deala ru hiolo nuene do.
+35. nuimi reomo.
+36. liaha diutu laili ra teojo noiri noeve moiji.
+37. ma.
+38. joiki roele.
+39. ji.
+40. siovo ma taede tueve doini neeputape duukisa je.

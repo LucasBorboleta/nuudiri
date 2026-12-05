@@ -1,6 +1,10 @@
 """
 Transform text to speech for Nuudiri using Google Cloud Text-to-Speech (SSML + IPA).
 Requires the environment variable GOOGLE_TTS_API_KEY to be set.
+
+Nuudiri — a constructed language.
+Copyright (C) 2014-2026 Lucas Borboleta <lucas.borboleta@free.fr>
+License: Creative Commons BY-NC-SA 4.0 (or MIT for standalone code)
 """
 
 import base64
