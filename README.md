@@ -67,7 +67,7 @@ Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures
 * J'essaie de concilier une langue réellement faite pour être parlée avec une mécanique interne bien posée (l'interprétation de sa syntaxe en graphes).
 * Ce projet ne vise ni l'universalité ni l'amélioration de la condition humaine — même si ce sont là de nobles intentions.
 
-## Transparence sur l'assistance IA
+## Assistance IA
 
 La conception linguistique du Nuudiri (phonologie, morphologie, syntaxe en graphes emboîtés et choix d'ingénierie) est entièrement humaine.
 
