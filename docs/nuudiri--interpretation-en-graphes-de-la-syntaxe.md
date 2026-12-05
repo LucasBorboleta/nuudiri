@@ -1,5 +1,7 @@
 # Nuudiri : interprétation en graphes de la syntaxe
 
+> *Statut : Ébauche / document de travail *
+
 ## Introduction
 
 Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
