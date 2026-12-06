@@ -8,7 +8,7 @@
 
 Le **Nuudiri** est une langue construite, conçue selon une approche d'ingénierie linguistique.
 
-Bien qu'à terme il vise à être parlé et appris comme une langue naturelle, la grammaire du Nuudiri s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique partagée entre les locuteurs, modélisée par des **graphes de dépendance emboîtés**. Cette formalisation vise des relations grammaticales strictement non ambiguës, tout en laissant intactes la richesse et les ambiguïtés sémantiques d'une langue vivante.
+Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue naturelle, sa grammaire s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique partagée entre les locuteurs, modélisée par des **graphes de dépendance emboîtés**. Cette formalisation vise des relations grammaticales strictement non ambiguës, tout en laissant intactes la richesse et les ambiguïtés sémantiques d'une langue vivante.
 
 <p align="center">
   <img src="./pictures/nuudiri-flag.png" width="250" alt="Nuudiri" />
@@ -69,7 +69,7 @@ Le Nuudiri est un projet d'amateur, sans prétention universitaire. Mes lectures
 ## Motivations
 
 * Le Nuudiri est avant tout un projet personnel, où le plaisir de construire et de cheminer compte autant pour moi que le résultat final.
-* Concevoir une langue qui se parle sans effort particulier tout en la munissant d'une structure interne bien posée (l'interprétation en graphes), qui s'applique au-delà du périmètre d'une phrase avec ses subordonnées  en visant globalement le discours.
+* Concevoir une langue qui se parle sans effort particulier tout en la munissant d'une structure interne bien posée (l'interprétation en graphes), qui s'applique au-delà du périmètre d'une phrase avec ses subordonnées en visant globalement le discours.
 * Ce projet ne vise ni l'universalité ni l'amélioration de la condition humaine — même si ce sont là de nobles intentions.
 
 ## Assistance IA
