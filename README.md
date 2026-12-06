@@ -5,10 +5,9 @@
     <strong>Lecture recommandée :</strong> pour profiter pleinement de la mise en page, des formules et des extraits audio, consultez la <a href="https://lucasborboleta.github.io/nuudiri/">version en ligne (GitHub Pages)</a>.
   </blockquote>
 </div>
+Le **Nuudiri** est une langue construite, conçue selon une approche d'ingénierie linguistique.
 
-Le **Nuudiri** est une langue construite et logique, conçue selon une approche d'ingénierie linguistique.
-
-Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue naturelle, la mise au point de sa grammaire s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique modélisée par des **graphes de dépendance emboîtés**, partagée entre les locuteurs.
+Bien qu'à terme il vise à être parlé et appris comme une langue naturelle, la grammaire du Nuudiri s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique partagée entre les locuteurs, modélisée par des **graphes de dépendance emboîtés**. Cette formalisation vise des relations grammaticales strictement non ambiguës, tout en laissant intactes la richesse et les ambiguïtés sémantiques d'une langue vivante.
 
 <p align="center">
   <img src="./pictures/nuudiri-flag.png" width="250" alt="Nuudiri" />
