@@ -26,7 +26,9 @@ Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue natu
 * **Graphes de dépendance emboîtés :** les relations prédicatives, les chaînes de qualification et les circonstants s'organisent en nœuds, arcs orientés et sous-graphes réifiés (boîtes).
 * **Horodatage pragmatique :** au-delà de la topologie sémantique (qui reste identique entre des variantes comme `$svo`, `$vso` et `$osv`), chaque nœud, arc et fermeture de boîte est horodaté (`@t1`, `@t2`, ...), capturant l'ordre d'énonciation, la mise en relief et la dynamique du discours.
 
-> **Énoncé cible :** « Un petit homme porte un très grand chapeau vert clair. » 
+> **Énoncé cible :** « Un petit homme porte un très grand chapeau vert clair. »
+>
+> **Syntaxe Nuudiri :** `$svo homme petit $a porter $a chapeau grand très $q vert clair $e`  *(notation symbolique)*
 
 ```mermaid
 flowchart TD
