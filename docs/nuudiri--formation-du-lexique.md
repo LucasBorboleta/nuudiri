@@ -22,7 +22,7 @@ Pour exprimer des concepts complexes, structurer des familles sémantiques et in
 * la dérivation par projections de rôles sémantiques ;
 * l'encapsulation des noms propres (`$id`).
 
-> **Convention de notation :** dans ce document, les particules grammaticales qui ne sont pas encore affectées à une forme phonologique `M1` précise sont notées symboliquement avec un préfixe `$` (notamment `$m`, `$id`, les projecteurs de rôles et les éventuels marqueurs de fin de chaîne `$fin`).
+> **Convention de notation :** dans ce document, les particules grammaticales qui ne sont pas encore affectées à une forme phonologique `M1` précise sont notées symboliquement avec un préfixe `$` (notamment `$m`, `$id`, les projecteurs de rôles et les éventuels marqueurs de fin de chaîne `$e`).
 
 ---
 
@@ -50,7 +50,7 @@ Pour forger un concept complexe à partir de mots existants sans les souder, le 
 Syntaxiquement, un mot composé est introduit par un constructeur dédié **`$m`** (constructeur métaphorique ou analogique), qui ouvre une chaîne structurée sur le même modèle que les chaînes de qualification :
 
 ```text
-$m  <terme_1>  <terme_2>  [... <terme_n>]  [$fin]
+$m  <terme_1>  <terme_2>  [... <terme_n>]  [$e]
 ```
 
 Contrairement à une qualification logique stricte (où la relation entre deux concepts est explicitée par le graphe syntaxique), une chaîne `$m` indique une **association sémantique ou analogique** dont le sens précis est fixé par le contexte ou figé par l'usage.
@@ -114,7 +114,7 @@ La coexistence des projections et de la composition `$m` permet une nuance utile
 Un nom propre est introduit par un constructeur dédié **`$id`**, qui ouvre une chaîne de même structure que les chaînes de qualification ou les chaînes `$m` :
 
 ```text
-$id  <bloc_1>  [<bloc_2> ...]  [$fin]
+$id  <bloc_1>  [<bloc_2> ...]  [$e]
 ```
 
 Ce mécanisme assure deux propriétés :
@@ -132,7 +132,8 @@ L'adaptation se fait en deux étapes :
    * rabattement des voyelles vers `a, e, i, o, u` ;
    * ouverture systématique des syllabes en `CV` (insertion de voyelles d'épenthèse pour casser les groupes de consonnes ou les consonnes finales, et consonne d'appui devant une voyelle initiale).
 2. **Mise en conformité morphologique (`M1`–`M4`) :** deux options restent à arbitrer lors de la finalisation de la syntaxe :
-   * *Option A — Suite de `M1` (`CV CV ...`) :* transcription la plus fidèle à la prononciation d'origine, à condition d'éviter toute collision avec le marqueur `$fin` de la chaîne. * *Option B — Adaptation en `M2` / `M3` / `M4` :* léger ajustement vocalique (voyelle initiale longue et finale contrainte), garantissant l'absence totale de `M1` à l'intérieur de `$id`.
+   * *Option A — Suite de `M1` (`CV CV ...`) :* transcription la plus fidèle à la prononciation d'origine, à condition d'éviter toute collision avec le marqueur `$e` de la chaîne.
+   * *Option B — Adaptation en `M2` / `M3` / `M4` :* léger ajustement vocalique (voyelle initiale longue et finale contrainte), garantissant l'absence totale de `M1` à l'intérieur de `$id`.
 
 ### 5.3. Tolérance à l'écrit
 
@@ -144,9 +145,13 @@ L'adaptation se fait en deux étapes :
 
 Ce document pose les mécanismes lexicaux à un niveau symbolique. Leur concrétisation dépendra des choix arrêtés dans le futur mémo de **syntaxe** :
 
-1. **Budget des 60 particules `M1` :** répartition entre constructeurs (`$m`, `$id`, constructeurs de graphes), séparateurs, terminateurs (`$fin`), projecteurs de rôles et marqueurs circonstanciels. 2. **Ordre interne des chaînes `$m` :** déterminer si le noyau sémantique est en tête (*noyau + déterminant*) ou en fin de chaîne (*déterminant + noyau*, façon chinois).
-3. **Inventaire exact des rôles sémantiques :** dresser la liste minimale et suffisante des projecteurs (`$agent`, `$patient`, `$événement`, `$lieu`, `$instrument`, etc.). 4. **Règles de clôture de `$m` et `$id` :** préciser dans quels cas le terminateur `$fin` est obligatoire ou élidable, et trancher entre l'option A et l'option B pour la morphologie des noms propres adaptés.
+1. **Budget des 60 particules `M1` :** répartition entre constructeurs (`$m`, `$id`, constructeurs de graphes), séparateurs, terminateurs (`$e`), projecteurs de rôles et marqueurs circonstanciels. 
+2. **Ordre interne des chaînes `$m` :** déterminer si le noyau sémantique est en tête (*noyau + déterminant*) ou en fin de chaîne (*déterminant + noyau*, façon chinois).
+
+3. **Inventaire exact des rôles sémantiques :** dresser la liste minimale et suffisante des projecteurs (`$agent`, `$patient`, `$événement`, `$lieu`, `$instrument`, etc.).
+
+4. **Règles de clôture de `$m` et `$id` :** préciser dans quels cas le terminateur `$e` est obligatoire ou élidable, et trancher entre l'option A et l'option B pour la morphologie des noms propres adaptés.
 
 ---
 
-*Nuudiri — Copyright (C) 2014-2026 Lucas Borboleta*
+*Nuudiri — Copyright (C) 2015-2026 Lucas Borboleta*

@@ -88,7 +88,7 @@ Ratios par rapport à la combinatoire libre « $CV \dots CV$ » de même nombre 
 
 ---
 
-## 4. Random word generation
+## 4. Génération de mots aléatoires
 
 | $M1$ | $M2$ | $M3$ | $M4$ |
 | :--- | :--- | :--- | :--- |
@@ -113,9 +113,9 @@ Ratios par rapport à la combinatoire libre « $CV \dots CV$ » de même nombre 
 | me | saere | naaviho | piisaruhe |
 | mo | leuhu | vaarimu | peesasani |
 
-## 5. Random sentence generation
+## 5. Génération de phrases aléatoires
 
-Weights per word class: $M1 = 40$ ; $M2 = 50$ ; $M3 = 15$ ; $M4 = 5$.
+Poids des mots par classe : $M1 = 40$ ; $M2 = 50$ ; $M3 = 15$ ; $M4 = 5$.
 
 1. deata.
 2. pi liovo vaahupu vo pu.

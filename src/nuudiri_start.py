@@ -4,7 +4,7 @@
 Installs requirements and starts '_nuudiri_script'."
 
 Nuudiri — a constructed language.
-Copyright (C) 2014-2026 Lucas Borboleta <lucas.borboleta@free.fr>
+Copyright (C) 2015-2026 Lucas Borboleta <lucas.borboleta@free.fr>
 License: Creative Commons BY-NC-SA 4.0 (or MIT for standalone code)
 """
 

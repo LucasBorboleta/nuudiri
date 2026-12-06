@@ -1,10 +1,10 @@
 # Nuudiri : interprétation en graphes de la syntaxe
 
-> *Statut : Ébauche / document de travail *
+> *Statut : Ébauche / document de travail*
 
 ## Introduction
 
-Le **Nuudiri** est une langue construite *a posteriori* et logique, conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
+Le **Nuudiri** est une langue construite et logique, conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
@@ -55,8 +55,6 @@ Ce modèle de temps discret induit un **ordre total** sur les étapes de constru
 *(Note graphique : dans les diagrammes ci-dessous, les horodatages pragmatiques `@t_k` sont omis sur les cas élémentaires 1 et 2 pour la lisibilité, puis illustrés sur les cas contextuels 3 et 4).*
 
 Sur le plan **sémantique** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
-
-Voici la section **Cas 1** réécrite (sans imbrication de blocs de code, pour un copier-coller propre depuis le navigateur). Tu pourras également retirer la note qui indiquait que les horodatages étaient omis sur le Cas 1.
 
 ---
 
