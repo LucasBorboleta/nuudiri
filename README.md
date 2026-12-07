@@ -8,7 +8,7 @@
 
 Le **Nuudiri** est une langue construite, conçue selon une approche d'ingénierie linguistique.
 
-Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue naturelle, sa grammaire s'appuie sur un **langage d'instructions** : chaque énoncé pilote la construction d'une représentation sémantique partagée entre les locuteurs, modélisée par des **graphes de dépendance emboîtés**. Cette formalisation vise des relations grammaticales strictement non ambiguës, tout en laissant intactes la richesse et les ambiguïtés sémantiques d'une langue vivante.
+Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue naturelle, côté ingénierie, sa grammaire est conçue comme un **langage d'instructions** : chaque énoncé pilote la construction de **graphes de dépendance emboîtés** formant une représentation symbolique partagée entre les locuteurs. Cette formalisation vise à s'assurer de la non-ambiguïté des relations grammaticales. Par ailleurs, le Nuudiri conserve la richesse et les ambiguïtés sémantiques d'une langue vivante.
 
 <p align="center">
   <img src="./pictures/nuudiri-flag.png" width="250" alt="Nuudiri" />
