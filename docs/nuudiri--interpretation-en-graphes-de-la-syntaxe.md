@@ -191,39 +191,57 @@ flowchart TD
 
 ---
 
-#### Cas 3 : La thématisation et la trace pragmatique (`$abo`)
-> **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. Il l'aime. Il l'aime beaucoup. »
+#### Cas 3 : Thématisation (`$abo`, `$1`–`$3`) et coréférence par recherche (`$lst`)
 
-Cet exemple met en évidence la distinction entre **arcs directs** (flèches pleines) et **arcs de coréférence thématique** (flèches pointillées `coref`), ainsi que l'horodatage pragmatique ($t_1 \to t_4$) des étapes de construction :
+Le mécanisme de thématisation permet d'éviter les répétitions tout en conservant une Machine Virtuelle **sans pile**, pilotée uniquement par des registres fixes inscrits sur le Tableau Noir.
 
-* *À $t_1$ (Thématisation) :* `$abo homme $a pomme $e` $\rightarrow$ instancie `n1: homme @t1` et `n2: pomme @t1`.
-* *À $t_2$ (Prédication 1) :* `$vso manger $e` $\rightarrow$ instancie la boîte `g1 @t2` avec le verbe `v1: manger @t2` et résout par coréférence (`@t2`) les arguments omis vers `n1` et `n2`.
-* *À $t_3$ (Prédication 2) :* `$vso aimer $e` $\rightarrow$ instancie `g2 @t3` avec `v2: aimer @t3` et résout ses arguments vers `n1` et `n2`.
-* *À $t_4$ (Prédication 3) :* `$vso aimer beaucoup $e` $\rightarrow$ instancie `g3 @t4` avec `v3: aimer @t4` qualifié par `beaucoup @t4`.
+##### 3.1. Le banc de registres thématiques (`$abo` et `$1`, `$2`, `$3`)
+
+Le constructeur **`$abo`** (*about*) crée une boîte horodatée contenant une liste ordonnée de référents (limitée à 3 ou 4 éléments pour rester légère en charge cognitive). La Machine Virtuelle maintient un pointeur vers la boîte `$abo` la plus récente.
+
+- **Accès explicite et non destructif :** les référents du `$abo` actif sont désignés par leur rang (`$1`, `$2`, `$3`). Consulter un registre n'efface rien : les référents restent disponibles tant qu'un nouveau `$abo` ne remplace pas le pointeur actif.
+- **Orthogonalité syntaxique :** `$1`, `$2`, `$3` se comportent exactement comme des lexèmes ordinaires (les séparateurs `$a` restent obligatoires, et chaque registre peut être qualifié normalement, par exemple `$1 grand`).
+- **Absence de récursivité :** il est interdit d'utiliser `$1`, `$2`, `$3` à l'intérieur d'un nouveau constructeur `$abo`.
+
+> **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. Un chien la mange. »
+
+- *À $t_1$ (Thématisation) :* `$abo homme $a pomme $e` $\rightarrow$ crée la boîte `abo1 @t1` contenant `n1: homme` (rang 1) et `n2: pomme` (rang 2), et met à jour le pointeur actif.
+- *À $t_2$ (Prédication 1) :* `$svo $1 $a manger $a $2 $e` $\rightarrow$ instancie `g1 @t2` avec `v1: manger @t2` et trace des arcs de coréférence vers `n1` et `n2`.
+- *À $t_3$ (Prédication 2) :* `$svo chien $a manger $a $2 $e` $\rightarrow$ instancie `g2 @t3` avec un nouveau nœud `n3: chien @t3` et réutilise `n2` par coréférence.
 
 ```mermaid
 flowchart TD
-    n1(n1 homme @t1)
-    n2(n2 pomme @t1)
+    subgraph abo1 [abo1 @t1 - Registre actif]
+        n1(1: n1 homme @t1)
+        n2(2: n2 pomme @t1)
+    end
 
     subgraph g1 [g1 @t2]
         v1(v1 manger @t2)
     end
     subgraph g2 [g2 @t3]
-        v2(v2 aimer @t3)
-    end
-    subgraph g3 [g3 @t4]
-        v3(v3 aimer @t4)
-        q1[beaucoup @t4] -.->|qual @t4| v3
+        v2(v2 manger @t3) -->|sujet @t3| n3(n3 chien @t3)
     end
 
     v1 -.->|sujet coref @t2| n1
     v1 -.->|objet coref @t2| n2
-    v2 -.->|sujet coref @t3| n1
     v2 -.->|objet coref @t3| n2
-    v3 -.->|sujet coref @t4| n1
-    v3 -.->|objet coref @t4| n2
 ```
+
+##### 3.2. La coréférence par recherche récente (`$lst`)
+
+Pour désigner un référent déjà présent sur le Tableau Noir sans passer par `$1`–`$3` (par exemple pour ré-thématiser un personnage dans un nouveau `$abo`, ou pour distinguer deux entités de même nature), le constructeur **`$lst`** (*last*) exploite l'horodatage pragmatique `@t_k`.
+
+Sa syntaxe suit le même modèle que les chaînes de qualification `$x` :
+
+```
+$lst <tête> [$q <qual_1> ... ] [$e]
+```
+
+Contrairement à `$x`, les qualificatifs de `$lst` ne créent pas de nouveaux arcs : ils servent de **critères de filtrage**. La Machine Virtuelle remonte l'horloge `@t_k` et retourne le nœud le plus récent portant `<tête>` et vérifiant les qualifications demandées.
+
+> **Exemple :** si le Tableau Noir contient un « homme grand » (`@t1`) et un « homme petit » (`@t2`), l'instruction `$abo $lst homme grand $a chien $e` ouvre un nouveau registre thématique en pointant directement vers l'instance existante de « l'homme grand » (`@t1`), sans créer de doublon et sans violer l'interdiction d'utiliser `$1`–`$3` dans `$abo`.
+
 
 ---
 
