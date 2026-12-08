@@ -4,34 +4,34 @@
 
 ## Introduction
 
-Le **Nuudiri** est une langue construite conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation sémantique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
+Le **Nuudiri** est une langue construite conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation symbolique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
 ### Principes directeurs
 * **Auto-ségrégation lexicale :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un [document dédié](./nuudiri--une-morphologie-isolant-automatiquement-les-mots.md)) garantissent l'isolation automatique des mots dans le flux sonore.
 * **Invariabilité morphologique :** Les lexèmes sont strictement invariables ; toute relation grammaticale est portée par la structure.
-* **Non-ambiguïté syntaxique et sémantique :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
-* **Arguments implicites résolus :** L'omission d'arguments est permise sans ambiguïté grâce à la gestion explicite de contextes. Ce principe reproduit l'économie d'effort des locuteurs tout en leur offrant des leviers d'attention et d'emphase.
+* **Non-ambiguïté syntaxique et grammaticale :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
+* **Arguments implicites résolus :** Des arguments implicites pourraient être permis grâce à la gestion explicite de contextes (ça reste à décider). Ce principe reproduirait l'économie d'effort des locuteurs tout en leur offrant des leviers d'attention et d'emphase.
 * **Délimitation explicite des schémas :** Utilisation de particules en préposition (constructeurs), en postposition interne (séparateurs d'arguments `$a`) et en postposition finale (clôtures `$e`).
 * **Limitation de la récursivité :** La syntaxe privilégie des mécanismes linéaires et contextuels pour éviter l'empilement récursif de schémas emboîtés, tout en conservant la capacité de représenter des structures complexes. Il ne s'agit pas de faire parler les locuteurs dans un langage de programmation à la Lisp ! Toutefois, certains emboîtements bien définis et limités sont permis, là encore, pour soutenir un principe d'économie d'effort des locuteurs.
 * **Indépendance vis-à-vis des langues naturelles :** Les choix architecturaux sont guidés par la clarté logique et cognitive plutôt que par le calque des langues existantes — même si l'on retrouvera, par convergence, des mécanismes présents dans certaines langues naturelles.
 
 ### Architecture générale : le Tableau Noir et la Machine Virtuelle
 L'interprétation d'un discours en Nuudiri repose sur la synchronisation entre les interlocuteurs de deux espaces :
-1. **Le Tableau Noir (*Blackboard*) :** L'espace de représentation sémantique (analogue à une zone de dessin). Il contient un **univers de graphes emboîtés**, mouvant et en construction permanente.
+1. **Le Tableau Noir (*Blackboard*) :** L'espace de représentation symbolique (analogue à une zone de dessin). Il contient un **univers de graphes emboîtés**, mouvant et en construction permanente.
 2. **Le Contexte d'Exécution (Machine Virtuelle) :** Un ensemble de registres et de pointeurs (thèmes, foyer d'attention, tampons d'attente) qui mémorisent les étapes de construction et permettent de relier les instructions linéaires aux éléments déjà tracés sur le tableau noir.
 
 ---
 
-## 1. L'Univers des Graphes Emboîtés (Modèle Sémantique)
+## 1. L'Univers des Graphes Emboîtés (Modèle Grammatical)
 
 Avant de définir le jeu d'instructions (les constructeurs syntaxiques), nous définissons les objets mathématiques qui se dessinent sur le Tableau Noir.
 
 ### 1.1. Primitives et inspiration théorique
 Notre guide historique pour cette modélisation — bien que nous nous en écarterons sur plusieurs points d'ingénierie — est la **syntaxe structurale de Lucien Tesnière** (grammaire de dépendance et notion de *stemma*), où le verbe constitue le **nœud régissant** qui commande ses subordonnés. Nous utilisons toutefois la terminologie grammaticale usuelle (**Sujet**, **Verbe**, **Objet**, **Qualificatif**, **Circonstant**) comme étiquettes principales.
 
-L'univers sémantique sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
+L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
 * **Nœuds atomiques ($v \in V$) :** Représentent des concepts, des entités ou des prédicats instanciés (ex. : `manger`, `homme`, `pomme`). Chaque instanciation crée un identifiant unique (`n1`, `n2`, etc.), permettant de distinguer deux occurrences d'un même concept ou de pointer plusieurs fois vers la même instance.
 * **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `qual`, `when`, etc.). On distingue deux catégories d'arcs :
   * *Les arcs directs :* posés explicitement par l'acte de parole courant.
@@ -52,9 +52,7 @@ Ce modèle de temps discret induit un **ordre total** sur les étapes de constru
 
 ### 1.2. Validation sur des cas d'école
 
-*(Note graphique : dans les diagrammes ci-dessous, les horodatages pragmatiques `@t_k` sont omis sur les cas élémentaires 1 et 2 pour la lisibilité, puis illustrés sur les cas contextuels 3 et 4).*
-
-Sur le plan **sémantique** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
+Sur le plan **grammatical** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
 
 ---
 
@@ -64,7 +62,7 @@ Sur le plan **sémantique** (le graphe non horodaté), `$svo`, `$vso` et `$osv` 
 
 Le constructeur `$svo` correspond au schéma canonique **Sujet-Verbe-Objet**. Ses variantes `$vso` (Verbe-Sujet-Objet) et `$osv` (Objet-Sujet-Verbe) permettent au locuteur de moduler l'emphase en plaçant respectivement l'action ou le patient en tête d'énoncé.
 
-D'un point de vue **strictement sémantique** (topologie du graphe), ces trois syntaxes construisent la même relation : le **Verbe** (`manger`) est le nœud racine, d'où partent deux arcs vers le **Sujet** (`homme`, *prime actant* chez Tesnière) et l'**Objet** (`pomme`, *second actant*).
+D'un point de vue **strictement grammatical** (topologie du graphe), ces trois syntaxes construisent la même relation : le **Verbe** (`manger`) est le nœud racine, d'où partent deux arcs vers le **Sujet** (`homme`, *prime actant* chez Tesnière) et l'**Objet** (`pomme`, *second actant*).
 
 En revanche, l'**horodatage pragmatique** (`@t1`, `@t2`, `@t3`, `@t4`) révèle la différence dynamique entre les trois énoncés :
 
@@ -191,61 +189,131 @@ flowchart TD
 
 ---
 
-#### Cas 3 : Thématisation (`$abo`, `$1`–`$3`) et coréférence par recherche (`$lst`)
+#### Cas 3 : La coréférence par recherche récente (`$lst`)
 
-Le mécanisme de thématisation permet d'éviter les répétitions tout en conservant une Machine Virtuelle **sans pile**, pilotée uniquement par des registres fixes inscrits sur le Tableau Noir.
+Le constructeur **`$lst`** (*last*) permet de désigner un nœud déjà présent sur le Tableau Noir en exploitant l'horodatage pragmatique (`@t_k`).
 
-##### 3.1. Le banc de registres thématiques (`$abo` et `$1`, `$2`, `$3`)
+* **Dualité avec `$x` :** `$lst` suit exactement la même syntaxe qu'une chaîne de qualification `$x` (avec la même règle d'élision du premier `$q`, et du `$e` final lorsqu'il est borné par un `$a` ou un `$e` englobant) :
+  ```text
+  $lst <tête> [$q <qual_1> ... ] [$e]
+  ```
+* **Filtrage vs Construction :** contrairement à `$x` qui *crée* de nouveaux nœuds et arcs `qual`, `$lst` *filtre* l'existant. La Machine Virtuelle remonte la ligne d'horodatage `@t_k` en arrière et retourne le nœud le plus récent portant `<tête>` et vérifiant l'ensemble des qualifications demandées.
 
-Le constructeur **`$abo`** (*about*) crée une boîte horodatée contenant une liste ordonnée de référents (limitée à 3 ou 4 éléments pour rester légère en charge cognitive). La Machine Virtuelle maintient un pointeur vers la boîte `$abo` la plus récente.
+> **Énoncé cible :** « Un grand homme mange une pomme. Un petit homme mange une poire. Le grand homme regarde la pomme. »
 
-- **Accès explicite et non destructif :** les référents du `$abo` actif sont désignés par leur rang (`$1`, `$2`, `$3`). Consulter un registre n'efface rien : les référents restent disponibles tant qu'un nouveau `$abo` ne remplace pas le pointeur actif.
-- **Orthogonalité syntaxique :** `$1`, `$2`, `$3` se comportent exactement comme des lexèmes ordinaires (les séparateurs `$a` restent obligatoires, et chaque registre peut être qualifié normalement, par exemple `$1 grand`).
-- **Absence de récursivité :** il est interdit d'utiliser `$1`, `$2`, `$3` à l'intérieur d'un nouveau constructeur `$abo`.
-
-> **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. Un chien la mange. »
-
-- *À $t_1$ (Thématisation) :* `$abo homme $a pomme $e` $\rightarrow$ crée la boîte `abo1 @t1` contenant `n1: homme` (rang 1) et `n2: pomme` (rang 2), et met à jour le pointeur actif.
-- *À $t_2$ (Prédication 1) :* `$svo $1 $a manger $a $2 $e` $\rightarrow$ instancie `g1 @t2` avec `v1: manger @t2` et trace des arcs de coréférence vers `n1` et `n2`.
-- *À $t_3$ (Prédication 2) :* `$svo chien $a manger $a $2 $e` $\rightarrow$ instancie `g2 @t3` avec un nouveau nœud `n3: chien @t3` et réutilise `n2` par coréférence.
+* *À $t_1$ :* `$svo homme grand $a manger $a pomme $e` $\rightarrow$ crée `g1 @t1` avec `n1: homme` (qualifié par `grand`), `v1: manger`, `n2: pomme`.
+* *À $t_2$ :* `$svo homme petit $a manger $a poire $e` $\rightarrow$ crée `g2 @t2` avec `n3: homme` (qualifié par `petit`), `v2: manger`, `n4: poire`.
+* *À $t_3$ :* `$svo $lst homme grand $a regarder $a $lst pomme $e` $\rightarrow$ crée `g3 @t3` avec `v3: regarder`. Pour le sujet, `$lst homme grand` remonte le temps, ignore `n3` (qui est `petit`) et pointe sur `n1`. Pour l'objet, `$lst pomme` pointe sur `n2`.
 
 ```mermaid
 flowchart TD
-    subgraph abo1 [abo1 @t1 - Registre actif]
-        n1(1: n1 homme @t1)
-        n2(2: n2 pomme @t1)
+    subgraph g1 [g1 @t1]
+        v1(v1 manger @t1) -->|sujet| n1(n1 homme @t1)
+        v1 -->|objet| n2(n2 pomme @t1)
+        q1[grand @t1] -.->|qual| n1
+    end
+    subgraph g2 [g2 @t2]
+        v2(v2 manger @t2) -->|sujet| n3(n3 homme @t2)
+        v2 -->|objet| n4(n4 poire @t2)
+        q2[petit @t2] -.->|qual| n3
+    end
+    subgraph g3 [g3 @t3]
+        v3(v3 regarder @t3)
+    end
+
+    v3 -.->|sujet coref @t3| n1
+    v3 -.->|objet coref @t3| n2
+```
+
+---
+
+#### Cas 4 : Les registres nommés à la volée (`$sto`, `$rcl`)
+
+Pour éviter les recherches par filtrage ou les répétitions de syntagmes longs, la Machine Virtuelle dispose d'une **table associative de registres globaux** (clé $\rightarrow$ nœud), inscrite sur le Tableau Noir :
+
+* **`$sto <clé>` (*store*) :** placé en fin d'argument, il mémorise le nœud tête de cet argument sous l'étiquette `<clé>`. Toute nouvelle assignation sur une `<clé>` déjà utilisée écrase la référence précédente (l'historique reste néanmoins traçable via `@t_k`).
+* **`$rcl <clé>` (*recall*) :** rappelle le nœud actuellement stocké sous `<clé>` et trace un arc de coréférence vers lui.
+* **Contrainte syntaxique :** `<clé>` est strictement **un seul mot** (classificateur sémantique, nom de rôle, nombre, etc. — la typologie des clés reste ouverte à ce stade).
+* **Orthogonalité :** `$rcl <clé>` se comporte comme un lexème ordinaire ; il peut être qualifié normalement (ex. `$rcl humain fatigué`) et les séparateurs `$a` restent obligatoires.
+
+> **Énoncé cible :** « Un homme mange une pomme rouge. Il l'aime beaucoup. »
+
+* *À $t_1$ :* `$svo homme $sto humain $a manger $a pomme rouge $sto fruit $e` $\rightarrow$ crée `g1 @t1` et enregistre `registre["humain"] = n1` et `registre["fruit"] = n2`.
+* *À $t_2$ :* `$svo $rcl humain $a aimer beaucoup $a $rcl fruit $e` $\rightarrow$ crée `g2 @t2` avec `v2: aimer` (qualifié par `beaucoup`) et résout les deux actants vers `n1` et `n2`.
+
+```mermaid
+flowchart TD
+    subgraph reg [Registres @t1]
+        r1["humain -> n1"]
+        r2["fruit -> n2"]
+    end
+    subgraph g1 [g1 @t1]
+        v1(v1 manger @t1) -->|sujet| n1(n1 homme @t1)
+        v1 -->|objet| n2(n2 pomme @t1)
+        q1[rouge @t1] -.->|qual| n2
+    end
+    subgraph g2 [g2 @t2]
+        v2(v2 aimer @t2)
+        q2[beaucoup @t2] -.->|qual| v2
+    end
+
+    v2 -.->|sujet coref @t2| n1
+    v2 -.->|objet coref @t2| n2
+```
+
+---
+
+#### Cas 5 : La thématisation pragmatique (`$abo`)
+
+Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement un décor ou des personnages sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent.  
+
+* **Découplage :** `$abo` instancie des nœuds (éventuellement qualifiés) dans une boîte thématique horodatée. Il ne possède pas de mécanique de coréférence propre : il s'appuie directement sur `$sto`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures. 
+* **Souplesse de ré-thématisation :** rien n'interdit d'utiliser `$rcl` ou `$lst` à l'intérieur d'un nouveau `$abo` pour conserver un personnage déjà introduit tout en renouvelant le reste de la scène.
+
+> **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. À propos de cet homme et d'un chien. Il le caresse. »
+
+* *À $t_1$ (Thème 1) :* `$abo homme $sto humain $a pomme $sto fruit $e` $\rightarrow$ instancie `n1: homme` (`humain`) et `n2: pomme` (`fruit`).
+*  *À $t_2$ (Prédication 1) :* `$svo $rcl humain $a manger $a $rcl fruit $e` $\rightarrow$ relie `n1` et `n2` via `manger`. 
+*  *À $t_3$ (Thème 2) :* `$abo $rcl humain $a chien $sto animal $e` $\rightarrow$ remet `n1` au premier plan et introduit `n3: chien` (`animal`).
+* *À $t_4$ (Prédication 2) :* `$svo $rcl humain $a caresser $a $rcl animal $e` $\rightarrow$ relie `n1` et `n3` via `caresser`.
+
+```mermaid
+flowchart TD
+    subgraph reg [Registres]
+        r1["humain -> n1 (@t1)"]
+        r2["fruit -> n2 (@t1)"]
+        r3["animal -> n3 (@t3)"]
+    end
+
+    subgraph abo1 [abo1 @t1 - Thème 1]
+        n1(n1 homme @t1)
+        n2(n2 pomme @t1)
     end
 
     subgraph g1 [g1 @t2]
         v1(v1 manger @t2)
     end
-    subgraph g2 [g2 @t3]
-        v2(v2 manger @t3) -->|sujet @t3| n3(n3 chien @t3)
+
+    subgraph abo2 [abo2 @t3 - Thème 2]
+        n3(n3 chien @t3)
+    end
+
+    subgraph g2 [g2 @t4]
+        v2(v2 caresser @t4)
     end
 
     v1 -.->|sujet coref @t2| n1
     v1 -.->|objet coref @t2| n2
-    v2 -.->|objet coref @t3| n2
+
+    abo2 -.->|thème coref @t3| n1
+
+    v2 -.->|sujet coref @t4| n1
+    v2 -.->|objet coref @t4| n3
 ```
-
-##### 3.2. La coréférence par recherche récente (`$lst`)
-
-Pour désigner un référent déjà présent sur le Tableau Noir sans passer par `$1`–`$3` (par exemple pour ré-thématiser un personnage dans un nouveau `$abo`, ou pour distinguer deux entités de même nature), le constructeur **`$lst`** (*last*) exploite l'horodatage pragmatique `@t_k`.
-
-Sa syntaxe suit le même modèle que les chaînes de qualification `$x` :
-
-```
-$lst <tête> [$q <qual_1> ... ] [$e]
-```
-
-Contrairement à `$x`, les qualificatifs de `$lst` ne créent pas de nouveaux arcs : ils servent de **critères de filtrage**. La Machine Virtuelle remonte l'horloge `@t_k` et retourne le nœud le plus récent portant `<tête>` et vérifiant les qualifications demandées.
-
-> **Exemple :** si le Tableau Noir contient un « homme grand » (`@t1`) et un « homme petit » (`@t2`), l'instruction `$abo $lst homme grand $a chien $e` ouvre un nouveau registre thématique en pointant directement vers l'instance existante de « l'homme grand » (`@t1`), sans créer de doublon et sans violer l'interdiction d'utiliser `$1`–`$3` dans `$abo`.
-
 
 ---
 
-#### Cas 4 : L'emboîtement de graphes et les circonstants (`$pre`, `$post`)
+#### Cas 6 : L'emboîtement de graphes et les circonstants (`$pre`, `$post`)
 > **Énoncé cible :** « Quand j'étais enfant, je buvais du lait chaque matin. »
 
 Lorsque le circonstant (au sens de Tesnière) est une proposition complète (`quand j'étais enfant`) ou un syntagme circonstanciel (`chaque matin`), le tableau noir matérialise des boîtes distinctes reliées à la prédication principale $g_2$ par des arcs circonstanciels (`when`), tandis que le référent `n1: moi` est partagé grâce à la perméabilité des frontières :
