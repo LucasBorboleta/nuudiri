@@ -33,7 +33,7 @@ Notre guide historique pour cette modélisation — bien que nous nous en écart
 
 L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
 * **Nœuds atomiques ($v \in V$) :** Représentent des concepts, des entités ou des prédicats instanciés (ex. : `manger`, `homme`, `pomme`). Chaque instanciation crée un identifiant unique (`n1`, `n2`, etc.), permettant de distinguer deux occurrences d'un même concept ou de pointer plusieurs fois vers la même instance.
-* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `qual`, `when`, etc.). On distingue deux catégories d'arcs :
+* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `qual`, `temps`, etc.). On distingue deux catégories d'arcs :
   * *Les arcs directs :* posés explicitement par l'acte de parole courant.
   * *Les arcs de coréférence (ou de résolution) :* déduits par la machine virtuelle lors de la résolution d'un argument implicite, d'une reprise thématique ou d'une anaphore.
 * **Graphes emboîtés ($g \in \mathcal{G}$) :** Un sous-graphe délimité (une « boîte » sur le tableau noir) regroupant un ensemble de nœuds et d'arcs.
