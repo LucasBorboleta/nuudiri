@@ -314,32 +314,55 @@ flowchart TD
 ---
 
 #### Cas 6 : L'emboîtement de graphes et les circonstants (`$pre`, `$post`)
-> **Énoncé cible :** « Quand j'étais enfant, je buvais du lait chaque matin. »
 
-Lorsque le circonstant (au sens de Tesnière) est une proposition complète (`quand j'étais enfant`) ou un syntagme circonstanciel (`chaque matin`), le tableau noir matérialise des boîtes distinctes reliées à la prédication principale $g_2$ par des arcs circonstanciels (`when`), tandis que le référent `n1: moi` est partagé grâce à la perméabilité des frontières :
+Pour situer une prédication dans le temps, l'espace, la cause ou la manière — notamment lorsque le circonstant est lui-même un syntagme complexe ou une proposition complète —, le Nuudiri utilise deux constructeurs symétriques : **`$pre`** (circonstant antéposé) et **`$post`** (circonstant postposé).
 
-* *À $t_1$ (Circonstant antéposé) :* `$pre $when $svo moi $a enfant $e $e` $\rightarrow$ crée la boîte `g1 @t1` et la place en attente.
-* *À $t_2$ (Prédication principale) :* `$svo moi $a boire $a lait $e` $\rightarrow$ crée la boîte `g2 @t2`, résout la coréférence sur `n1: moi`, et rattache aussitôt `g1` à `g2` (`when @t2`).
-* *À $t_3$ (Circonstant postposé) :* `$post $when matin chaque $e` $\rightarrow$ crée la boîte `g3 @t3` et la rattache rétroactivement à `g2` (`when @t3`).
+* **Relation portée par le lexique (`M2`) :** afin d'économiser le budget des particules `M1`, la nature de la relation circonstancielle (`temps`, `lieu`, `cause`, `avant`, `après`, etc.) est un lexème ordinaire placé en premier argument :
+  ```text
+  $pre <relation> $a <circonstant complexe> $e
+  $post <relation> $a <circonstant complexe> $e
+  ```
+* **Enchaînement parallèle :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle au même **bloc principal** (limité aux schémas prédicatifs `$svo`, `$vso`, `$osv`).
+* **Boîte de contexte englobante :** le premier `$pre` (ou le bloc principal en l'absence de `$pre`) ouvre une **boîte de contexte** qui encapsule tous les `$pre`, le bloc principal et tous les `$post` associés. Cette boîte se ferme implicitement dès qu'une instruction qui n'est pas un `$post` survient (ou en fin de discours).
+
+> **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
+
+* *À $t_0$ (Ancres déictiques) :* le nœud `$me @t0` est pré-existant sur le Tableau Noir.
+* *À $t_1$ (Circonstant antéposé 1) :* `$pre temps $a $svo $me $a être-enfant $e $e` $\rightarrow$ ouvre la boîte de contexte `ctx1`, crée `g1 @t1` avec le prédicat unaire `être-enfant` relié à `$me`, et la place en attente.
+* *À $t_2$ (Circonstant antéposé 2) :* `$pre temps $a $svo $me $a habiter $a campagne $e $e` $\rightarrow$ crée `g2 @t2` (relié à `$me`) et l'ajoute en attente dans `ctx1`.
+* *À $t_3$ (Bloc principal) :* `$svo $me $a boire $a lait $e` $\rightarrow$ crée `g3 @t3` dans `ctx1`, relie `boire` à `$me`, et rattache immédiatement `g1` et `g2` à `g3` (`temps @t3`).
+* *À $t_4$ (Circonstant postposé 1) :* `$post temps $a matin chaque $e` $\rightarrow$ crée `g4 @t4` dans `ctx1` et la rattache à `g3` (`temps @t4`).
+* *À $t_5$ (Circonstant postposé 2) :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ crée `g5 @t5` dans `ctx1`, relie `commencer` à `$me`, et la rattache à `g3` (`avant @t5`). En l'absence d'autre `$post`, la boîte `ctx1` se ferme.
 
 ```mermaid
 flowchart TD
-    n1(n1 moi @t1)
+    subgraph ctx1 [ctx1 - Boîte de contexte]
+        subgraph g1 [g1 - $pre 1]
+            v1(être-enfant) -->|sujet| m1([$me])
+        end
 
-    subgraph g1 [g1 @t1 Circonstant antéposé]
-        v1(v1 être @t1) -->|attribut @t1| n2(n2 enfant @t1)
-    end
-    subgraph g2 [g2 @t2 Prédication principale]
-        v2(v2 boire @t2) -->|objet @t2| n3(n3 lait @t2)
-    end
-    subgraph g3 [g3 @t3 Circonstant postposé]
-        n4(n4 matin @t3)
-        q1[chaque @t3] -.->|qual @t3| n4
-    end
+        subgraph g2 [g2 - $pre 2]
+            v2(habiter) -->|sujet| m2([$me])
+            v2 -->|objet| n1(campagne)
+        end
 
-    v1 -->|sujet @t1| n1
-    v2 -.->|sujet coref @t2| n1
-    g2 ==>|when @t2| g1
-    g2 ==>|when @t3| g3
-```
+        subgraph g3 [g3 - Bloc principal]
+            v3(boire) -->|sujet| m3([$me])
+            v3 -->|objet| n2(lait)
+        end
 
+        subgraph g4 [g4 - $post 1]
+            n3(matin)
+            q1[chaque] -.->|qual| n3
+        end
+
+        subgraph g5 [g5 - $post 2]
+            v4(commencer) -->|sujet| m4([$me])
+            v4 -->|objet| n4(journée)
+        end
+
+        g3 ==>|temps| g1
+        g3 ==>|temps| g2
+        g3 ==>|temps| g4
+        g3 ==>|avant| g5
+    end
