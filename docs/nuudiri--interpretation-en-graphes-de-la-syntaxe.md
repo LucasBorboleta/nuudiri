@@ -411,9 +411,9 @@ flowchart TD
             v4 -->|objet| n4(journée)
         end
 
-        g3 ==>|temps| g1
-        g3 ==>|temps| g2
-        g3 ==>|temps| g4
-        g3 ==>|avant| g5
+        g1 ==>|temps| g3
+        g2 ==>|temps| g3
+        g4 ==>|temps| g3
+        g5 ==>|avant| g3
     end
 ```
