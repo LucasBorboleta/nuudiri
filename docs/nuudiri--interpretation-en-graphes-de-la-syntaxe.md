@@ -313,30 +313,80 @@ flowchart TD
 
 ---
 
-#### Cas 6 : L'emboîtement de graphes et les circonstants (`$pre`, `$post`)
+#### Cas 6 : Les boîtes de contexte nommées (`$opn`, `$cls`)
+
+Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (une scène, un épisode, un récit, une hypothèse) sans recourir à des parenthèses anonymes difficiles à suivre à l'oral, le Nuudiri introduit une paire de macro-délimiteurs : **`$opn`** (*open*) et **`$cls`** (*close*).
+
+* **Clé sémantique obligatoire :** contrairement à la micro-clôture anonyme `$e` (qui ferme les schémas locaux `$svo`, `$x`, `$pre`, `$post`), `$opn` et `$cls` prennent obligatoirement en argument une **clé lexicale en un seul mot** (`M2`) porteuse de sens (ex. : `enfance`, `rêve`, `récit`) :
+  ```text
+  $opn <clé> ... $cls <clé>
+  ```
+* **Enregistrement automatique dans les registres :** dès que `$cls <clé>` ferme la boîte de contexte, la Machine Virtuelle enregistre automatiquement cette boîte réifiée dans la table associative (`$sto`/`$rcl`) sous l'étiquette `<clé>`. Il devient alors possible de désigner l'ensemble de la scène plus tard dans le discours via `$rcl <clé>`.
+* **Emboîtement maîtrisé :** les contextes peuvent s'emboîter (une boîte de contexte peut en contenir une autre), bien que la profondeur d'emboîtement soit encouragée à rester faible pour préserver la lisibilité cognitive. L'usage de clés sémantiques évite de compter les niveaux : le locuteur associe naturellement chaque `$cls <clé>` au `$opn <clé>` correspondant.
+* **Caractère optionnel :** pour des prédications simples et autonomes, l'encadrement `$opn ... $cls` n'est pas nécessaire.
+
+> **Énoncé cible :** « [Début journée] J'ai mangé une pomme. [Début rêve] Un chien volait. [Fin rêve] [Fin journée] J'aime ce rêve. »
+
+* *Ouverture de `journée` :* `$opn journée`
+* *Prédication 1 :* `$svo $me $a manger $a pomme $e`
+* *Contexte emboîté `rêve` :* `$opn rêve $svo chien $a voler $e $cls rêve` $\rightarrow$ ferme `rêve` et l'enregistre sous `registre["rêve"]`.
+* *Fermeture de `journée` :* `$cls journée` $\rightarrow$ ferme `journée` et l'enregistre sous `registre["journée"]`.
+* *Reprise ultérieure :* `$svo $me $a aimer $a $rcl rêve $e` $\rightarrow$ pointe directement sur la boîte `rêve`.
+
+```mermaid
+flowchart TD
+    subgraph ctx_j [ctx: journée]
+        subgraph g1 [g1]
+            v1(manger) -->|sujet| m1([$me])
+            v1 -->|objet| n1(pomme)
+        end
+
+        subgraph ctx_r [ctx: rêve]
+            subgraph g2 [g2]
+                v2(voler) -->|sujet| n2(chien)
+            end
+        end
+    end
+
+    subgraph g3 [g3]
+        v3(aimer) -->|sujet| m2([$me])
+    end
+
+    v3 -.->|objet coref| ctx_r
+```
+
+---
+
+#### Cas 7 : Les circonstants complexes (`$pre`, `$post`) dans un contexte
 
 Pour situer une prédication dans le temps, l'espace, la cause ou la manière — notamment lorsque le circonstant est lui-même un syntagme complexe ou une proposition complète —, le Nuudiri utilise deux constructeurs symétriques : **`$pre`** (circonstant antéposé) et **`$post`** (circonstant postposé).
 
 * **Relation portée par le lexique (`M2`) :** afin d'économiser le budget des particules `M1`, la nature de la relation circonstancielle (`temps`, `lieu`, `cause`, `avant`, `après`, etc.) est un lexème ordinaire placé en premier argument :
   ```text
   $pre <relation> $a <circonstant complexe> $e
+  <bloc principal>
   $post <relation> $a <circonstant complexe> $e
   ```
 * **Enchaînement parallèle :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle au même **bloc principal** (limité aux schémas prédicatifs `$svo`, `$vso`, `$osv`).
-* **Boîte de contexte englobante :** le premier `$pre` (ou le bloc principal en l'absence de `$pre`) ouvre une **boîte de contexte** qui encapsule tous les `$pre`, le bloc principal et tous les `$post` associés. Cette boîte se ferme implicitement dès qu'une instruction qui n'est pas un `$post` survient (ou en fin de discours).
+* **Unification avec les boîtes de contexte (`$opn`, `$cls`) :** l'ensemble formé par les `$pre`, le bloc principal et les `$post` vit au sein d'une **boîte de contexte englobante** :
+  * *Forme explicite (recommandée pour les scènes complexes ou réutilisables) :* encadrée par `$opn <clé> ... $cls <clé>`. Elle lève toute ambiguïté lorsqu'il n'y a que des `$post` (sans `$pre`) ou que des `$pre` (sans `$post`), et permet de réutiliser la scène complète via `$rcl <clé>`.
+  * *Forme abrégée (implicite) :* si `$opn`/`$cls` sont omis, le premier `$pre` (ou le bloc principal en l'absence de `$pre`) ouvre implicitement une boîte de contexte anonyme, qui se ferme paresseusement dès qu'une instruction autre qu'un `$post` survient (ou en fin de discours).
 
 > **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
 
-* *À $t_0$ (Ancres déictiques) :* le nœud `$me @t0` est pré-existant sur le Tableau Noir.
-* *À $t_1$ (Circonstant antéposé 1) :* `$pre temps $a $svo $me $a être-enfant $e $e` $\rightarrow$ ouvre la boîte de contexte `ctx1`, crée `g1 @t1` avec le prédicat unaire `être-enfant` relié à `$me`, et la place en attente.
-* *À $t_2$ (Circonstant antéposé 2) :* `$pre temps $a $svo $me $a habiter $a campagne $e $e` $\rightarrow$ crée `g2 @t2` (relié à `$me`) et l'ajoute en attente dans `ctx1`.
-* *À $t_3$ (Bloc principal) :* `$svo $me $a boire $a lait $e` $\rightarrow$ crée `g3 @t3` dans `ctx1`, relie `boire` à `$me`, et rattache immédiatement `g1` et `g2` à `g3` (`temps @t3`).
-* *À $t_4$ (Circonstant postposé 1) :* `$post temps $a matin chaque $e` $\rightarrow$ crée `g4 @t4` dans `ctx1` et la rattache à `g3` (`temps @t4`).
-* *À $t_5$ (Circonstant postposé 2) :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ crée `g5 @t5` dans `ctx1`, relie `commencer` à `$me`, et la rattache à `g3` (`avant @t5`). En l'absence d'autre `$post`, la boîte `ctx1` se ferme.
+* *Ouverture du contexte :* `$opn enfance`
+* *Circonstant antéposé 1 :* `$pre temps $a $svo $me $a être-enfant $e $e`
+* *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $e $e`
+* *Bloc principal :* `$svo $me $a boire $a lait $e` $\rightarrow$ rattache immédiatement les deux `$pre` en attente (`temps`).
+* *Circonstant postposé 1 :* `$post temps $a matin chaque $e` $\rightarrow$ se rattache au bloc principal (`temps`).
+* *Circonstant postposé 2 :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ se rattache au bloc principal (`avant`).
+* *Fermeture du contexte :* `$cls enfance` $\rightarrow$ clôt la boîte `enfance` et l'enregistre dans les registres.
+
+*(Note graphique : pour la lisibilité, les horodatages, les identifiants de nœuds et la fusion des coréférences vers `$me` sont omis dans ce diagramme.)*
 
 ```mermaid
 flowchart TD
-    subgraph ctx1 [ctx1 - Boîte de contexte]
+    subgraph ctx1 [ctx: enfance]
         subgraph g1 [g1 - $pre 1]
             v1(être-enfant) -->|sujet| m1([$me])
         end
@@ -366,3 +416,4 @@ flowchart TD
         g3 ==>|temps| g4
         g3 ==>|avant| g5
     end
+```
