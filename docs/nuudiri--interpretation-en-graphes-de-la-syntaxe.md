@@ -140,7 +140,7 @@ Pour alléger le discours, la grammaire autorise l'**élision contrôlée** des 
 ```mermaid
 flowchart TD
     n1(n1 homme)
-    q1[q1 petit] -.->|qual| n1
+    q1[q1 petit] -->|qual| n1
 ```
 
 **Exemple B (chaîne ramifiée et composée) :** « un très grand chapeau vert clair »
@@ -153,10 +153,10 @@ flowchart TD
 ```mermaid
 flowchart TD
     n1(n1 chapeau)
-    q1[q1 grand] -.->|qual| n1
-    q2[q2 très] -.->|qual| q1
-    q3[q3 vert] -.->|qual| n1
-    q4[q4 clair] -.->|qual| q3
+    q1[q1 grand] -->|qual| n1
+    q2[q2 très] -->|qual| q1
+    q3[q3 vert] -->|qual| n1
+    q4[q4 clair] -->|qual| q3
 ```
 
 ##### 2.2. Emboîtement des chaînes de qualification dans le schéma `$svo`
@@ -179,11 +179,11 @@ flowchart TD
         n1(n1 porter) -->|sujet| n2(n2 homme)
         n1 -->|objet| n3(n3 chapeau)
 
-        q1[q1 petit] -.->|qual| n2
-        q2[q2 grand] -.->|qual| n3
-        q3[q3 très] -.->|qual| q2
-        q4[q4 vert] -.->|qual| n3
-        q5[q5 clair] -.->|qual| q4
+        q1[q1 petit] -->|qual| n2
+        q2[q2 grand] -->|qual| n3
+        q3[q3 très] -->|qual| q2
+        q4[q4 vert] -->|qual| n3
+        q5[q5 clair] -->|qual| q4
     end
 ```
 
@@ -210,12 +210,12 @@ flowchart TD
     subgraph g1 [g1 @t1]
         v1(v1 manger @t1) -->|sujet| n1(n1 homme @t1)
         v1 -->|objet| n2(n2 pomme @t1)
-        q1[grand @t1] -.->|qual| n1
+        q1[grand @t1] -->|qual| n1
     end
     subgraph g2 [g2 @t2]
         v2(v2 manger @t2) -->|sujet| n3(n3 homme @t2)
         v2 -->|objet| n4(n4 poire @t2)
-        q2[petit @t2] -.->|qual| n3
+        q2[petit @t2] -->|qual| n3
     end
     subgraph g3 [g3 @t3]
         v3(v3 regarder @t3)
@@ -244,17 +244,17 @@ Pour éviter les recherches par filtrage ou les répétitions de syntagmes longs
 ```mermaid
 flowchart TD
     subgraph reg [Registres @t1]
-        r1["humain -> n1"]
-        r2["fruit -> n2"]
+        r1["humain : n1"]
+        r2["fruit : n2"]
     end
     subgraph g1 [g1 @t1]
         v1(v1 manger @t1) -->|sujet| n1(n1 homme @t1)
         v1 -->|objet| n2(n2 pomme @t1)
-        q1[rouge @t1] -.->|qual| n2
+        q1[rouge @t1] -->|qual| n2
     end
     subgraph g2 [g2 @t2]
         v2(v2 aimer @t2)
-        q2[beaucoup @t2] -.->|qual| v2
+        q2[beaucoup @t2] -->|qual| v2
     end
 
     v2 -.->|sujet coref @t2| n1
@@ -280,9 +280,9 @@ Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche
 ```mermaid
 flowchart TD
     subgraph reg [Registres]
-        r1["humain -> n1 (@t1)"]
-        r2["fruit -> n2 (@t1)"]
-        r3["animal -> n3 (@t3)"]
+        r1["humain : n1 (@t1)"]
+        r2["fruit : n2 (@t1)"]
+        r3["animal : n3 (@t3)"]
     end
 
     subgraph abo1 [abo1 @t1 - Thème 1]
@@ -403,7 +403,7 @@ flowchart TD
 
         subgraph g4 [g4 - $post 1]
             n3(matin)
-            q1[chaque] -.->|qual| n3
+            q1[chaque] -->|qual| n3
         end
 
         subgraph g5 [g5 - $post 2]
@@ -411,9 +411,9 @@ flowchart TD
             v4 -->|objet| n4(journée)
         end
 
-        g1 ==>|temps| g3
-        g2 ==>|temps| g3
-        g4 ==>|temps| g3
-        g5 ==>|avant| g3
+        g1 -->|temps| g3
+        g2 -->|temps| g3
+        g4 -->|temps| g3
+        g5 -->|avant| g3
     end
 ```
