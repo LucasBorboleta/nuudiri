@@ -36,11 +36,11 @@ flowchart TD
         n1(n1 porter) -->|sujet| n2(n2 homme)
         n1 -->|objet| n3(n3 chapeau)
 
-        q1[q1 petit] -.->|qual| n2
-        q2[q2 grand] -.->|qual| n3
-        q3[q3 très] -.->|qual| q2
-        q4[q4 vert] -.->|qual| n3
-        q5[q5 clair] -.->|qual| q4
+        q1[q1 petit] -->|qual| n2
+        q2[q2 grand] -->|qual| n3
+        q3[q3 très] -->|qual| q2
+        q4[q4 vert] -->|qual| n3
+        q5[q5 clair] -->|qual| q4
     end
 ```
 
