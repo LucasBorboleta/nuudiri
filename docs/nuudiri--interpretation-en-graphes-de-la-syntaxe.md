@@ -386,34 +386,27 @@ Pour situer une prédication dans le temps, l'espace, la cause ou la manière �
 
 ```mermaid
 flowchart TD
-    subgraph ctx1 [ctx: enfance]
-        subgraph g1 [g1 - $pre 1]
-            v1(être-enfant) -->|sujet| m1([$me])
-        end
-
-        subgraph g2 [g2 - $pre 2]
-            v2(habiter) -->|sujet| m2([$me])
-            v2 -->|objet| n1(campagne)
-        end
-
-        subgraph g3 [g3 - Bloc principal]
-            v3(boire) -->|sujet| m3([$me])
-            v3 -->|objet| n2(lait)
-        end
-
-        subgraph g4 [g4 - $post 1]
-            n3(matin)
-            q1[chaque] -->|qual| n3
-        end
-
-        subgraph g5 [g5 - $post 2]
-            v4(commencer) -->|sujet| m4([$me])
-            v4 -->|objet| n4(journée)
-        end
-
-        g1 -->|temps| g3
-        g2 -->|temps| g3
-        g4 -->|temps| g3
-        g5 -->|avant| g3
+    subgraph reg [Registres]
+        r1["rêve : ctx_r"]
+        r2["journée : ctx_j"]
     end
+
+    subgraph ctx_j [ctx_j : journée]
+        subgraph g1 [g1]
+            v1(manger) -->|sujet| m1([$me])
+            v1 -->|objet| n1(pomme)
+        end
+
+        subgraph ctx_r [ctx_r : rêve]
+            subgraph g2 [g2]
+                v2(voler) -->|sujet| n2(chien)
+            end
+        end
+    end
+
+    subgraph g3 [g3]
+        v3(aimer) -->|sujet| m2([$me])
+    end
+
+    v3 -.->|objet coref| ctx_r
 ```
