@@ -433,7 +433,7 @@ Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la 
   <bloc principal>
   $post <relation> $a <circonstant complexe> $e
   ```
-* **Portée strictement locale :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle à **un unique bloc principal** (limité aux schémas prédicatifs `$svo`, `$vso`, `$osv`), coincé entre le dernier `$pre` et le premier `$post`.
+* **Portée strictement locale :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle à **un unique bloc principal** (n'importe lequel des schémas prédicatifs définis en 2.1.1 : `$v`, `$sv`/`$vs`, `$ssv`/`$vss`, `$msv`/`$vms`, `$svo`/`$vso`/`$osv` ou `$svoi`/`$vsoi`/`$osvi`/`$isvo`), coincé entre le dernier `$pre` et le premier `$post`.
 * **Autonomie :** ce mécanisme fonctionne de façon autonome pour une phrase isolée, sans nécessiter l'ouverture d'une boîte de contexte `$opn ... $cls` (tout en pouvant naturellement apparaître à l'intérieur d'un contexte).
 
 > **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
