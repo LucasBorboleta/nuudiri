@@ -362,9 +362,9 @@ flowchart TD
 
 ---
 
-#### Cas 7 : Les circonstants complexes (`$pre`, `$post`) dans un contexte
+#### Cas 7 : Les circonstants complexes à portée locale (`$pre`, `$post`)
 
-Pour situer une prédication dans le temps, l'espace, la cause ou la manière — notamment lorsque le circonstant est lui-même un syntagme complexe ou une proposition complète —, le Nuudiri utilise deux constructeurs symétriques : **`$pre`** (circonstant antéposé) et **`$post`** (circonstant postposé).
+Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la manière — notamment lorsque le circonstant est lui-même un syntagme complexe ou une proposition complète —, le Nuudiri utilise deux constructeurs symétriques : **`$pre`** (circonstant antéposé) et **`$post`** (circonstant postposé).
 
 * **Relation portée par le lexique (`M2`) :** afin d'économiser le budget des particules `M1`, la nature de la relation circonstancielle (`temps`, `lieu`, `cause`, `avant`, `après`, etc.) est un lexème ordinaire placé en premier argument :
   ```text
@@ -372,53 +372,109 @@ Pour situer une prédication dans le temps, l'espace, la cause ou la manière �
   <bloc principal>
   $post <relation> $a <circonstant complexe> $e
   ```
-* **Enchaînement parallèle :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle au même **bloc principal** (limité aux schémas prédicatifs `$svo`, `$vso`, `$osv`).
-* **Unification avec les boîtes de contexte (`$opn`, `$cls`) :** l'ensemble formé par les `$pre`, le bloc principal et les `$post` vit au sein d'une **boîte de contexte englobante** :
-  * *Forme explicite (recommandée pour les scènes complexes ou réutilisables) :* encadrée par `$opn <clé> ... $cls <clé>`. Elle lève toute ambiguïté lorsqu'il n'y a que des `$post` (sans `$pre`) ou que des `$pre` (sans `$post`), et permet de réutiliser la scène complète via `$rcl <clé>`.
-  * *Forme abrégée (implicite) :* si `$opn`/`$cls` sont omis, le premier `$pre` (ou le bloc principal en l'absence de `$pre`) ouvre implicitement une boîte de contexte anonyme, qui se ferme paresseusement dès qu'une instruction autre qu'un `$post` survient (ou en fin de discours).
+* **Portée strictement locale :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle à **un unique bloc principal** (limité aux schémas prédicatifs `$svo`, `$vso`, `$osv`), coincé entre le dernier `$pre` et le premier `$post`.
+* **Autonomie :** ce mécanisme fonctionne de façon autonome pour une phrase isolée, sans nécessiter l'ouverture d'une boîte de contexte `$opn ... $cls` (tout en pouvant naturellement apparaître à l'intérieur d'un contexte).
 
 > **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
 
-* *Ouverture du contexte :* `$opn enfance`
-* *Circonstant antéposé 1 :* `$pre temps $a $svo $me $a être-enfant $e $e`
-* *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $e $e`
-* *Bloc principal :* `$svo $me $a boire $a lait $e` $\rightarrow$ rattache immédiatement les deux `$pre` en attente (`temps`).
-* *Circonstant postposé 1 :* `$post temps $a matin chaque $e` $\rightarrow$ se rattache au bloc principal (`temps`).
-* *Circonstant postposé 2 :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ se rattache au bloc principal (`avant`).
-* *Fermeture du contexte :* `$cls enfance` $\rightarrow$ clôt la boîte `enfance` et l'enregistre dans les registres.
+* *Circonstant antéposé 1 :* `$pre temps $a $svo $me $a être-enfant $e $e` $\rightarrow$ crée `g1` et la place en attente.
+* *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $e $e` $\rightarrow$ crée `g2` et la place en attente.
+* *Bloc principal :* `$svo $me $a boire $a lait $e` $\rightarrow$ crée `g3` et rattache immédiatement `g1` et `g2` vers `g3` (`temps`).
+* *Circonstant postposé 1 :* `$post temps $a matin chaque $e` $\rightarrow$ crée `g4` et la rattache vers `g3` (`temps`).
+* *Circonstant postposé 2 :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ crée `g5` et la rattache vers `g3` (`avant`).
 
 *(Note graphique : pour la lisibilité, les horodatages, les identifiants de nœuds et la fusion des coréférences vers `$me` sont omis dans ce diagramme.)*
 
 ```mermaid
 flowchart TD
-    subgraph ctx1 [ctx: enfance]
-        subgraph g1 [g1 - $pre 1]
-            v1(être-enfant) -->|sujet| m1([$me])
+    subgraph g1 [g1 - $pre 1]
+        v1(être-enfant) -->|sujet| m1([$me])
+    end
+
+    subgraph g2 [g2 - $pre 2]
+        v2(habiter) -->|sujet| m2([$me])
+        v2 -->|objet| n1(campagne)
+    end
+
+    subgraph g3 [g3 - Bloc principal]
+        v3(boire) -->|sujet| m3([$me])
+        v3 -->|objet| n2(lait)
+    end
+
+    subgraph g4 [g4 - $post 1]
+        n3(matin)
+        q1[chaque] -->|qual| n3
+    end
+
+    subgraph g5 [g5 - $post 2]
+        v4(commencer) -->|sujet| m4([$me])
+        v4 -->|objet| n4(journée)
+    end
+
+    g1 -->|temps| g3
+    g2 -->|temps| g3
+    g4 -->|temps| g3
+    g5 -->|avant| g3
+```
+
+---
+
+#### Cas 8 : La qualification d'un contexte (`$ctx`)
+
+Lorsqu'un locuteur se trouve à l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), il a souvent besoin de qualifier **l'ensemble de la scène** (cadre temporel, lieu, météo, ambiance) plutôt qu'une seule prédication isolée. C'est le rôle du constructeur **`$ctx`**.
+
+* **Orthogonalité syntaxique :** `$ctx` utilise exactement la même signature que `$pre` et `$post` :
+  ```text
+  $ctx <relation> $a <circonstant complexe>$e
+  ```
+* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les blocs `$ctx` peuvent être énoncés **avant**, **après**, ou **entrelacés** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ctx` sans tampon d'attente.
+* **Portée en cas d'emboîtement :** `$ctx` qualifie toujours le contexte actif le plus interne.
+* **Représentation graphique :** chaque boîte de contexte contient un nœud ancre générique **`([$ctx])`** représentant la scène elle-même ; tous les circonstants introduits par `$ctx` pointent vers cette ancre.
+
+> **Énoncé cible :** « [Début balade] Dimanche dernier, j'ai marché. Il pleuvait. J'ai vu un cerf. C'était dans une grande forêt. [Fin balade] »
+
+* *Ouverture du contexte :* `$opn balade` $\rightarrow$ crée la boîte `ctx_b` et son ancre interne `$ctx`.
+* *Qualification 1 (au début) :* `$ctx temps $a dimanche dernier $e` $\rightarrow$ crée `c1` et pointe vers `$ctx` (`temps`).
+* *Prédication principale 1 :* `$svo $me $a marcher $e` $\rightarrow$ crée `g1` dans `ctx_b`.
+* *Qualification 2 (entrelacée) :* `$ctx météo $a $svo pluie $a tomber $e $e` $\rightarrow$ crée `c2` et pointe vers `$ctx` (`météo`).
+* *Prédication principale 2 :* `$svo $me $a voir $a cerf $e` $\rightarrow$ crée `g2` dans `ctx_b`.
+* *Qualification 3 (en fin de scène) :* `$ctx lieu $a forêt grand $e` $\rightarrow$ crée `c3` et pointe vers `$ctx` (`lieu`).
+* *Fermeture du contexte :* `$cls balade` $\rightarrow$ clôt `ctx_b` et l'enregistre sous `registre["balade"]`.
+
+```mermaid
+flowchart TD
+    subgraph reg [Registres]
+        r1["balade : ctx_b"]
+    end
+
+    subgraph ctx_b [ctx_b : balade]
+        anchor([$ctx])
+
+        subgraph c1 [c1 - $ctx 1]
+            n1(dimanche)
+            q1[dernier] -->|qual| n1
         end
 
-        subgraph g2 [g2 - $pre 2]
-            v2(habiter) -->|sujet| m2([$me])
-            v2 -->|objet| n1(campagne)
+        subgraph g1 [g1]
+            v1(marcher) -->|sujet| m1([$me])
         end
 
-        subgraph g3 [g3 - Bloc principal]
-            v3(boire) -->|sujet| m3([$me])
-            v3 -->|objet| n2(lait)
+        subgraph c2 [c2 - $ctx 2]
+            v2(tomber) -->|sujet| n2(pluie)
         end
 
-        subgraph g4 [g4 - $post 1]
-            n3(matin)
-            q1[chaque] -->|qual| n3
+        subgraph g2 [g2]
+            v3(voir) -->|sujet| m2([$me])
+            v3 -->|objet| n3(cerf)
         end
 
-        subgraph g5 [g5 - $post 2]
-            v4(commencer) -->|sujet| m4([$me])
-            v4 -->|objet| n4(journée)
+        subgraph c3 [c3 - $ctx 3]
+            n4(forêt)
+            q2[grand] -->|qual| n4
         end
 
-        g1 -->|temps| g3
-        g2 -->|temps| g3
-        g4 -->|temps| g3
-        g5 -->|avant| g3
+        c1 -->|temps| anchor
+        c2 -->|météo| anchor
+        c3 -->|lieu| anchor
     end
 ```
