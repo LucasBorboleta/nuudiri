@@ -47,6 +47,7 @@ L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $
 * **Ancres permanentes pré-allouées :** Le Tableau Noir maintient en permanence des nœuds déictiques ou structurels directement accessibles sans instanciation préalable :
   * **`$me` :** déictique permanent désignant le locuteur courant.
   * **`$ctx` :** ancre contextuelle permanente présente dès l'ouverture du discours (désignant par défaut la situation d'énonciation courante « ici et maintenant »), et réinstanciée localement à l'ouverture de chaque boîte de contexte (`$opn ... $cls`) pour recevoir les prédicats avalents (`$v`) et les circonstants de portée globale (`$ins`).
+
 ### 1.2. Horodatage pragmatique et règles de traçage
 Afin de capturer la dynamique pragmatique du discours (progression thématique, ajouts tardifs, focus d'attention et récence), chaque opération élémentaire effectuée sur le Tableau Noir reçoit une **étiquette temporelle discrète** ($t_0, t_1, t_2, \dots \in \mathbb{N}$) correspondant à l'horloge des actes d'énonciation (à ne pas confondre avec le temps grammatical interne à l'énoncé) :
 * **Création d'un nœud ($v@t_k$) :** enregistre l'instant d'introduction du référent dans le discours.
@@ -220,7 +221,8 @@ flowchart TD
 Au lieu de créer un schéma à 4 places, le noyau trivalent réifie la transaction (`g1`), et un circonstant `$post` (voir section 2.4.1) branche le 4e participant (`euro 5000`) sur `g1` via le lexème relationnel `contre` :
 
 ```text
-$svoi Pierre$a acheter $a voiture$a Marie $e$post contre $a euro 5000$e
+$svoi Pierre $a acheter $a voiture $a Marie $e
+$post contre $a euro 5000 $e
 ```
 
 ```mermaid
@@ -267,6 +269,7 @@ flowchart TD
         v4 -->|selves| n6(Marie)
     end
 ```
+
 #### 2.1.2. Les chaînes de qualification (`$x`, `$q`) et leur emboîtement
 D'un point de vue logique, chaque qualificatif (épithète ou adverbe chez Tesnière) agit comme un **prédicat unaire** dont l'argument est le nœud qualifié : « petit homme » s'interprète comme $\text{petit}(\text{homme})$, et « très grand » comme $\text{très}(\text{grand})$. Conformément à la règle générale du Tableau Noir (**tout arc va de l'opérateur vers son argument**), chaque qualificatif pointe vers l'élément qu'il modifie via l'arc étiqueté **`qual`** (lu « qualifie »).
 
@@ -445,7 +448,7 @@ Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas préc
 #### 2.3.1. La thématisation pragmatique (`$abo`)
 Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement des éléments sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent, qu'il s'agisse d'actants (décor, personnages) ou d'un verbe qualifié que l'on souhaite factoriser.
 
-* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$svo`, `$vso`, `$osv`), de boîtes de contexte (`$opn`/`$cls`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
+* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$svo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
 * **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
 ##### a) Thématisation d'actants (installation du décor et des personnages)
@@ -545,7 +548,7 @@ Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (un
 
 * *Ouverture de `journée` :* `$opn journée`
 * *Prédication 1 :* `$svo $me $a manger $a pomme $e`
-* *Contexte emboîté `rêve` :* `$opn rêve $svo chien $a voler $e $cls rêve` $\rightarrow$ ferme `rêve` et l'enregistre sous `registre["rêve"]`.
+* *Contexte emboîté `rêve` :* `$opn rêve $sv chien $a voler $e $cls rêve` $\rightarrow$ ferme `rêve` et l'enregistre sous `registre["rêve"]`.
 * *Fermeture de `journée` :* `$cls journée` $\rightarrow$ ferme `journée` et l'enregistre sous `registre["journée"]`.
 * *Reprise ultérieure :* `$svo $me $a aimer $arcle rêve` $\rightarrow$ pointe directement sur la boîte `rêve`.
 
@@ -594,11 +597,11 @@ Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la 
 
 > **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
 
-* *Circonstant antéposé 1 :* `$pre temps $a $svo $me $a être-enfant $ee` $\rightarrow$ crée `g1` et la place en attente.
+* *Circonstant antéposé 1 :* `$pre temps $a $sv $me $a être-enfant $ee` $\rightarrow$ crée `g1` et la place en attente.
 * *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $ee` $\rightarrow$ crée `g2` et la place en attente.
 * *Bloc principal :* `$svo $me $a boire $a lait $e` $\rightarrow$ crée `g3` et rattache immédiatement `g1` et `g2` vers `g3` (`temps`).
 * *Circonstant postposé 1 :* `$post temps $a matin chaque $e` $\rightarrow$ crée `g4` et la rattache vers `g3` (`temps`).
-* *Circonstant postposé 2 :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ crée `g5` et la rattache vers `g3` (`avant`).
+* *Circonstant postposé 2 :* `$post avant $a $svo $me $a commencer $a journée $ee` $\rightarrow$ crée `g5` et la rattache vers `g3` (`avant`).
 
 *(Note graphique : pour la lisibilité, les horodatages, les identifiants de nœuds et la fusion des coréférences vers `$me` sont omis dans ce diagramme.)*
 
@@ -650,7 +653,7 @@ Lorsqu'un locuteur se trouve à l'intérieur d'une boîte de contexte ouverte (`
 * *Ouverture du contexte :* `$opn balade` $\rightarrow$ crée la boîte `ctx_b` et son ancre interne `$ctx`.
 * *Incise 1 (au début) :* `$ins temps $a dimanche dernier $e` $\rightarrow$ crée `c1` et pointe vers `$ctx` (`temps`).
 * *Prédication principale 1 :* `$svo $me $a marcher $e` $\rightarrow$ crée `g1` dans `ctx_b`.
-* *Incise 2 (entrelacée) :* `$ins météo $a $svo pluie $a tomber $e $e` $\rightarrow$ crée `c2` et pointe vers `$ctx` (`météo`).
+* *Incise 2 (entrelacée) :* `$ins météo $a $sv pluie $a tomber $ee` $\rightarrow$ crée `c2` et pointe vers `$ctx` (`météo`).
 * *Prédication principale 2 :* `$svo $me $a voir $a cerf $e` $\rightarrow$ crée `g2` dans `ctx_b`.
 * *Incise 3 (en fin de scène) :* `$ins lieu $a forêt grand $e` $\rightarrow$ crée `c3` et pointe vers `$ctx` (`lieu`).
 * *Fermeture du contexte :* `$cls balade` $\rightarrow$ clôt `ctx_b` et l'enregistre sous `registre["balade"]`.
@@ -705,14 +708,14 @@ Le Nuudiri ne reproduit pas l'enchâssement de surface des complétives françai
 #### a) Ordre anaphorique : contenu d'abord (`$esto` $\rightarrow$ `$rcl` / `$arcle`)
 > **Énoncé cible :** « Je pense qu'un chien vole. »
 
-* *À $t_1$ :* `$svo chien $a voler $esto fait` $\rightarrow$ crée `g1 @t1` et enregistre `fait : g1`.
+* *À $t_1$ :* `$sv chien $a voler $esto fait` $\rightarrow$ crée `g1 @t1` et enregistre `fait : g1`.
 * *À $t_2$ :* `$svo $me $a penser $arcle fait` $\rightarrow$ crée `g2 @t2` et branche l'objet de `penser` sur `g1`.
 
 #### b) Ordre cataphorique : verbe d'abord (`$new` $\rightarrow$ `$esto`)
 > **Énoncé cible :** « Je pense à ceci : un chien vole. »
 
 * *À $t_1$ :* `$svo $me $a penser $anewe fait` $\rightarrow$ crée `g1 @t1` avec un arc `objet` en attente sous `fait`.
-* *À $t_2$ :* `$svo chien $a voler $esto fait` $\rightarrow$ crée `g2 @t2` et résout la promesse `fait` vers `g2`.
+* *À $t_2$ :* `$sv chien $a voler $esto fait` $\rightarrow$ crée `g2 @t2` et résout la promesse `fait` vers `g2`.
 
 ```mermaid
 flowchart TD
@@ -737,7 +740,7 @@ Si `$abo` ne peut jamais enchâsser directement un schéma `$svo`, il peut en re
 > **Énoncé cible :** « Qu'un chien vole, cela m'étonne. »
 
 ```text
-$svo chien $a voler $esto fait
+$sv chien $a voler $esto fait
 $abo $rcl fait $e
 $vso étonner $arcl fait $a $me $e
 ```
