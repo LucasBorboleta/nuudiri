@@ -257,16 +257,19 @@ flowchart TD
 ```
 
 #### 2.2.3. Contractions syntaxiques (macros de surface)
-Quatre contractions sont admises comme sucre syntaxique. Elles n'introduisent aucune règle nouvelle sur le Tableau Noir et se décomposent mécaniquement lors de l'analyse :
+Sept contractions sont admises comme sucre syntaxique. Elles n'introduisent aucune règle nouvelle sur le Tableau Noir et se décomposent mécaniquement lors de l'analyse :
 
 | Contraction | Décomposition | Portée et effet sur le Tableau Noir | Exemple |
 | :--- | :--- | :--- | :--- |
 | **`$esto <clé>`** | `$e` + `$sto <clé>` | Ferme la boîte prédicative courante et mémorise **la boîte entière** sous `<clé>` (ou résout `$new <clé>`). | `$svo chien $a voler $esto fait` |
+| **`$stoa <clé>`** | `$sto <clé>` + `$a` | Mémorise **un nœud argument non final** sous `<clé>` (ou résout `$new <clé>`) et passe à l'argument suivant. | `$abo pomme $stoa fruit très $stoe foo` |
 | **`$stoe <clé>`** | `$sto <clé>` + `$e` | Mémorise **le dernier nœud argument** sous `<clé>` (ou résout `$new <clé>`) et ferme le bloc courant. | `$abo pomme rouge $stoe p` |
 | **`$arcl <clé>`** | `$a` + `$rcl <clé>` | Introduit un argument **médian** par coréférence au registre `<clé>`. | `$vso manger $arcl h $a pomme $e` |
 | **`$arcle <clé>`** | `$a` + `$rcl <clé>` + `$e` | Introduit le **dernier argument** par coréférence au registre `<clé>` et ferme le bloc courant. | `$svo Pierre $a cueillir $arcle p` |
+| **`$anewe <clé>`** | `$a` + `$new <clé>` + `$e` | Pose une **promesse cataphorique** en dernier argument sous `<clé>` et ferme le bloc courant. | `$svo $me $a penser $anewe fait` |
+| **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee` |
 
-> **Contrainte phonétique :** lors de l'assignation des formes orales aux particules `M1`, les réalisations de `$esto` (clôture + stockage de boîte) et `$stoe` (stockage d'argument + clôture) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
+> **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations de `$esto` (clôture + stockage de boîte), `$stoe` (stockage d'argument + clôture) et `$stoa` (stockage d'argument + séparateur) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
 
 #### Synergie entre variantes prédicatives (`$vso`, `$osv`) et contractions
 Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas précédé de `$a`, ce qui empêche d'utiliser `$arcl` pour rappeler un sujet connu (`$svo $rcl h ...`). Basculer vers **`$vso`** ou **`$osv`** repousse le sujet en deuxième position (derrière `$a`) et débloque la contraction, tout en modulant le relief pragmatique :
@@ -436,8 +439,8 @@ Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la 
 
 > **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
 
-* *Circonstant antéposé 1 :* `$pre temps $a $svo $me $a être-enfant $e $e` $\rightarrow$ crée `g1` et la place en attente.
-* *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $e $e` $\rightarrow$ crée `g2` et la place en attente.
+* *Circonstant antéposé 1 :* `$pre temps $a $svo $me $a être-enfant $ee` $\rightarrow$ crée `g1` et la place en attente.
+* *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $ee` $\rightarrow$ crée `g2` et la place en attente.
 * *Bloc principal :* `$svo $me $a boire $a lait $e` $\rightarrow$ crée `g3` et rattache immédiatement `g1` et `g2` vers `g3` (`temps`).
 * *Circonstant postposé 1 :* `$post temps $a matin chaque $e` $\rightarrow$ crée `g4` et la rattache vers `g3` (`temps`).
 * *Circonstant postposé 2 :* `$post avant $a $svo $me $a commencer $a journée $e $e` $\rightarrow$ crée `g5` et la rattache vers `g3` (`avant`).
@@ -553,7 +556,7 @@ Le Nuudiri ne reproduit pas l'enchâssement de surface des complétives françai
 #### b) Ordre cataphorique : verbe d'abord (`$new` $\rightarrow$ `$esto`)
 > **Énoncé cible :** « Je pense à ceci : un chien vole. »
 
-* *À $t_1$ :* `$svo $me $a penser $a $new fait $e` $\rightarrow$ crée `g1 @t1` avec un arc `objet` en attente sous `fait`.
+* *À $t_1$ :* `$svo $me $a penser $anewe fait` $\rightarrow$ crée `g1 @t1` avec un arc `objet` en attente sous `fait`.
 * *À $t_2$ :* `$svo chien $a voler $esto fait` $\rightarrow$ crée `g2 @t2` et résout la promesse `fait` vers `g2`.
 
 ```mermaid
@@ -636,14 +639,14 @@ flowchart TD
 > **Énoncé cible :** « L'homme qui porte le chapeau que j'ai acheté mange une pomme. »
 
 ```text
-$abo homme $sto h $a chapeau $stoe c
+$abo homme $stoa h chapeau $stoe c
 $svo $me $a acheter $arcle c
 $vso porter $arcl h $arcle c
 $vso manger $arcl h $a pomme $e
 ```
 * **Pragmatique :** `$abo` installe d'emblée les deux pivots (`h` et `c`) avant d'enchaîner trois prédications courtes et sans emboîtement.
 
-* **Économie :** **27 mots** au total contre **34 mots** pour la même séquence non contractée en `$svo` (soit environ **21 % d'économie**), notamment grâce à la clause centrale `$vso porter $arcl h $arcle c` qui condense deux coréférences en 6 mots.
+* **Économie :** **26 mots** au total contre **34 mots** pour la même séquence non contractée en `$svo` (soit environ **24 % d'économie**), notamment grâce à la clause centrale `$vso porter $arcl h $arcle c` qui condense deux coréférences en 6 mots.
 
 ##### Arbitrage économie vs continuité thématique (`$svo` + `$arcle` vs `$osv` + `$rcl`) 
 Sur l'exemple précédent (*« Je mange la pomme rouge que Pierre a cueillie »*), le locuteur choisit selon sa priorité pragmatique : 
