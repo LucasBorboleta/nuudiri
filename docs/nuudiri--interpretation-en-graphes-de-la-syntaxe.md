@@ -336,7 +336,9 @@ flowchart TD
 > **Énoncé cible :** « S'agissant d'observer très attentivement et de nuit : un homme observait ainsi un cerf ; quant à la forêt, moi aussi je l'observais ainsi. »
 
 ```text
-$abo observer attentivement très $q nuit $stoe obs$svo homme $arcl obs$a cerf $e$osv forêt $a $me$arcle obs
+$abo observer attentivement très $q nuit $stoe obs 
+$svo homme $arcl obs $a cerf $e 
+$osv forêt $a $me $arcle obs
 ```
 
 * **Pragmatique et économie :** `$abo` met en relief la manière (`attentivement très`) et le cadre (`$q nuit`) du procès avant d'énoncer les protagonistes. Le verbe `n1 (observer)` et ses deux branches `qual` sont ensuite réutilisés sans répétition via `$arcl obs` (dans `$svo`) puis `$arcle obs` (dans `$osv`), ramenant l'ensemble à **21 mots** (contre 22 en répétant le syntagme verbal, et 28 mots contre 33 dès une troisième prédication).
@@ -354,12 +356,12 @@ flowchart TD
         q3[nuit @t1] -->|qual| n1
     end
 
-    subgraph g1 [g1 @t2 : $svo homme$arcl obs $a cerf$e]
+    subgraph g1 [g1 @t2 : $svo homme $arcl obs $a cerf $e]
         n2(n2 homme @t2)
         n3(n3 cerf @t2)
     end
 
-    subgraph g2 [g2 @t3 : $osv forêt $a $me$arcle obs]
+    subgraph g2 [g2 @t3 : $osv forêt $a $me $arcle obs]
         n4(n4 forêt @t3)
         m1([$me])
     end
