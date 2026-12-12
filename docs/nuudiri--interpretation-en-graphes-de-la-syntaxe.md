@@ -38,7 +38,7 @@ Notre guide historique pour cette modélisation — bien que nous nous en écart
 
 L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
 * **Nœuds atomiques ($v \in V$) :** Représentent des concepts, des entités ou des prédicats instanciés (ex. : `manger`, `homme`, `pomme`). Chaque instanciation crée un identifiant unique (`n1`, `n2`, etc.), permettant de distinguer deux occurrences d'un même concept ou de pointer plusieurs fois vers la même instance.
-* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `qual`, `temps`, etc.). On distingue deux catégories d'arcs :
+* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `tiers`, `self`, `selves`, `qual`, `temps`, etc.). On distingue deux catégories d'arcs :
   * *Les arcs directs :* posés explicitement par l'acte de parole courant.
   * *Les arcs de coréférence (ou de résolution) :* déduits par la machine virtuelle lors de la résolution d'un argument implicite, d'une reprise thématique ou d'une anaphore.
 * **Graphes emboîtés ($g \in \mathcal{G}$) :** Un sous-graphe délimité (une « boîte » sur le tableau noir) regroupant un ensemble de nœuds et d'arcs.
@@ -46,8 +46,7 @@ L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $
   * *Perméabilité des frontières :* Le mécanisme de mise en boîte autorise aussi bien le **pointage global** de la boîte entière depuis l'extérieur que le **pointage direct d'un nœud interne** à une boîte depuis l'extérieur (coréférence et reprise thématique).
 * **Ancres permanentes pré-allouées :** Le Tableau Noir maintient en permanence des nœuds déictiques ou structurels directement accessibles sans instanciation préalable :
   * **`$me` :** déictique permanent désignant le locuteur courant.
-  * **`$ctx` :** ancre interne générique instanciée automatiquement à l'ouverture de chaque boîte de contexte (`$opn ... $cls`) pour recevoir les circonstants de portée globale.
-
+  * **`$ctx` :** ancre contextuelle permanente présente dès l'ouverture du discours (désignant par défaut la situation d'énonciation courante « ici et maintenant »), et réinstanciée localement à l'ouverture de chaque boîte de contexte (`$opn ... $cls`) pour recevoir les prédicats avalents (`$v`) et les circonstants de portée globale (`$ins`).
 ### 1.2. Horodatage pragmatique et règles de traçage
 Afin de capturer la dynamique pragmatique du discours (progression thématique, ajouts tardifs, focus d'attention et récence), chaque opération élémentaire effectuée sur le Tableau Noir reçoit une **étiquette temporelle discrète** ($t_0, t_1, t_2, \dots \in \mathbb{N}$) correspondant à l'horloge des actes d'énonciation (à ne pas confondre avec le temps grammatical interne à l'énoncé) :
 * **Création d'un nœud ($v@t_k$) :** enregistre l'instant d'introduction du référent dans le discours.
