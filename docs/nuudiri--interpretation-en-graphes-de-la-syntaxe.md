@@ -63,54 +63,210 @@ Le jeu d'instructions du Nuudiri s'organise en quatre couches fonctionnelles : l
 
 ### 2.1. Noyau prédicatif et qualification (Les briques élémentaires)
 
-#### 2.1.1. Les schémas prédicatifs de base (`$svo`, `$vso`, `$osv`)
+#### 2.1.1. Le système des valences verbales (0 à 3 actants)
+
+##### Principes d'architecture et choix de conception
+Plutôt que d'associer chaque verbe du lexique à une signature positionnelle rigide à 4 ou 5 places (comme en Lojban), le Nuudiri organise la prédication autour d'un **noyau fermé de classes relationnelles** fondé sur cinq décisions :
+
+1. **Plafonnement à 3 actants maximum (ergonomie cognitive) :** à l'instar de la grammaire de dépendance de Tesnière et de la majorité des langues naturelles, un verbe ne régit jamais plus de **3 actants** (`sujet`, `objet`, `tiers`). Cette borne évite d'avoir à mémoriser l'ordre de slots périphériques en mémoire de travail.
+2. **Complétude expressive par circonstants (`$pre` / `$post`) :** au-delà de 3 participants (contrepartie d'un échange, instrument, bénéficiaire secondaire), les éléments supplémentaires sont rattachés à la boîte prédicative réifiée via des circonstants nommés par un lexème (`contre`, `moyen`, etc.).
+3. **Génération déterministe et limitée des variantes :** dans chaque classe, les variantes d'emphase s'obtiennent par une loi unique — **promouvoir un constituant en position 1 tout en préservant l'ordre relatif des autres** — ce qui contient le nombre de mots-clés grammaticaux tout en débloquant le relief pragmatique et les contractions (`$arcl`, `$arcle`).
+4. **Distinction topologique des arcs :** les étiquettes d'arcs (`sujet`, `objet`, `tiers`, `self`, `selves`) garantissent que chaque valence produit un graphe distinct et non ambigu, sans recourir à des arcs parallèles entre deux mêmes sommets.
+5. **Économie lexicale par polysémie valencielle :** un même lexème verbal invariable (`parler`, `laver`, `aider`) modifie son interprétation actancielle selon le constructeur qui l'encadre (intransitif, transitif, réfléchi ou réciproque).
+
+##### Vue d'ensemble des 6 classes prédicatives (14 constructeurs)
+
+| Classe de valence | Canonique | Variantes (promotion en 1) | Étiquettes d'arcs | Exemple |
+| :--- | :--- | :--- | :--- | :--- |
+| **0 actant (Avalent)** | **`$v`** | — | `sujet` $\rightarrow$ `$ctx` | `$v pleuvoir $e` |
+| **1 actant (Monovalent)** | **`$sv`** | **`$vs`** | `sujet` | `$sv Paul $a parler $e` |
+| **1 actant réfléchi** | **`$ssv`** | **`$vss`** | `self` | `$ssv Paul $a laver $e` |
+| **2 à $n$ actants symétriques** | **`$msv`** | **`$vms`** | `selves` ($\times n$) | `$msv Paul $a Marie $a aider $e` |
+| **2 actants asymétriques** | **`$svo`** | **`$vso`**, **`$osv`** | `sujet`, `objet` | `$svo homme $a manger $a pomme $e` |
+| **3 actants (Ditransitif)** | **`$svoi`** | **`$vsoi`**, **`$osvi`**, **`$isvo`** | `sujet`, `objet`, `tiers` | `$svoi Pierre $a donner $a livre $a Marie $e` |
+
+---
+
+##### a) Prédicats avalents : `$v` (ancrage sur `$ctx`)
+> **Énoncé cible :** « Il pleut. »
+
+Les phénomènes météorologiques ou situationnels sans actant lexicalisé utilisent le constructeur **`$v`** (sans séparateur `$a`). Le verbe instancié branche directement un arc `sujet` vers l'ancre contextuelle active **`$ctx`** (la situation d'énonciation par défaut, ou le `$ctx` local d'une boîte `$opn ... $cls`).
+
+* *Syntaxe :* `$v pleuvoir $e` (3 mots)
+* *Chronologie :* `pleuvoir` est instancié (`@t1`) et immédiatement relié à `$ctx` (`@t1`). La clôture `$e` encapsule `g1 @t2`.
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t2 - Schéma $v"]
+        v1(v1 pleuvoir @t1) -->|sujet @t1| ctx([$ctx])
+    end
+```
+
+##### b) Prédicats monovalents : `$sv` et `$vs`
+> **Énoncé cible :** « Paul parle. »
+
+* **Forme canonique `$sv` :** `$sv Paul $a parler $e` (`Paul` est mis en attente à `@t1`, relié à `parler` à `@t2`).
+* **Variante verbale `$vs` :** `$vs parler $a Paul $e` (met l'action en relief et débloque la contraction sur un sujet connu : `$vs parler $arcle p` en 4 mots).
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t3 - Schéma $sv"]
+        v1(v1 parler @t2) -->|sujet @t2| n1(n1 Paul @t1)
+    end
+```
+
+##### c) Prédicats réfléchis : `$ssv` et `$vss` (*Self Subject Verb*)
+> **Énoncé cible :** « Paul se lave. »
+
+Pour exprimer qu'un actant exerce l'action sur lui-même sans dupliquer son nœud ni recourir à une coréférence lourde, le Nuudiri utilise **`$ssv`** (et sa variante verbe-initiale **`$vss`**). Le verbe trace un unique arc étiqueté **`self`** vers l'actant, distinguant immédiatement sur le graphe l'auto-action (`self`) de l'intransitif pur (`sujet`).
+
+* **Forme canonique `$ssv` :** `$ssv Paul $a laver $e` (5 mots, contre 7 avec coréférence `$svo Paul $sto p $a laver $arcle p`).
+* **Variante verbale `$vss` :** `$vss laver $a Paul $e` (permet `$vss laver $arcle p` en 4 mots).
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t3 - Schéma $ssv"]
+        v1(v1 laver @t2) -->|self @t2| n1(n1 Paul @t1)
+    end
+```
+
+##### d) Prédicats symétriques ou réciproques : `$msv` et `$vms` (*Many Subjects Verb*)
+> **Énoncé cible :** « Paul et Marie s'entraident. » / « Paul, Marie et Luc discutent ensemble. »
+
+Lorsqu'entre $2$ et $n$ participants interagissent à parité sans hiérarchie agent/patient, le constructeur **`$msv`** (variante verbale **`$vms`**) relie le verbe à chacun des $n$ co-actants par des arcs portant tous la même étiquette **`selves`**. Le sous-graphe produit est topologiquement invariant par permutation des acteurs.
+
+* **Forme canonique `$msv` (2 actants) :** `$msv Paul $a Marie $a aider $e`
+* **Extension à $n$ actants :** `$msv Paul $a Marie $a Luc $a discuter $e`
+* **Variante verbale `$vms` :** `$vms aider $a Paul $a Marie $e` (débloque `$vms aider $arcl p $arcle m` en 5 mots).
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t4 - Schéma $msv"]
+        v1(v1 aider @t3) -->|selves @t3| n1(n1 Paul @t1)
+        v1 -->|selves @t3| n2(n2 Marie @t2)
+    end
+```
+
+##### e) Prédicats divalents asymétriques : `$svo`, `$vso`, `$osv`
 > **Énoncé cible :** « Un homme mange une pomme. »
 
 Le constructeur `$svo` correspond au schéma canonique **Sujet-Verbe-Objet**. Ses variantes `$vso` (Verbe-Sujet-Objet) et `$osv` (Objet-Sujet-Verbe) permettent au locuteur de moduler l'emphase en plaçant respectivement l'action ou le patient en tête d'énoncé.
 
-D'un point de vue **strictement grammatical** (topologie du graphe), ces trois syntaxes construisent la même relation : le **Verbe** (`manger`) est le nœud racine, d'où partent deux arcs vers le **Sujet** (`homme`, *prime actant* chez Tesnière) et l'**Objet** (`pomme`, *second actant*).
-
-En revanche, l'**horodatage pragmatique** (`@t1`, `@t2`, `@t3`, `@t4`) révèle la différence dynamique entre les trois énoncés :
+D'un point de vue **strictement grammatical** (topologie du graphe), ces trois syntaxes construisent la même relation : le **Verbe** (`manger`) est le nœud racine, d'où partent deux arcs vers le **Sujet** (`homme`, *prime actant* chez Tesnière) et l'**Objet** (`pomme`, *second actant*). En revanche, l'**horodatage pragmatique** (`@t1`, `@t2`, `@t3`, `@t4`) révèle la différence dynamique entre les trois énoncés :
 * Chaque mot lexical instancie un nœud à son instant d'énonciation (`@t1`, `@t2`, `@t3`).
 * Un arc ne peut être tracé sur le Tableau Noir que lorsque ses deux extrémités (le verbe régissant et l'argument) existent.
 * La clôture `$e` finalise et encapsule la boîte (`g1 @t4`).
 
-##### a) Forme canonique `$svo` (Sujet $\rightarrow$ Verbe $\rightarrow$ Objet)
+**1. Forme canonique `$svo` (Sujet $\rightarrow$ Verbe $\rightarrow$ Objet)**
 * *Syntaxe :* `$svo homme $a manger $a pomme $e`
 * *Chronologie :* `homme` est introduit en premier (`@t1`) et mis en attente. À l'arrivée de `manger` (`@t2`), l'arc `sujet` est aussitôt tracé (`@t2`). À l'arrivée de `pomme` (`@t3`), l'arc `objet` est tracé (`@t3`). La particule `$e` ferme la boîte (`g1 @t4`).
 
 ```mermaid
 flowchart TD
-    subgraph g1 [g1 @t4 - Schema svo]
+    subgraph g1 ["g1 @t4 - Schéma $svo"]
         n2(n2 manger @t2) -->|sujet @t2| n1(n1 homme @t1)
         n2 -->|objet @t3| n3(n3 pomme @t3)
     end
 ```
 
-##### b) Variante verbale `$vso` (Verbe $\rightarrow$ Sujet $\rightarrow$ Objet)
+**2. Variante verbale `$vso` (Verbe $\rightarrow$ Sujet $\rightarrow$ Objet)**
 * *Syntaxe :* `$vso manger $a homme $a pomme $e`
 * *Chronologie :* Le nœud racine `manger` est posé dès `@t1`. Chaque argument est immédiatement rattaché au fil de l'eau sans mise en attente : `homme` à `@t2`, puis `pomme` à `@t3`. La clôture `$e` ferme la boîte (`g1 @t4`).
 
 ```mermaid
 flowchart TD
-    subgraph g1 [g1 @t4 - Schema vso]
+    subgraph g1 ["g1 @t4 - Schéma $vso"]
         n1(n1 manger @t1) -->|sujet @t2| n2(n2 homme @t2)
         n1 -->|objet @t3| n3(n3 pomme @t3)
     end
 ```
 
-##### c) Variante objectale `$osv` (Objet $\rightarrow$ Sujet $\rightarrow$ Verbe)
+**3. Variante objectale `$osv` (Objet $\rightarrow$ Sujet $\rightarrow$ Verbe)**
 * *Syntaxe :* `$osv pomme $a homme $a manger $e`
 * *Chronologie :* L'objet `pomme` (`@t1`) puis le sujet `homme` (`@t2`) sont posés en attente sur le Tableau Noir (effet de mise en relief et de suspens). Ce n'est qu'à l'arrivée du verbe `manger` (`@t3`) que les deux arcs `sujet` et `objet` sont simultanément tracés (`@t3`), avant la fermeture de la boîte (`g1 @t4`).
 
 ```mermaid
 flowchart TD
-    subgraph g1 [g1 @t4 - Schema osv]
+    subgraph g1 ["g1 @t4 - Schéma $osv"]
         n3(n3 manger @t3) -->|sujet @t3| n2(n2 homme @t2)
         n3 -->|objet @t3| n1(n1 pomme @t1)
     end
 ```
 
+##### f) Prédicats trivalents (`$svoi`, `$vsoi`, `$osvi`, `$isvo`) et complétude à 4+ participants
+> **Énoncé cible :** « Pierre donne un livre à Marie. »
+
+La valence maximale de 3 actants ajoute au Sujet (`s`) et à l'Objet (`o`) un **tiers actant** (`i`, *destinataire / attribution / provenance*) relié par l'arc **`tiers`**. La règle de promotion en position 1 génère exactement 4 constructeurs :
+
+| Variante | Syntaxe Nuudiri | Effet pragmatique et contractions |
+| :--- | :--- | :--- |
+| **`$svoi`** | `$svoi Pierre $a donner $a livre $a Marie $e` | Ordre canonique neutre (Sujet $\rightarrow$ Verbe $\rightarrow$ Objet $\rightarrow$ Tiers). |
+| **`$vsoi`** | `$vsoi donner $a Pierre $a livre $a Marie $e` | **Focus sur l'action** ; débloque `$arcl`/`$arcle` sur les 3 actants (`$vsoi donner $arcl p $arcl l $arcle m`, 7 mots). |
+| **`$osvi`** | `$osvi livre $a Pierre $a donner $a Marie $e` | **Focus contrastif sur l'objet** (*« C'est un livre que Pierre donne à Marie »*). |
+| **`$isvo`** | `$isvo Marie $a Pierre $a donner $a livre $e` | **Focus contrastif sur le tiers actant** (*« C'est à Marie que Pierre donne un livre »*). |
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t5 - Schéma $svoi"]
+        v1(v1 donner @t2) -->|sujet @t2| n1(n1 Pierre @t1)
+        v1 -->|objet @t3| n2(n2 livre @t3)
+        v1 -->|tiers @t4| n3(n3 Marie @t4)
+    end
+```
+
+**Traitement d'un 4e participant par complétude circonstancielle (`$post`) :**
+> **Énoncé cible :** « Pierre achète à Marie sa voiture contre 5000 euros. »
+
+Au lieu de créer un schéma à 4 places, le noyau trivalent réifie la transaction (`g1`), et un circonstant `$post` (voir section 2.4.1) branche le 4e participant (`euro 5000`) sur `g1` via le lexème relationnel `contre` :
+
+```text
+$svoi Pierre$a acheter $a voiture$a Marie $e$post contre $a euro 5000$e
+```
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t5 - Transaction trivalente"]
+        v1(v1 acheter @t2) -->|sujet @t2| n1(n1 Pierre @t1)
+        v1 -->|objet @t3| n2(n2 voiture @t3)
+        v1 -->|tiers @t4| n3(n3 Marie @t4)
+    end
+
+    subgraph g2 ["g2 @t7 - Circonstant $post"]
+        n4(n4 euro @t6)
+        q1[q1 5000 @t6] -->|qual| n4
+    end
+
+    g2 -->|contre @t7| g1
+```
+
+##### g) Synthèse sur la polysémie valencielle (`parler`, `laver`)
+Grâce à la séparation nette entre le **lexème verbal invariable** et la **topologie des arcs** (`sujet`, `objet`, `self`, `selves`), un même verbe couvre sans dérivation morphologique l'ensemble de son spectre actanciel :
+
+| Verbe | `$sv` (Intransitif : `sujet`) | `$svo` (Transitif : `sujet` + `objet`) | `$ssv` (Réfléchi : `self`) | `$msv` (Symétrique : `selves`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`parler`** | `$sv Paul $a parler $e`<br>*« Paul parle. »* | `$svo Paul $a parler $a anglais $e`<br>*« Paul parle anglais. »* | `$ssv Paul $a parler $e`<br>*« Paul se parle. »* | `$msv Paul $a Marie $a parler $e`<br>*« Paul et Marie se parlent. »* |
+| **`laver`** | *(usage peu usuel)* | `$svo Paul $a laver $a voiture $e`<br>*« Paul lave la voiture. »* | `$ssv Paul $a laver $e`<br>*« Paul se lave. »* | `$msv Paul $a Marie $a laver $e`<br>*« Paul et Marie se lavent mutuellement. »* |
+
+```mermaid
+flowchart TD
+    subgraph g1 ["1. $sv (intransitif)"]
+        v1(parler) -->|sujet| n1(Paul)
+    end
+
+    subgraph g2 ["2. $svo (transitif)"]
+        v2(parler) -->|sujet| n2(Paul)
+        v2 -->|objet| n3(anglais)
+    end
+
+    subgraph g3 ["3. $ssv (réfléchi)"]
+        v3(parler) -->|self| n4(Paul)
+    end
+
+    subgraph g4 ["4. $msv (symétrique)"]
+        v4(parler) -->|selves| n5(Paul)
+        v4 -->|selves| n6(Marie)
+    end
+```
 #### 2.1.2. Les chaînes de qualification (`$x`, `$q`) et leur emboîtement
 D'un point de vue logique, chaque qualificatif (épithète ou adverbe chez Tesnière) agit comme un **prédicat unaire** dont l'argument est le nœud qualifié : « petit homme » s'interprète comme $\text{petit}(\text{homme})$, et « très grand » comme $\text{très}(\text{grand})$. Conformément à la règle générale du Tableau Noir (**tout arc va de l'opérateur vers son argument**), chaque qualificatif pointe vers l'élément qu'il modifie via l'arc étiqueté **`qual`** (lu « qualifie »).
 
