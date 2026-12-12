@@ -284,12 +284,13 @@ Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas préc
 
 ### 2.3. Pragmatique et macro-structuration
 
-#### 2.3.1. La thématisation pragmatique d'actants (`$abo`)
-Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement un décor ou des personnages sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent.
+#### 2.3.1. La thématisation pragmatique (`$abo`)
+Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement des éléments sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent, qu'il s'agisse d'actants (décor, personnages) ou d'un verbe qualifié que l'on souhaite factoriser.
 
-* **Découplage et restriction de niveau :** `$abo` instancie uniquement des nœuds actants (éventuellement accompagnés de chaînes de qualification) dans une boîte thématique horodatée. Il n'enchâsse jamais de constructions prédicatives complexes (comme `$svo`), afin d'éviter toute récursivité de surface. En revanche, il peut coréférencer via `$rcl` une boîte `$svo` déjà réifiée ou un actant antérieur.
+* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$svo`, `$vso`, `$osv`), de boîtes de contexte (`$opn`/`$cls`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
 * **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
+##### a) Thématisation d'actants (installation du décor et des personnages)
 > **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. À propos de cet homme et d'un chien. Il le caresse. »
 
 * *À $t_1$ (Thème 1) :* `$abo homme $sto humain $a pomme $stoe fruit` $\rightarrow$ instancie `n1: homme` (`humain`) et `n2: pomme` (`fruit`).
@@ -329,6 +330,44 @@ flowchart TD
 
     v2 -.->|sujet coref @t4| n1
     v2 -.->|objet coref @t4| n3
+```
+
+##### b) Factorisation d'un verbe doublement qualifié
+> **Énoncé cible :** « S'agissant d'observer très attentivement et de nuit : un homme observait ainsi un cerf ; quant à la forêt, moi aussi je l'observais ainsi. »
+
+```text
+$abo observer attentivement très $q nuit $stoe obs$svo homme $arcl obs$a cerf $e$osv forêt $a $me$arcle obs
+```
+
+* **Pragmatique et économie :** `$abo` met en relief la manière (`attentivement très`) et le cadre (`$q nuit`) du procès avant d'énoncer les protagonistes. Le verbe `n1 (observer)` et ses deux branches `qual` sont ensuite réutilisés sans répétition via `$arcl obs` (dans `$svo`) puis `$arcle obs` (dans `$osv`), ramenant l'ensemble à **21 mots** (contre 22 en répétant le syntagme verbal, et 28 mots contre 33 dès une troisième prédication).
+
+```mermaid
+flowchart TD
+    subgraph reg [Registres @t1]
+        r1["obs : n1 (observer)"]
+    end
+
+    subgraph abo1 [abo1 @t1 : Thème verbal]
+        n1(n1 observer @t1)
+        q1[attentivement @t1] -->|qual| n1
+        q2[très @t1] -->|qual| q1
+        q3[nuit @t1] -->|qual| n1
+    end
+
+    subgraph g1 [g1 @t2 : $svo homme$arcl obs $a cerf$e]
+        n2(n2 homme @t2)
+        n3(n3 cerf @t2)
+    end
+
+    subgraph g2 [g2 @t3 : $osv forêt $a $me$arcle obs]
+        n4(n4 forêt @t3)
+        m1([$me])
+    end
+
+    n1 -.->|sujet coref @t2| n2
+    n1 -.->|objet coref @t2| n3
+    n1 -.->|objet coref @t3| n4
+    n1 -.->|sujet coref @t3| m1
 ```
 
 #### 2.3.2. Les boîtes de contexte nommées (`$opn`, `$cls`)
