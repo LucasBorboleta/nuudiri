@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Le **Nuudiri** est une langue construite conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation symbolique partagée par les locuteurs.  Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
+Le **Nuudiri** est une langue construite conçue selon une approche d'ingénierie linguistique. Contrairement aux grammaires descriptives des langues naturelles, ce document spécifie le Nuudiri comme un **langage d'instructions** opérant sur une représentation symbolique partagée par les locuteurs. Cette approche s'inspire librement du mouvement des grammaires de dépendance initié par la **Syntaxe structurale de Lucien Tesnière**.
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
@@ -24,11 +24,11 @@ L'interprétation d'un discours en Nuudiri repose sur la synchronisation entre l
 
 ---
 
-## 1. L'Univers des Graphes Emboîtés (Modèle Grammatical)
+## 1. Le Modèle Formel : Tableau Noir et Machine Virtuelle
 
-Avant de définir le jeu d'instructions (les constructeurs syntaxiques), nous définissons les objets mathématiques qui se dessinent sur le Tableau Noir.
+Avant de définir le jeu d'instructions (les constructeurs syntaxiques), nous définissons les objets mathématiques qui se dessinent sur le Tableau Noir ainsi que la dynamique temporelle de leur construction.
 
-### 1.1. Primitives et inspiration théorique
+### 1.1. Primitives graphiques et ancres permanentes
 Notre guide historique pour cette modélisation — bien que nous nous en écarterons sur plusieurs points d'ingénierie — est la **syntaxe structurale de Lucien Tesnière** (grammaire de dépendance et notion de *stemma*), où le verbe constitue le **nœud régissant** qui commande ses subordonnés. Nous utilisons toutefois la terminologie grammaticale usuelle (**Sujet**, **Verbe**, **Objet**, **Qualificatif**, **Circonstant**) comme étiquettes principales.
 
 L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
@@ -39,8 +39,11 @@ L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $
 * **Graphes emboîtés ($g \in \mathcal{G}$) :** Un sous-graphe délimité (une « boîte » sur le tableau noir) regroupant un ensemble de nœuds et d'arcs.
   * *Réification :* Tout graphe $g \in \mathcal{G}$ peut servir de sommet (source ou cible) pour un arc situé à un niveau supérieur, permettant de qualifier ou de situer une relation entière.
   * *Perméabilité des frontières :* Le mécanisme de mise en boîte autorise aussi bien le **pointage global** de la boîte entière depuis l'extérieur que le **pointage direct d'un nœud interne** à une boîte depuis l'extérieur (coréférence et reprise thématique).
+* **Ancres permanentes pré-allouées :** Le Tableau Noir maintient en permanence des nœuds déictiques ou structurels directement accessibles sans instanciation préalable :
+  * **`$me` :** déictique permanent désignant le locuteur courant.
+  * **`$ctx` :** ancre interne générique instanciée automatiquement à l'ouverture de chaque boîte de contexte (`$opn ... $cls`) pour recevoir les circonstants de portée globale.
 
-#### Horodatage pragmatique des actes de construction
+### 1.2. Horodatage pragmatique et règles de traçage
 Afin de capturer la dynamique pragmatique du discours (progression thématique, ajouts tardifs, focus d'attention et récence), chaque opération élémentaire effectuée sur le Tableau Noir reçoit une **étiquette temporelle discrète** ($t_0, t_1, t_2, \dots \in \mathbb{N}$) correspondant à l'horloge des actes d'énonciation (à ne pas confondre avec le temps grammatical interne à l'énoncé) :
 * **Création d'un nœud ($v@t_k$) :** enregistre l'instant d'introduction du référent dans le discours.
 * **Pose d'un arc direct ou de coréférence ($e@t_k$) :** enregistre l'instant où la relation est assertée ou résolue.
@@ -50,14 +53,13 @@ Ce modèle de temps discret induit un **ordre total** sur les étapes de constru
 
 ---
 
-### 1.2. Validation sur des cas d'école
+## 2. Le Jeu d'Instructions (Constructeurs fondamentaux)
 
-Sur le plan **grammatical** (le graphe non horodaté), `$svo`, `$vso` et `$osv` produisent exactement la même topologie ; sur le plan **pragmatique**, ils se distinguent par l'ordre d'apparition des nœuds (`n1`, `n2`, `n3`) et par l'instant exact où la machine virtuelle peut tracer les arcs.
+Le jeu d'instructions du Nuudiri s'organise en quatre couches fonctionnelles : le noyau prédicatif et qualificatif (2.1), la mémoire et la coréférence sur le Tableau Noir (2.2), la macro-structuration pragmatique (2.3) et les circonstants complexes (2.4).
 
----
+### 2.1. Noyau prédicatif et qualification (Les briques élémentaires)
 
-#### Cas 1 : Le schéma Sujet-Verbe-Objet (`$svo`), ses variantes (`$vso`, `$osv`) et l'horodatage pragmatique
-
+#### 2.1.1. Les schémas prédicatifs de base (`$svo`, `$vso`, `$osv`)
 > **Énoncé cible :** « Un homme mange une pomme. »
 
 Le constructeur `$svo` correspond au schéma canonique **Sujet-Verbe-Objet**. Ses variantes `$vso` (Verbe-Sujet-Objet) et `$osv` (Objet-Sujet-Verbe) permettent au locuteur de moduler l'emphase en plaçant respectivement l'action ou le patient en tête d'énoncé.
@@ -65,13 +67,11 @@ Le constructeur `$svo` correspond au schéma canonique **Sujet-Verbe-Objet**. Se
 D'un point de vue **strictement grammatical** (topologie du graphe), ces trois syntaxes construisent la même relation : le **Verbe** (`manger`) est le nœud racine, d'où partent deux arcs vers le **Sujet** (`homme`, *prime actant* chez Tesnière) et l'**Objet** (`pomme`, *second actant*).
 
 En revanche, l'**horodatage pragmatique** (`@t1`, `@t2`, `@t3`, `@t4`) révèle la différence dynamique entre les trois énoncés :
-
 * Chaque mot lexical instancie un nœud à son instant d'énonciation (`@t1`, `@t2`, `@t3`).
 * Un arc ne peut être tracé sur le Tableau Noir que lorsque ses deux extrémités (le verbe régissant et l'argument) existent.
 * La clôture `$e` finalise et encapsule la boîte (`g1 @t4`).
 
-##### 1.1. Forme canonique `$svo` (Sujet $\rightarrow$ Verbe $\rightarrow$ Objet)
-
+##### a) Forme canonique `$svo` (Sujet $\rightarrow$ Verbe $\rightarrow$ Objet)
 * *Syntaxe :* `$svo homme $a manger $a pomme $e`
 * *Chronologie :* `homme` est introduit en premier (`@t1`) et mis en attente. À l'arrivée de `manger` (`@t2`), l'arc `sujet` est aussitôt tracé (`@t2`). À l'arrivée de `pomme` (`@t3`), l'arc `objet` est tracé (`@t3`). La particule `$e` ferme la boîte (`g1 @t4`).
 
@@ -81,11 +81,9 @@ flowchart TD
         n2(n2 manger @t2) -->|sujet @t2| n1(n1 homme @t1)
         n2 -->|objet @t3| n3(n3 pomme @t3)
     end
-
 ```
 
-##### 1.2. Variante verbale `$vso` (Verbe $\rightarrow$ Sujet $\rightarrow$ Objet)
-
+##### b) Variante verbale `$vso` (Verbe $\rightarrow$ Sujet $\rightarrow$ Objet)
 * *Syntaxe :* `$vso manger $a homme $a pomme $e`
 * *Chronologie :* Le nœud racine `manger` est posé dès `@t1`. Chaque argument est immédiatement rattaché au fil de l'eau sans mise en attente : `homme` à `@t2`, puis `pomme` à `@t3`. La clôture `$e` ferme la boîte (`g1 @t4`).
 
@@ -95,11 +93,9 @@ flowchart TD
         n1(n1 manger @t1) -->|sujet @t2| n2(n2 homme @t2)
         n1 -->|objet @t3| n3(n3 pomme @t3)
     end
-
 ```
 
-##### 1.3. Variante objectale `$osv` (Objet $\rightarrow$ Sujet $\rightarrow$ Verbe)
-
+##### c) Variante objectale `$osv` (Objet $\rightarrow$ Sujet $\rightarrow$ Verbe)
 * *Syntaxe :* `$osv pomme $a homme $a manger $e`
 * *Chronologie :* L'objet `pomme` (`@t1`) puis le sujet `homme` (`@t2`) sont posés en attente sur le Tableau Noir (effet de mise en relief et de suspens). Ce n'est qu'à l'arrivée du verbe `manger` (`@t3`) que les deux arcs `sujet` et `objet` sont simultanément tracés (`@t3`), avant la fermeture de la boîte (`g1 @t4`).
 
@@ -109,19 +105,12 @@ flowchart TD
         n3(n3 manger @t3) -->|sujet @t3| n2(n2 homme @t2)
         n3 -->|objet @t3| n1(n1 pomme @t1)
     end
-
 ```
 
-#### Cas 2 : Les chaînes de qualification (`$x`, `$q`) et leur emboîtement dans `$svo`
-
-Ce cas illustre deux mécanismes complémentaires :
-1. **La construction autonome d'une chaîne de qualification (`$x`, `$q`)** et ses règles d'élision des particules.
-2. **L'emboîtement d'une chaîne de qualification** comme argument à l'intérieur d'un schéma prédicatif (`$svo`).
-
+#### 2.1.2. Les chaînes de qualification (`$x`, `$q`) et leur emboîtement
 D'un point de vue logique, chaque qualificatif (épithète ou adverbe chez Tesnière) agit comme un **prédicat unaire** dont l'argument est le nœud qualifié : « petit homme » s'interprète comme $\text{petit}(\text{homme})$, et « très grand » comme $\text{très}(\text{grand})$. Conformément à la règle générale du Tableau Noir (**tout arc va de l'opérateur vers son argument**), chaque qualificatif pointe vers l'élément qu'il modifie via l'arc étiqueté **`qual`** (lu « qualifie »).
 
-##### 2.1. Mécanique des chaînes de qualification autonomes
-
+##### a) Mécanique des chaînes de qualification autonomes
 La syntaxe générale d'une chaîne de qualification est :
 `$x <tête> $q <qual_1> <qual_2> ... $q <qual'_1> <qual'_2> ... $e`
 
@@ -148,7 +137,7 @@ flowchart TD
 * *Forme abrégée (omission du premier `$q`) :* `$x chapeau grand très $q vert clair $e`
 * *Forme minimale (omission de `$x`, `$e` et du premier `$q`) :* `chapeau grand très $q vert clair`
 
-*(Note : dans cette chaîne, la particule `$q` avant `vert` est obligatoire pour éviter que `vert` ne qualifie `très`).*
+*(Note : dans cette chaîne, la particule `$q` avant `vert` est obligatoire pour éviter que `vert` ne qualifie `très`.)*
 
 ```mermaid
 flowchart TD
@@ -159,7 +148,7 @@ flowchart TD
     q4[q4 clair] -->|qual| q3
 ```
 
-##### 2.2. Emboîtement des chaînes de qualification dans le schéma `$svo`
+##### b) Emboîtement des chaînes de qualification dans le schéma `$svo`
 > **Énoncé cible :** « Un petit homme porte un très grand chapeau vert clair. »
 
 Lorsqu'un argument d'un schéma prédicatif (`$svo`, `$vso`, `$osv`) est un syntagme qualifié, la chaîne de qualification s'insère directement à la position de cet argument (délimitée par `$a` et `$e`).
@@ -189,8 +178,9 @@ flowchart TD
 
 ---
 
-#### Cas 3 : La coréférence par recherche récente (`$lst`)
+### 2.2. Mémoire et coréférence (Navigation sur le Tableau Noir)
 
+#### 2.2.1. La coréférence par recherche récente (`$lst`)
 Le constructeur **`$lst`** (*last*) permet de désigner un nœud déjà présent sur le Tableau Noir en exploitant l'horodatage pragmatique (`@t_k`).
 
 * **Dualité avec `$x` :** `$lst` suit exactement la même syntaxe qu'une chaîne de qualification `$x` (avec la même règle d'élision du premier `$q`, et du `$e` final lorsqu'il est borné par un `$a` ou un `$e` englobant) :
@@ -225,16 +215,16 @@ flowchart TD
     v3 -.->|objet coref @t3| n2
 ```
 
----
+#### 2.2.2. Les registres nommés bidirectionnels : anaphore (`$sto`, `$rcl`) et cataphore (`$new`)
+Pour éviter les recherches par filtrage ou les répétitions de syntagmes longs, la Machine Virtuelle dispose d'une **table associative de registres globaux** (clé $\rightarrow$ cible), inscrite sur le Tableau Noir et opérant aussi bien vers le passé (anaphore) que vers le futur (cataphore) :
 
-#### Cas 4 : Les registres nommés à la volée (`$sto`, `$rcl`)
-
-Pour éviter les recherches par filtrage ou les répétitions de syntagmes longs, la Machine Virtuelle dispose d'une **table associative de registres globaux** (clé $\rightarrow$ nœud), inscrite sur le Tableau Noir :
-
-* **`$sto <clé>` (*store*) :** placé en fin d'argument, il mémorise le nœud tête de cet argument sous l'étiquette `<clé>`. Toute nouvelle assignation sur une `<clé>` déjà utilisée écrase la référence précédente (l'historique reste néanmoins traçable via `@t_k`).
-* **`$rcl <clé>` (*recall*) :** rappelle le nœud actuellement stocké sous `<clé>` et trace un arc de coréférence vers lui.
-* **Contrainte syntaxique :** `<clé>` est strictement **un seul mot** (classificateur sémantique, nom de rôle, nombre, etc. — la typologie des clés reste ouverte à ce stade).
-* **Orthogonalité :** `$rcl <clé>` se comporte comme un lexème ordinaire ; il peut être qualifié normalement (ex. `$rcl humain fatigué`) et les séparateurs `$a` restent obligatoires.
+* **Anaphore (`$sto`, `$rcl`) :**
+  * **`$sto <clé>` (*store*) :** placé en fin d'argument, il mémorise le nœud tête de cet argument sous l'étiquette `<clé>`. Toute nouvelle assignation sur une `<clé>` déjà utilisée écrase la référence précédente (l'historique reste néanmoins traçable via `@t_k`).
+  * **`$rcl <clé>` (*recall*) :** rappelle l'élément actuellement stocké sous `<clé>` (nœud ou boîte réifiée) et trace un arc de coréférence vers lui.
+* **Cataphore par promesse nommée (`$new`) :**
+  * **`$new <clé>` :** réserve immédiatement `<clé>` dans la table des registres sous la forme d'une *promesse en attente* rattachée au slot courant (et écrase toute allocation antérieure de `<clé>`), sans recourir à un pointeur positionnel de type file d'attente.
+  * **Résolution :** aucune particule de liaison dédiée n'est requise. Dès que la Machine Virtuelle rencontre ensuite **`$sto <clé>`**, **`$esto <clé>`** ou **`$cls <clé>`**, elle détecte que `<clé>` est en attente, branche l'arc pendant sur la cible nouvellement créée, et actualise le registre sur cette cible (qui reste disponible pour de futurs `$rcl <clé>`).
+* **Contrainte syntaxique et orthogonalité :** `<clé>` est strictement **un seul mot** (`M2`). `$rcl <clé>` se comporte comme un lexème ordinaire ; il peut être qualifié normalement (ex. `$rcl humain fatigué`) et les séparateurs `$a` restent obligatoires (hors contractions définies en 2.2.3).
 
 > **Énoncé cible :** « Un homme mange une pomme rouge. Il l'aime beaucoup. »
 
@@ -261,21 +251,34 @@ flowchart TD
     v2 -.->|objet coref @t2| n2
 ```
 
+#### 2.2.3. Contractions syntaxiques (macros de surface)
+Quatre contractions sont admises comme sucre syntaxique. Elles n'introduisent aucune règle nouvelle sur le Tableau Noir et se décomposent mécaniquement lors de l'analyse :
+
+| Contraction | Décomposition | Portée et effet sur le Tableau Noir | Exemple |
+| :--- | :--- | :--- | :--- |
+| **`$esto <clé>`** | `$e` + `$sto <clé>` | Ferme la boîte prédicative courante et mémorise **la boîte entière** sous `<clé>` (ou résout `$new <clé>`). | `$svo chien $a voler $esto fait` |
+| **`$stoe <clé>`** | `$sto <clé>` + `$e` | Mémorise **le dernier nœud argument** sous `<clé>` (ou résout `$new <clé>`) et ferme le bloc courant. | `$abo pomme rouge $stoe p` |
+| **`$arcl <clé>`** | `$a` + `$rcl <clé>` | Introduit un argument **médian** par coréférence au registre `<clé>`. | `$vso manger $arcl h $a pomme $e` |
+| **`$arcle <clé>`** | `$a` + `$rcl <clé>` + `$e` | Introduit le **dernier argument** par coréférence au registre `<clé>` et ferme le bloc courant. | `$svo Pierre $a cueillir $arcle p` |
+
+> **Contrainte phonétique :** lors de l'assignation des formes orales aux particules `M1`, les réalisations de `$esto` (clôture + stockage de boîte) et `$stoe` (stockage d'argument + clôture) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
+
 ---
 
-#### Cas 5 : La thématisation pragmatique (`$abo`)
+### 2.3. Pragmatique et macro-structuration
 
-Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement un décor ou des personnages sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent.  
+#### 2.3.1. La thématisation pragmatique d'actants (`$abo`)
+Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement un décor ou des personnages sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent.
 
-* **Découplage :** `$abo` instancie des nœuds (éventuellement qualifiés) dans une boîte thématique horodatée. Il ne possède pas de mécanique de coréférence propre : il s'appuie directement sur `$sto`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures. 
-* **Souplesse de ré-thématisation :** rien n'interdit d'utiliser `$rcl` ou `$lst` à l'intérieur d'un nouveau `$abo` pour conserver un personnage déjà introduit tout en renouvelant le reste de la scène.
+* **Découplage et restriction de niveau :** `$abo` instancie uniquement des nœuds actants (éventuellement accompagnés de chaînes de qualification) dans une boîte thématique horodatée. Il n'enchâsse jamais de constructions prédicatives complexes (comme `$svo`), afin d'éviter toute récursivité de surface. En revanche, il peut coréférencer via `$rcl` une boîte `$svo` déjà réifiée ou un actant antérieur.
+* **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
 > **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. À propos de cet homme et d'un chien. Il le caresse. »
 
-* *À $t_1$ (Thème 1) :* `$abo homme $sto humain $a pomme $sto fruit $e` $\rightarrow$ instancie `n1: homme` (`humain`) et `n2: pomme` (`fruit`).
-*  *À $t_2$ (Prédication 1) :* `$svo $rcl humain $a manger $a $rcl fruit $e` $\rightarrow$ relie `n1` et `n2` via `manger`. 
-*  *À $t_3$ (Thème 2) :* `$abo $rcl humain $a chien $sto animal $e` $\rightarrow$ remet `n1` au premier plan et introduit `n3: chien` (`animal`).
-* *À $t_4$ (Prédication 2) :* `$svo $rcl humain $a caresser $a $rcl animal $e` $\rightarrow$ relie `n1` et `n3` via `caresser`.
+* *À $t_1$ (Thème 1) :* `$abo homme $sto humain $a pomme $stoe fruit` $\rightarrow$ instancie `n1: homme` (`humain`) et `n2: pomme` (`fruit`).
+* *À $t_2$ (Prédication 1) :* `$svo $rcl humain $a manger $arcle fruit` $\rightarrow$ relie `n1` et `n2` via `manger`.
+* *À $t_3$ (Thème 2) :* `$abo $rcl humain $a chien $stoe animal` $\rightarrow$ remet `n1` au premier plan et introduit `n3: chien` (`animal`).
+* *À $t_4$ (Prédication 2) :* `$svo $rcl humain $a caresser $arcle animal` $\rightarrow$ relie `n1` et `n3` via `caresser`.
 
 ```mermaid
 flowchart TD
@@ -311,17 +314,14 @@ flowchart TD
     v2 -.->|objet coref @t4| n3
 ```
 
----
-
-#### Cas 6 : Les boîtes de contexte nommées (`$opn`, `$cls`)
-
+#### 2.3.2. Les boîtes de contexte nommées (`$opn`, `$cls`)
 Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (une scène, un épisode, un récit, une hypothèse) sans recourir à des parenthèses anonymes difficiles à suivre à l'oral, le Nuudiri introduit une paire de macro-délimiteurs : **`$opn`** (*open*) et **`$cls`** (*close*).
 
 * **Clé sémantique obligatoire :** contrairement à la micro-clôture anonyme `$e` (qui ferme les schémas locaux `$svo`, `$x`, `$pre`, `$post`), `$opn` et `$cls` prennent obligatoirement en argument une **clé lexicale en un seul mot** (`M2`) porteuse de sens (ex. : `enfance`, `rêve`, `récit`) :
   ```text
   $opn <clé> ... $cls <clé>
   ```
-* **Enregistrement automatique dans les registres :** dès que `$cls <clé>` ferme la boîte de contexte, la Machine Virtuelle enregistre automatiquement cette boîte réifiée dans la table associative (`$sto`/`$rcl`) sous l'étiquette `<clé>`. Il devient alors possible de désigner l'ensemble de la scène plus tard dans le discours via `$rcl <clé>`.
+* **Enregistrement automatique dans les registres :** dès que `$cls <clé>` ferme la boîte de contexte, la Machine Virtuelle enregistre automatiquement cette boîte réifiée dans la table associative (`$sto`/`$rcl`) sous l'étiquette `<clé>` (et résout une éventuelle promesse `$new <clé>`). Il devient alors possible de désigner l'ensemble de la scène plus tard dans le discours via `$rcl <clé>`.
 * **Emboîtement maîtrisé :** les contextes peuvent s'emboîter (une boîte de contexte peut en contenir une autre), bien que la profondeur d'emboîtement soit encouragée à rester faible pour préserver la lisibilité cognitive. L'usage de clés sémantiques évite de compter les niveaux : le locuteur associe naturellement chaque `$cls <clé>` au `$opn <clé>` correspondant.
 * **Caractère optionnel :** pour des prédications simples et autonomes, l'encadrement `$opn ... $cls` n'est pas nécessaire.
 
@@ -331,7 +331,7 @@ Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (un
 * *Prédication 1 :* `$svo $me $a manger $a pomme $e`
 * *Contexte emboîté `rêve` :* `$opn rêve $svo chien $a voler $e $cls rêve` $\rightarrow$ ferme `rêve` et l'enregistre sous `registre["rêve"]`.
 * *Fermeture de `journée` :* `$cls journée` $\rightarrow$ ferme `journée` et l'enregistre sous `registre["journée"]`.
-* *Reprise ultérieure :* `$svo $me $a aimer $a $rcl rêve $e` $\rightarrow$ pointe directement sur la boîte `rêve`.
+* *Reprise ultérieure :* `$svo $me $a aimer $arcle rêve` $\rightarrow$ pointe directement sur la boîte `rêve`.
 
 ```mermaid
 flowchart TD
@@ -362,8 +362,9 @@ flowchart TD
 
 ---
 
-#### Cas 7 : Les circonstants complexes à portée locale (`$pre`, `$post`)
+### 2.4. Circonstants complexes (La triade `$pre`, `$post`, `$ins`)
 
+#### 2.4.1. Portée locale sur une prédication (`$pre`, `$post`)
 Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la manière — notamment lorsque le circonstant est lui-même un syntagme complexe ou une proposition complète —, le Nuudiri utilise deux constructeurs symétriques : **`$pre`** (circonstant antéposé) et **`$post`** (circonstant postposé).
 
 * **Relation portée par le lexique (`M2`) :** afin d'économiser le budget des particules `M1`, la nature de la relation circonstancielle (`temps`, `lieu`, `cause`, `avant`, `après`, etc.) est un lexème ordinaire placé en premier argument :
@@ -417,19 +418,16 @@ flowchart TD
     g5 -->|avant| g3
 ```
 
----
-
-#### Cas 8 : La qualification d'un contexte par incise (`$ins`)
-
+#### 2.4.2. Portée globale sur un contexte par incise (`$ins`)
 Lorsqu'un locuteur se trouve à l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), il a souvent besoin de qualifier **l'ensemble de la scène** (cadre temporel, lieu, météo, ambiance) plutôt qu'une seule prédication isolée. C'est le rôle du constructeur **`$ins`** (*insert*), qui forme un trio cohérent avec `$pre` et `$post`.
 
 * **Orthogonalité syntaxique :** `$ins` utilise exactement la même signature que `$pre` et `$post` :
   ```text
-  $ins <relation> $a <circonstant complexe>$e
+  $ins <relation> $a <circonstant complexe> $e
   ```
 * **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les incises `$ins` peuvent être énoncées **avant**, **après**, ou **entrelacées** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ins` sans tampon d'attente.
 * **Portée en cas d'emboîtement :** `$ins` qualifie toujours le contexte actif le plus interne.
-* **Représentation graphique :** chaque boîte de contexte contient un nœud ancre générique **`([$ctx])`** représentant la scène elle-même ; tous les circonstants introduits par `$ins` pointent vers cette ancre.
+* **Représentation graphique :** chaque boîte de contexte contient l'ancre interne générique **`([$ctx])`** représentant la scène elle-même ; tous les circonstants introduits par `$ins` pointent vers cette ancre.
 
 > **Énoncé cible :** « [Début balade] Dimanche dernier, j'ai marché. Il pleuvait. J'ai vu un cerf. C'était dans une grande forêt. [Fin balade] »
 
@@ -477,4 +475,109 @@ flowchart TD
         c2 -->|météo| anchor
         c3 -->|lieu| anchor
     end
+```
+
+---
+
+## 3. Patrons syntaxiques et constructions complexes (Applications)
+
+Les constructions qui suivent n'introduisent aucun mot-clé supplémentaire dans la Machine Virtuelle : elles résultent directement de la combinaison des mécanismes définis en section 2, sans jamais calquer l'enchâssement de surface des langues naturelles.
+
+### 3.1. Les propositions complétives (proposition en place d'actant)
+Le Nuudiri ne reproduit pas l'enchâssement de surface des complétives françaises (*« que… »*). Une proposition jouant le rôle de sujet ou d'objet est traitée comme une **boîte réifiée** référencée par un arc `coref` (via `$esto` pour une proposition unique, ou `$opn ... $cls` pour un contenu multi-phrases), selon plusieurs ordres pragmatiques :
+
+#### a) Ordre anaphorique : contenu d'abord (`$esto` $\rightarrow$ `$rcl` / `$arcle`)
+> **Énoncé cible :** « Je pense qu'un chien vole. »
+
+* *À $t_1$ :* `$svo chien $a voler $esto fait` $\rightarrow$ crée `g1 @t1` et enregistre `fait : g1`.
+* *À $t_2$ :* `$svo $me $a penser $arcle fait` $\rightarrow$ crée `g2 @t2` et branche l'objet de `penser` sur `g1`.
+
+#### b) Ordre cataphorique : verbe d'abord (`$new` $\rightarrow$ `$esto`)
+> **Énoncé cible :** « Je pense à ceci : un chien vole. »
+
+* *À $t_1$ :* `$svo $me $a penser $a $new fait $e` $\rightarrow$ crée `g1 @t1` avec un arc `objet` en attente sous `fait`.
+* *À $t_2$ :* `$svo chien $a voler $esto fait` $\rightarrow$ crée `g2 @t2` et résout la promesse `fait` vers `g2`.
+
+```mermaid
+flowchart TD
+    subgraph reg [Registres]
+        r1["fait : g2 (réservé @t1, lié @t2)"]
+    end
+
+    subgraph g1 [g1 @t1]
+        v1(penser @t1) -->|sujet| m1([$me])
+    end
+
+    subgraph g2 [g2 @t2]
+        v2(voler @t2) -->|sujet| n1(chien @t2)
+    end
+
+    v1 -.->|objet coref @t2| g2
+```
+
+#### c) Complétive sujet et thématisation d'une proposition (`$abo` + `$rcl`)
+Si `$abo` ne peut jamais enchâsser directement un schéma `$svo`, il peut en revanche **thématiser une boîte déjà réifiée** via `$rcl` :
+
+> **Énoncé cible :** « Qu'un chien vole, cela m'étonne. »
+
+```text
+$svo chien $a voler $esto fait
+$abo $rcl fait $e
+$vso étonner $arcl fait $a $me $e
+```
+
+---
+
+### 3.2. Les propositions relatives (partage d'un nœud entité)
+Sur le Tableau Noir, une relative correspond à **deux prédications partageant un même nœud entité** via coréférence (`coref`), sans pronom relatif ni enchâssement. Trois stratégies pragmatiques sont disponibles selon le relief recherché :
+
+#### a) Flux plat avec bascule `$vso` + `$arcl` (identification d'abord)
+> **Énoncé cible :** « L'homme qui porte un chapeau mange une pomme. »
+
+```text
+$svo homme $sto h $a porter $a chapeau $e
+$vso manger $arcl h $a pomme $e
+```
+La bascule en `$vso` dans la seconde proposition place le sujet connu juste derrière le verbe, permettant la contraction `$arcl h`.
+
+#### b) Thématisation préalable d'actants par `$abo` (casting de pivots)
+Lorsque l'entité partagée porte des qualificatifs ou sert de pivot à plusieurs prédications, `$abo` l'isole en tête sans enchâsser de verbe :
+
+> **Énoncé cible :** « Je mange la pomme rouge que Pierre a cueillie. »
+
+```text
+$abo pomme rouge $stoe p
+$svo Pierre $a cueillir $arcle p
+$svo $me $a manger $arcle p
+```
+
+```mermaid
+flowchart TD
+    subgraph reg [Registres @t1]
+        r1["p : n1 (pomme)"]
+    end
+
+    subgraph abo [$abo @t1 : pomme rouge $stoe p]
+        n1(n1 pomme @t1)
+        q1[rouge @t1] -->|qual| n1
+    end
+
+    subgraph g2 [g2 @t2 : $svo Pierre $a cueillir $arcle p]
+        v2(cueillir @t2) -->|sujet| n2(Pierre @t2)
+    end
+
+    subgraph g3 [g3 @t3 : $svo $me $a manger $arcle p]
+        v3(manger @t3) -->|sujet| m1([$me])
+    end
+
+    v2 -.->|objet coref @t2| n1
+    v3 -.->|objet coref @t3| n1
+```
+
+#### c) Précision après coup par cataphore (`$new` $\rightarrow$ `$stoe`)
+> **Énoncé cible :** « Je mange une pomme — celle que Pierre a cueillie. »
+
+```text
+$svo$me $a manger$a $new p$e
+$svo Pierre$a cueillir $a pomme$stoe p
 ```
