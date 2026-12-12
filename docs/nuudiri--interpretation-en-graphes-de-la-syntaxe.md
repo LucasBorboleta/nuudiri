@@ -263,6 +263,18 @@ Quatre contractions sont admises comme sucre syntaxique. Elles n'introduisent au
 
 > **Contrainte phonétique :** lors de l'assignation des formes orales aux particules `M1`, les réalisations de `$esto` (clôture + stockage de boîte) et `$stoe` (stockage d'argument + clôture) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
 
+#### Synergie entre variantes prédicatives (`$vso`, `$osv`) et contractions
+Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas précédé de `$a`, ce qui empêche d'utiliser `$arcl` pour rappeler un sujet connu (`$svo $rcl h ...`). Basculer vers **`$vso`** ou **`$osv`** repousse le sujet en deuxième position (derrière `$a`) et débloque la contraction, tout en modulant le relief pragmatique :
+
+> **Contexte préalable :** l'homme `h` est déjà enregistré dans les registres.  
+> **Énoncé cible :** « Il mange une pomme. »
+
+| Variante | Syntaxe Nuudiri | Mots | Effet pragmatique |
+| :--- | :--- | :---: | :--- |
+| **Canonique `$svo`** | `$svo $rcl h $a manger $a pomme $e` | 8 | Neutre (thème connu en tête, sans contraction possible sur le sujet). |
+| **Verbale `$vso`** | `$vso manger $arcl h $a pomme $e` | 7 | **Focus sur l'action** : l'événement attaque la phrase, l'acteur connu est compacté. |
+| **Objectale `$osv`** | `$osv pomme $arcl h $a manger $e` | 7 | **Focus contrastif sur l'objet** (*« C'est une pomme qu'il mange »*). |
+
 ---
 
 ### 2.3. Pragmatique et macro-structuration
@@ -574,10 +586,29 @@ flowchart TD
     v3 -.->|objet coref @t3| n1
 ```
 
+##### Variante à pivots multiples (double relative en cascade)
+> **Énoncé cible :** « L'homme qui porte le chapeau que j'ai acheté mange une pomme. »
+
+```text
+$abo homme $sto h $a chapeau $stoe c
+$svo $me $a acheter $arcle c
+$vso porter $arcl h $arcle c
+$vso manger $arcl h $a pomme $e
+```
+* **Pragmatique :** `$abo` installe d'emblée les deux pivots (`h` et `c`) avant d'enchaîner trois prédications courtes et sans emboîtement.
+
+* **Économie :** **27 mots** au total contre **34 mots** pour la même séquence non contractée en `$svo` (soit environ **21 % d'économie**), notamment grâce à la clause centrale `$vso porter $arcl h $arcle c` qui condense deux coréférences en 6 mots.
+
+##### Arbitrage économie vs continuité thématique (`$svo` + `$arcle` vs `$osv` + `$rcl`) 
+Sur l'exemple précédent (*« Je mange la pomme rouge que Pierre a cueillie »*), le locuteur choisit selon sa priorité pragmatique : 
+
+* **Priorité à l'économie (`$svo` + `$arcle`, 17 mots) :** `$svo Pierre $a cueillir $arcle p` et `$svo $me $a manger $arcle p` placent le pivot `p` en finale pour bénéficier de `$arcle`. 
+* **Priorité au maintien du thème (`$osv` + `$rcl`, 19 mots) :** `$osv $rcl p $a Pierre $a cueillir $e` et `$osv $rcl p $a $me $a manger $e` renoncent à la contraction pour garder l'objet thématisé `p` en tête de chaque proposition (*« Cette pomme rouge, Pierre l'a cueillie ; cette pomme rouge, je la mange »*).
+
 #### c) Précision après coup par cataphore (`$new` $\rightarrow$ `$stoe`)
 > **Énoncé cible :** « Je mange une pomme — celle que Pierre a cueillie. »
 
 ```text
-$svo$me $a manger$a $new p$e
-$svo Pierre$a cueillir $a pomme$stoe p
+$svo $me $a manger $a $new p $e
+$svo Pierre $a cueillir $a pomme $stoe p
 ```
