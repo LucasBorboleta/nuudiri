@@ -419,26 +419,26 @@ flowchart TD
 
 ---
 
-#### Cas 8 : La qualification d'un contexte (`$ctx`)
+#### Cas 8 : La qualification d'un contexte par incise (`$ins`)
 
-Lorsqu'un locuteur se trouve à l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), il a souvent besoin de qualifier **l'ensemble de la scène** (cadre temporel, lieu, météo, ambiance) plutôt qu'une seule prédication isolée. C'est le rôle du constructeur **`$ctx`**.
+Lorsqu'un locuteur se trouve à l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), il a souvent besoin de qualifier **l'ensemble de la scène** (cadre temporel, lieu, météo, ambiance) plutôt qu'une seule prédication isolée. C'est le rôle du constructeur **`$ins`** (*insert*), qui forme un trio cohérent avec `$pre` et `$post`.
 
-* **Orthogonalité syntaxique :** `$ctx` utilise exactement la même signature que `$pre` et `$post` :
+* **Orthogonalité syntaxique :** `$ins` utilise exactement la même signature que `$pre` et `$post` :
   ```text
-  $ctx <relation> $a <circonstant complexe>$e
+  $ins <relation> $a <circonstant complexe>$e
   ```
-* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les blocs `$ctx` peuvent être énoncés **avant**, **après**, ou **entrelacés** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ctx` sans tampon d'attente.
-* **Portée en cas d'emboîtement :** `$ctx` qualifie toujours le contexte actif le plus interne.
-* **Représentation graphique :** chaque boîte de contexte contient un nœud ancre générique **`([$ctx])`** représentant la scène elle-même ; tous les circonstants introduits par `$ctx` pointent vers cette ancre.
+* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les incises `$ins` peuvent être énoncées **avant**, **après**, ou **entrelacées** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ins` sans tampon d'attente.
+* **Portée en cas d'emboîtement :** `$ins` qualifie toujours le contexte actif le plus interne.
+* **Représentation graphique :** chaque boîte de contexte contient un nœud ancre générique **`([$ctx])`** représentant la scène elle-même ; tous les circonstants introduits par `$ins` pointent vers cette ancre.
 
 > **Énoncé cible :** « [Début balade] Dimanche dernier, j'ai marché. Il pleuvait. J'ai vu un cerf. C'était dans une grande forêt. [Fin balade] »
 
 * *Ouverture du contexte :* `$opn balade` $\rightarrow$ crée la boîte `ctx_b` et son ancre interne `$ctx`.
-* *Qualification 1 (au début) :* `$ctx temps $a dimanche dernier $e` $\rightarrow$ crée `c1` et pointe vers `$ctx` (`temps`).
+* *Incise 1 (au début) :* `$ins temps $a dimanche dernier $e` $\rightarrow$ crée `c1` et pointe vers `$ctx` (`temps`).
 * *Prédication principale 1 :* `$svo $me $a marcher $e` $\rightarrow$ crée `g1` dans `ctx_b`.
-* *Qualification 2 (entrelacée) :* `$ctx météo $a $svo pluie $a tomber $e $e` $\rightarrow$ crée `c2` et pointe vers `$ctx` (`météo`).
+* *Incise 2 (entrelacée) :* `$ins météo $a $svo pluie $a tomber $e $e` $\rightarrow$ crée `c2` et pointe vers `$ctx` (`météo`).
 * *Prédication principale 2 :* `$svo $me $a voir $a cerf $e` $\rightarrow$ crée `g2` dans `ctx_b`.
-* *Qualification 3 (en fin de scène) :* `$ctx lieu $a forêt grand $e` $\rightarrow$ crée `c3` et pointe vers `$ctx` (`lieu`).
+* *Incise 3 (en fin de scène) :* `$ins lieu $a forêt grand $e` $\rightarrow$ crée `c3` et pointe vers `$ctx` (`lieu`).
 * *Fermeture du contexte :* `$cls balade` $\rightarrow$ clôt `ctx_b` et l'enregistre sous `registre["balade"]`.
 
 ```mermaid
@@ -450,7 +450,7 @@ flowchart TD
     subgraph ctx_b [ctx_b : balade]
         anchor([$ctx])
 
-        subgraph c1 [c1 - $ctx 1]
+        subgraph c1 [c1 - $ins 1]
             n1(dimanche)
             q1[dernier] -->|qual| n1
         end
@@ -459,7 +459,7 @@ flowchart TD
             v1(marcher) -->|sujet| m1([$me])
         end
 
-        subgraph c2 [c2 - $ctx 2]
+        subgraph c2 [c2 - $ins 2]
             v2(tomber) -->|sujet| n2(pluie)
         end
 
@@ -468,7 +468,7 @@ flowchart TD
             v3 -->|objet| n3(cerf)
         end
 
-        subgraph c3 [c3 - $ctx 3]
+        subgraph c3 [c3 - $ins 3]
             n4(forêt)
             q2[grand] -->|qual| n4
         end
