@@ -13,11 +13,6 @@ Le **Nuudiri** est une langue construite conçue selon une démarche d'ingénier
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
-### Architecture générale : le Tableau Noir et la Machine Virtuelle
-Pour formaliser et tester le passage de la **syntaxe linéaire de surface** à la **syntaxe profonde en graphes emboîtés**, l'interprétation d'un discours est modélisée comme la synchronisation de deux espaces :
-1. **Le Tableau Noir (*Blackboard*) :** L'espace de représentation de la syntaxe profonde (analogue à une zone de dessin). Il contient un **univers de graphes emboîtés**, mouvant et en construction permanente.
-2. **Le Contexte d'Exécution (Machine Virtuelle) :** L'automate sans pile (registres, pointeurs de thèmes et tampons d'attente) qui traduit la chaîne linéaire de surface en opérations de construction sur le Tableau Noir.
-
 ### Principes directeurs
 * **Auto-ségrégation lexicale :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un [document dédié](./nuudiri--une-morphologie-isolant-automatiquement-les-mots.md)) garantissent l'isolation automatique des mots dans le flux sonore.
 * **Invariabilité morphologique :** Les lexèmes sont strictement invariables ; toute relation grammaticale est portée par la structure.
@@ -28,9 +23,9 @@ Pour formaliser et tester le passage de la **syntaxe linéaire de surface** à l
 * **Indépendance vis-à-vis des langues naturelles :** Les choix architecturaux sont guidés par la clarté logique et cognitive plutôt que par le calque des langues existantes — même si l'on retrouvera, par convergence, des mécanismes présents dans certaines langues naturelles.
 
 ### Architecture générale : le Tableau Noir et la Machine Virtuelle
-L'interprétation d'un discours en Nuudiri repose sur la synchronisation entre les interlocuteurs de deux espaces :
-1. **Le Tableau Noir (*Blackboard*) :** L'espace de représentation symbolique (analogue à une zone de dessin). Il contient un **univers de graphes emboîtés**, mouvant et en construction permanente.
-2. **Le Contexte d'Exécution (Machine Virtuelle) :** Un ensemble de registres et de pointeurs (thèmes, foyer d'attention, tampons d'attente) qui mémorisent les étapes de construction et permettent de relier les instructions linéaires aux éléments déjà tracés sur le tableau noir.
+Pour formaliser et tester le passage de la **syntaxe linéaire de surface** à la **syntaxe profonde en graphes emboîtés**, l'interprétation d'un discours est modélisée comme la synchronisation de deux espaces :
+1. **Le Tableau Noir (*Blackboard*) :** L'espace de représentation de la syntaxe profonde (analogue à une zone de dessin). Il contient un **univers de graphes emboîtés**, mouvant et en construction permanente.
+2. **Le Contexte d'Exécution (Machine Virtuelle) :** L'automate sans pile (registres, pointeurs de thèmes et tampons d'attente) qui traduit la chaîne linéaire de surface en opérations de construction sur le Tableau Noir.
 
 ---
 
