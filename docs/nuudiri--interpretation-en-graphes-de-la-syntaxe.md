@@ -67,23 +67,28 @@ Le jeu d'instructions du Nuudiri s'organise en quatre couches fonctionnelles : l
 #### 2.1.1. Le système des valences verbales (0 à 3 actants)
 
 ##### Principes d'architecture et choix de conception
-Plutôt que d'associer chaque verbe du lexique à une signature positionnelle rigide à 4 ou 5 places (comme en Lojban), le Nuudiri organise la prédication autour d'un **noyau fermé de classes relationnelles** fondé sur cinq décisions :
+Plutôt que d'associer chaque verbe du lexique à une signature positionnelle rigide à 4 ou 5 places (comme en Lojban), le Nuudiri organise la prédication autour d'un **noyau fermé de classes relationnelles** fondé sur six décisions :
 
 1. **Plafonnement à 3 actants maximum (ergonomie cognitive) :** à l'instar de la grammaire de dépendance de Tesnière et de la majorité des langues naturelles, un verbe ne régit jamais plus de **3 actants** (`sujet`, `objet`, `tiers`). Cette borne évite d'avoir à mémoriser l'ordre de slots périphériques en mémoire de travail.
 2. **Complétude expressive par circonstants (`$pre` / `$post`) :** au-delà de 3 participants (contrepartie d'un échange, instrument, bénéficiaire secondaire), les éléments supplémentaires sont rattachés à la boîte prédicative réifiée via des circonstants nommés par un lexème (`contre`, `moyen`, etc.).
 3. **Génération déterministe et limitée des variantes :** dans chaque classe, les variantes d'emphase s'obtiennent par une loi unique — **promouvoir un constituant en position 1 tout en préservant l'ordre relatif des autres** — ce qui contient le nombre de mots-clés grammaticaux tout en débloquant le relief pragmatique et les contractions (`$arcl`, `$arcle`).
 4. **Distinction topologique des arcs :** les étiquettes d'arcs (`sujet`, `objet`, `tiers`, `self`, `selves`) garantissent que chaque valence produit un graphe distinct et non ambigu, sans recourir à des arcs parallèles entre deux mêmes sommets.
-5. **Économie lexicale par polysémie valencielle :** un même lexème verbal invariable (`parler`, `laver`, `aider`) modifie son interprétation actancielle selon le constructeur qui l'encadre (intransitif, transitif, réfléchi ou réciproque).
+5. **Loi générale de fusion d'actants (`self` et `selves`) :** les voix réfléchie (`self`) et réciproque (`selves`) opèrent comme une transformation uniforme par identification de rôles :
+   * sur une base **divalente** (`s`, `o`), elles fusionnent `s` et `o` sans objet externe (`$ssv`, `$msv`) ;
+   * sur une base **trivalente** (`s`, `o`, `i`), elles fusionnent `s` et le tiers actant `i` tout en conservant un `objet` externe (`$ssvo`, `$msvo`).
+6. **Économie lexicale par polysémie valencielle :** un même lexème verbal invariable (`parler`, `laver`, `aider`, `acheter`) modifie son interprétation actancielle selon le constructeur qui l'encadre (intransitif, transitif, réfléchi ou réciproque).
 
-##### Vue d'ensemble des 6 classes prédicatives (14 constructeurs)
+##### Vue d'ensemble des 8 classes prédicatives (20 constructeurs)
 
 | Classe de valence | Canonique | Variantes (promotion en 1) | Étiquettes d'arcs | Exemple |
 | :--- | :--- | :--- | :--- | :--- |
 | **0 actant (Avalent)** | **`$v`** | — | `sujet` $\rightarrow$ `$ctx` | `$v pleuvoir $e` |
 | **1 actant (Monovalent)** | **`$sv`** | **`$vs`** | `sujet` | `$sv Paul $a parler $e` |
-| **1 actant réfléchi** | **`$ssv`** | **`$vss`** | `self` | `$ssv Paul $a laver $e` |
-| **2 à $n$ actants symétriques** | **`$msv`** | **`$vms`** | `selves` ($\times n$) | `$msv Paul $a Marie $a aider $e` |
+| **Réfléchi intransitif ($s = o$)** | **`$ssv`** | **`$vss`** | `self` | `$ssv Paul $a laver $e` |
+| **Réciproque intransitif ($s \leftrightarrow o$)** | **`$msv`** | **`$vms`** | `selves` ($\times n$) | `$msv Paul $a Marie $a aider $e` |
 | **2 actants asymétriques** | **`$svo`** | **`$vso`**, **`$osv`** | `sujet`, `objet` | `$svo homme $a manger $a pomme $e` |
+| **Réfléchi transitif ($s = i$)** | **`$ssvo`** | **`$vsso`**, **`$ossv`** | `self`, `objet` | `$ssvo Paul $a acheter $a livre $e` |
+| **Réciproque transitif ($s \leftrightarrow i$)** | **`$msvo`** | **`$vmso`**, **`$omsv`** | `selves` ($\times n$), `objet` | `$msvo Pierre $a Marie $a échanger $a livre $e` |
 | **3 actants (Ditransitif)** | **`$svoi`** | **`$vsoi`**, **`$osvi`**, **`$isvo`** | `sujet`, `objet`, `tiers` | `$svoi Pierre $a donner $a livre $a Marie $e` |
 
 ---
@@ -116,10 +121,10 @@ flowchart TD
     end
 ```
 
-##### c) Prédicats réfléchis : `$ssv` et `$vss` (*Self Subject Verb*)
+##### c) Prédicats réfléchis intransitifs : `$ssv` et `$vss` (*Self Subject Verb*)
 > **Énoncé cible :** « Paul se lave. »
 
-Pour exprimer qu'un actant exerce l'action sur lui-même sans dupliquer son nœud ni recourir à une coréférence lourde, le Nuudiri utilise **`$ssv`** (et sa variante verbe-initiale **`$vss`**). Le verbe trace un unique arc étiqueté **`self`** vers l'actant, distinguant immédiatement sur le graphe l'auto-action (`self`) de l'intransitif pur (`sujet`).
+Pour exprimer qu'un actant exerce l'action sur lui-même ($s = o$) sans dupliquer son nœud ni recourir à une coréférence lourde, le Nuudiri utilise **`$ssv`** (et sa variante verbe-initiale **`$vss`**). Le verbe trace un unique arc étiqueté **`self`** vers l'actant, distinguant immédiatement sur le graphe l'auto-action (`self`) de l'intransitif pur (`sujet`).
 
 * **Forme canonique `$ssv` :** `$ssv Paul $a laver $e` (5 mots, contre 7 avec coréférence `$svo Paul $sto p $a laver $arcle p`).
 * **Variante verbale `$vss` :** `$vss laver $a Paul $e` (permet `$vss laver $arcle p` en 4 mots).
@@ -131,10 +136,10 @@ flowchart TD
     end
 ```
 
-##### d) Prédicats symétriques ou réciproques : `$msv` et `$vms` (*Many Subjects Verb*)
+##### d) Prédicats symétriques ou réciproques intransitifs : `$msv` et `$vms` (*Many Subjects Verb*)
 > **Énoncé cible :** « Paul et Marie s'entraident. » / « Paul, Marie et Luc discutent ensemble. »
 
-Lorsqu'entre $2$ et $n$ participants interagissent à parité sans hiérarchie agent/patient, le constructeur **`$msv`** (variante verbale **`$vms`**) relie le verbe à chacun des $n$ co-actants par des arcs portant tous la même étiquette **`selves`**. Le sous-graphe produit est topologiquement invariant par permutation des acteurs.
+Lorsqu'entre $2$ et $n$ participants interagissent à parité sans hiérarchie agent/patient ($s \leftrightarrow o$), le constructeur **`$msv`** (variante verbale **`$vms`**) relie le verbe à chacun des $n$ co-actants par des arcs portant tous la même étiquette **`selves`**. Le sous-graphe produit est topologiquement invariant par permutation des acteurs.
 
 * **Forme canonique `$msv` (2 actants) :** `$msv Paul $a Marie $a aider $e`
 * **Extension à $n$ actants :** `$msv Paul $a Marie $a Luc $a discuter $e`
@@ -241,13 +246,43 @@ flowchart TD
     g2 -->|contre @t7| g1
 ```
 
-##### g) Synthèse sur la polysémie valencielle (`parler`, `laver`)
-Grâce à la séparation nette entre le **lexème verbal invariable** et la **topologie des arcs** (`sujet`, `objet`, `self`, `selves`), un même verbe couvre sans dérivation morphologique l'ensemble de son spectre actanciel :
+##### g) Prédicats réfléchis et réciproques transitifs : `$ssvo` et `$msvo` (fusion $s$ et $i$)
+Lorsqu'un procès trivalent (`s` = agent, `o` = objet, `i` = bénéficiaire/destinataire) fusionne le sujet et le tiers actant tout en conservant un `objet` externe, la même loi génère deux classes transitives :
 
-| Verbe | `$sv` (Intransitif : `sujet`) | `$svo` (Transitif : `sujet` + `objet`) | `$ssv` (Réfléchi : `self`) | `$msv` (Symétrique : `selves`) |
+* **Réfléchi transitif (`$ssvo`, `$vsso`, `$ossv` — fusion $s = i$) :**
+  > **Énoncé cible :** « Paul s'achète un livre. »
+  * *Canonique `$ssvo` :* `$ssvo Paul $a acheter $a livre $e`
+  * *Variantes :* `$vsso acheter $a Paul $a livre $e` (focus action) ; `$ossv livre $a Paul $a acheter $e` (focus objet).
+
+* **Réciproque transitif (`$msvo`, `$vmso`, `$omsv` — fusion mutuelle $s \leftrightarrow i$) :**
+  > **Énoncé cible :** « Pierre, Paul et Marie s'échangent des livres. »
+  * *Canonique `$msvo` :* `$msvo Pierre $a Paul $a Marie $a échanger $a livre $e`
+  * *Variantes :* `$vmso échanger $a Pierre $a Paul $a Marie $a livre $e` ; `$omsv livre $a Pierre $a Paul $a Marie $a échanger $e`.
+  * *Déterminisme :* malgré le nombre variable $n \ge 2$ de co-sujets, l'analyse reste sans ambiguïté car les rôles `v` (avant-dernier slot) et `o` (dernier slot avant `$e`) ont chacun une place fixe.
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t4 - Schéma $ssvo (self + objet)"]
+        v1(v1 acheter @t2) -->|self @t2| n1(n1 Paul @t1)
+        v1 -->|objet @t3| n2(n2 livre @t3)
+    end
+
+    subgraph g2 ["g2 @t6 - Schéma $msvo (selves + objet)"]
+        v2(v2 échanger @t4) -->|selves @t4| n3(n1 Pierre @t1)
+        v2 -->|selves @t4| n4(n2 Paul @t2)
+        v2 -->|selves @t4| n5(n3 Marie @t3)
+        v2 -->|objet @t5| n6(n4 livre @t5)
+    end
+```
+
+##### h) Synthèse sur la polysémie valencielle (`parler`, `laver`, `acheter`)
+Grâce à la séparation nette entre le **lexème verbal invariable** et la **topologie des arcs** (`sujet`, `objet`, `tiers`, `self`, `selves`), un même verbe couvre sans dérivation morphologique l'ensemble de son spectre actanciel :
+
+| Verbe | Intransitif (`sujet`) | Transitif (`sujet` + `objet`) | Réfléchi (`self` / `self`+`objet`) | Réciproque (`selves` / `selves`+`objet`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **`parler`** | `$sv Paul $a parler $e`<br>*« Paul parle. »* | `$svo Paul $a parler $a anglais $e`<br>*« Paul parle anglais. »* | `$ssv Paul $a parler $e`<br>*« Paul se parle. »* | `$msv Paul $a Marie $a parler $e`<br>*« Paul et Marie se parlent. »* |
 | **`laver`** | *(usage peu usuel)* | `$svo Paul $a laver $a voiture $e`<br>*« Paul lave la voiture. »* | `$ssv Paul $a laver $e`<br>*« Paul se lave. »* | `$msv Paul $a Marie $a laver $e`<br>*« Paul et Marie se lavent mutuellement. »* |
+| **`acheter`** | *(usage peu usuel)* | `$svo Paul $a acheter $a livre $e`<br>*« Paul achète un livre. »* | `$ssvo Paul $a acheter $a livre $e`<br>*« Paul s'achète un livre. »* | `$msvo Paul $a Marie $a acheter $a livre $e`<br>*« Paul et Marie s'achètent des livres. »* |
 
 ```mermaid
 flowchart TD
@@ -339,6 +374,95 @@ flowchart TD
     end
 ```
 
+#### 2.1.3. Les agrégats : constructeur paramétré (`$agg`) et chaînage plat (`$set`, `$seq`)
+Pour exprimer la multiplicité au sein d'un même rôle syntaxique — par exemple un objet composite (*« des livres, des gâteaux et des fleurs »*), un prédicat composite (*« lisent, résument puis publient »* ou *« s'échangent ou s'achètent »*) ou un groupe d'actants coordonnés — sans multiplier les schémas de valence, le Nuudiri reprend la distinction opérée par Lucien Tesnière entre **connexion** (valence) et **jonction** (coordination).
+
+##### a) Représentation sur le Tableau Noir
+Sur le Tableau Noir, tout agrégat est modélisé par un **nœud composite typé** (`agg1`, `agg2`…) d'où partent des arcs orientés et horodatés (`membre @t_k`) vers chacun de ses composants :
+* **Polymorphisme complet :** constituant un sommet cible unique sur le Tableau Noir, un nœud agrégat peut occuper indifféremment la place de `sujet`, `objet`, `tiers`, `verbe` ou `circonstant`.
+* **Rôle de l'horodatage (`@t_k`) :** sur un agrégat non ordonné (`set`, `and`, `or`, `xor`), l'horodatage conserve la trace pragmatique de l'ordre d'énonciation ; sur une séquence (`seq`), il porte en outre la **sémantique de succession temporelle ou logique** entre les membres.
+
+##### b) Deux mécanismes complémentaires de surface
+Afin de concilier **économie de mots-clés grammaticaux**, **expressivité logique** et **fluidité linéaire sans parenthèses** (éviter la lourdeur d'une syntaxe « à la Lisp »), le Nuudiri combine deux dispositifs orthogonaux :
+
+1. **Le constructeur général paramétré (`$agg`) :**
+   ```text
+   $agg <type> $a <item_1> $a <item_2> ... $a <item_n> $e
+   ```
+   Un unique mot-clé grammatical `$agg` ouvre un nœud agrégat dont le **premier argument est un lexème ordinaire (`M2`)** précisant le type logique ou structurel (`et`, `ou`, `xor`, `suite`, `hasard`…). Ce mécanisme garde un inventaire ouvert sans consommer de particules `M1` et autorise l'emboîtement direct d'agrégats hétérogènes.
+
+2. **Les opérateurs plats haute fréquence (`$set` et `$seq`) :**
+   ```text
+   <item_1> $set <item_2> ... $set <item_n>
+   <item_1> $seq <item_2> ... $seq <item_n>
+   ```
+   Pour les deux regroupements les plus courants du discours quotidien — sans entrer dans les subtilités booléennes (`or` vs `xor`), prises en charge par `$agg` —, deux particules post-fixes/infixes permettent d'agréger les membres d'un même slot **sans ouvrir de bloc ni ajouter de clôture `$e`** :
+   * **`$set`** : collection non ordonnée / cumul simple (*« A et B »*, ensemble ou multi-ensemble sans contrainte d'ordre).
+   * **`$seq`** : collection ordonnée / enchaînement (*« A puis B »*, séquence où l'ordre des membres est pertinent).
+
+##### c) Règles d'exécution sur la Machine Virtuelle (sans pile)
+* **Promotion déterministe sans retour arrière :** lors de la lecture de `<item_1>` dans un slot donné, la Machine Virtuelle crée le nœud `n1`. Si elle rencontre ensuite `$set` ou `$seq` (au lieu de `$a` ou `$e`), elle promouvoit immédiatement `n1` en membre #1 d'un nœud agrégat `agg1` (`type=set` ou `type=seq`) et y rattache `<item_2>`, `<item_3>`, etc. jusqu'au prochain `$a` ou `$e` du schéma englobant.
+* **Règle d'homogénéité (non-mélange) :** une chaîne plate n'utilise qu'**un seul opérateur** (`$set` partout ou `$seq` partout). Pour combiner un ensemble et une séquence (ou une disjonction), on encadre le niveau supérieur avec `$agg` (ex. : `$agg seq $a A $set B $a C $e`).
+* **Orthogonalité avec les qualifications et les registres :** chaque membre d'un agrégat peut être qualifié normalement (`livre rouge $q ancien $set vêtement neuf`), et un `$stoa <clé>` ou `$stoe <clé>` placé en fin de chaîne mémorise l'agrégat complet (`livre $set vêtement $stoe achats`).
+
+##### d) Exemples et graphes résultants
+
+**Exemple 1 — Objet composite non ordonné (`$set`) :**
+> **Énoncé cible :** « Pierre achète souvent des livres, des gâteaux et des fleurs. »
+
+```text
+$svo Pierre $a acheter souvent $a livre $set gâteau $set fleur $e
+```
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t6 - Schéma $svo avec agrégat $set"]
+        v1(v1 acheter @t2) -->|sujet @t2| n1(n1 Pierre @t1)
+        q1[souvent @t2] -->|qual| v1
+        v1 -->|objet @t3| agg1(["agg1 : set @t4"])
+        agg1 -->|membre @t4| n2(n2 livre @t3)
+        agg1 -->|membre @t4| n3(n3 gâteau @t4)
+        agg1 -->|membre @t5| n4(n4 fleur @t5)
+    end
+```
+
+**Exemple 2 — Prédicat composite ordonné (`$seq`) :**
+> **Énoncé cible :** « Pierre lit, résume puis publie le livre. »
+
+```text
+$svo Pierre $a lire $seq résumer $seq publier $a livre $e
+```
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t6 - Schéma $svo avec prédicat séquentiel $seq"]
+        agg1(["agg1 : seq @t3"]) -->|sujet @t2| n1(n1 Pierre @t1)
+        agg1 -->|objet @t5| n2(n2 livre @t5)
+        agg1 -->|"membre #1 @t3"| v1(v1 lire @t2)
+        agg1 -->|"membre #2 @t3"| v2(v2 résumer @t3)
+        agg1 -->|"membre #3 @t4"| v3(v3 publier @t4)
+    end
+```
+
+**Exemple 3 — Réciprocité transitive (`$msvo`) et disjonction logique (`$agg xor`) :**
+> **Énoncé cible :** « Pierre, Paul et Marie s'échangent ou s'achètent (exclusivement) des livres. »
+
+```text
+$msvo Pierre $a Paul $a Marie $a $agg xor $a échanger $a acheter $e $a livre $e
+```
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t8 - Schéma $msvo avec agrégat paramétré $agg xor"]
+        agg1(["agg1 : xor @t4"]) -->|selves @t4| n1(n1 Pierre @t1)
+        agg1 -->|selves @t4| n2(n2 Paul @t2)
+        agg1 -->|selves @t4| n3(n3 Marie @t3)
+        agg1 -->|objet @t7| n4(n4 livre @t7)
+        agg1 -->|membre @t5| v1(v1 échanger @t5)
+        agg1 -->|membre @t6| v2(v2 acheter @t6)
+    end
+```
+
 ---
 
 ### 2.2. Mémoire et coréférence (Navigation sur le Tableau Noir)
@@ -425,7 +549,7 @@ Sept contractions sont admises comme sucre syntaxique. Elles n'introduisent aucu
 | **`$arcl <clé>`** | `$a` + `$rcl <clé>` | Introduit un argument **médian** par coréférence au registre `<clé>`. | `$vso manger $arcl h $a pomme $e` |
 | **`$arcle <clé>`** | `$a` + `$rcl <clé>` + `$e` | Introduit le **dernier argument** par coréférence au registre `<clé>` et ferme le bloc courant. | `$svo Pierre $a cueillir $arcle p` |
 | **`$anewe <clé>`** | `$a` + `$new <clé>` + `$e` | Pose une **promesse cataphorique** en dernier argument sous `<clé>` et ferme le bloc courant. | `$svo $me $a penser $anewe fait` |
-| **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee` |
+| **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`, `$agg`) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee` |
 
 > **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations de `$esto` (clôture + stockage de boîte), `$stoe` (stockage d'argument + clôture) et `$stoa` (stockage d'argument + séparateur) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
 
@@ -448,7 +572,7 @@ Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas préc
 #### 2.3.1. La thématisation pragmatique (`$abo`)
 Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement des éléments sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent, qu'il s'agisse d'actants (décor, personnages) ou d'un verbe qualifié que l'on souhaite factoriser.
 
-* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$svo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
+* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
 * **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
 ##### a) Thématisation d'actants (installation du décor et des personnages)
@@ -592,7 +716,7 @@ Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la 
   <bloc principal>
   $post <relation> $a <circonstant complexe> $e
   ```
-* **Portée strictement locale :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle à **un unique bloc principal** (n'importe lequel des schémas prédicatifs définis en 2.1.1 : `$v`, `$sv`/`$vs`, `$ssv`/`$vss`, `$msv`/`$vms`, `$svo`/`$vso`/`$osv` ou `$svoi`/`$vsoi`/`$osvi`/`$isvo`), coincé entre le dernier `$pre` et le premier `$post`.
+* **Portée strictement locale :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle à **un unique bloc principal** (n'importe lequel des 20 schémas prédicatifs définis en 2.1.1 : `$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), coincé entre le dernier `$pre` et le premier `$post`.
 * **Autonomie :** ce mécanisme fonctionne de façon autonome pour une phrase isolée, sans nécessiter l'ouverture d'une boîte de contexte `$opn ... $cls` (tout en pouvant naturellement apparaître à l'intérieur d'un contexte).
 
 > **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
