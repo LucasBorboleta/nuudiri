@@ -542,7 +542,7 @@ flowchart TD
 ```
 
 #### 2.2.3. Contractions syntaxiques (macros de surface)
-Sept contractions sont admises comme sucre syntaxique. Elles n'introduisent aucune règle nouvelle sur le Tableau Noir et se décomposent mécaniquement lors de l'analyse :
+Huit contractions sont admises comme sucre syntaxique. Elles n'introduisent aucune règle nouvelle sur le Tableau Noir et se décomposent mécaniquement lors de l'analyse :
 
 | Contraction | Décomposition | Portée et effet sur le Tableau Noir | Exemple |
 | :--- | :--- | :--- | :--- |
@@ -551,6 +551,7 @@ Sept contractions sont admises comme sucre syntaxique. Elles n'introduisent aucu
 | **`$stoe <clé>`** | `$sto <clé>` + `$e` | Mémorise **le dernier nœud argument** sous `<clé>` (ou résout `$new <clé>`) et ferme le bloc courant. | `$abo pomme rouge $stoe p` |
 | **`$arcl <clé>`** | `$a` + `$rcl <clé>` | Introduit un argument **médian** par coréférence au registre `<clé>`. | `$vso manger $arcl h $a pomme $e` |
 | **`$arcle <clé>`** | `$a` + `$rcl <clé>` + `$e` | Introduit le **dernier argument** par coréférence au registre `<clé>` et ferme le bloc courant. | `$svo Pierre $a cueillir $arcle p` |
+| **`$anew <clé>`** | `$a` + `$new <clé>` | Pose une **promesse cataphorique** en argument **médian** sous `<clé>`. | `$svoi Pierre $a donner $anew cadeau $a Marie $e` |
 | **`$anewe <clé>`** | `$a` + `$new <clé>` + `$e` | Pose une **promesse cataphorique** en dernier argument sous `<clé>` et ferme le bloc courant. | `$svo $me $a penser $anewe fait` |
 | **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`, `$agg`, ou un `$post`/`$ins` unaire explicite) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee`<br>`$pre cause $a $v pleuvoir $e $post probable $ee` |
 
