@@ -574,7 +574,7 @@ Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas préc
 #### 2.3.1. La thématisation pragmatique (`$abo`)
 Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement des éléments sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent, qu'il s'agisse d'actants (décor, personnages) ou d'un verbe qualifié que l'on souhaite factoriser.
 
-* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
+* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), d'accumulateur (`$acc`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
 * **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
 ##### a) Thématisation d'actants (installation du décor et des personnages)
@@ -705,23 +705,75 @@ flowchart TD
     v3 -.->|objet coref| ctx_r
 ```
 
+#### 2.3.3. L'accumulation de propositions (`$acc`) : agrégation sans parenthèses
+Pour coordonner ou opposer des **propositions entières** (*« Soit il pleut, soit il neige »*, *« Ou bien Pierre vient, ou bien Marie écrit »*, *« D'une part… d'autre part… »*) sans recourir à un constructeur enveloppant qui exigerait une clôture globale en fin de séquence, le Nuudiri introduit l'accumulateur préfixe **`$acc`** (*accumulate*).
+
+* **Syntaxe linéaire :**
+  ```text
+  $acc <op> <proposition_1>
+  $acc <op> <proposition_2>
+  [... $acc <op> <proposition_n>]
+  ```
+  L'opérateur `<op>` est un **unique mot lexical (`M2`)** précisant la loi d'agrégation (`xor`, `ou`, `et`, `suite`, `alternative`…).
+* **Exécution sur la Machine Virtuelle (pliage gauche-droite sans pile) :**
+  1. À la lecture de `$acc <op>`, la Machine Virtuelle ouvre un nœud agrégat `agg1 (type=<op>)` dans un registre d'accumulation courant, analyse normalement la boîte prédicative suivante (`g1`) et la rattache comme `membre #1`.
+  2. Si l'énoncé immédiatement suivant commence à nouveau par `$acc` avec le **même** `<op>`, la Machine Virtuelle rattache la boîte `g2` comme `membre #2` de `agg1`, et ainsi de suite (loi associative d'un monoïde).
+  3. Dès qu'une phrase suivante ne commence pas par `$acc <op>` (ou change d'opérateur, ou rencontre `$cls`), le registre d'accumulation se referme automatiquement, **sans aucune particule de clôture globale**.
+* **Usages linguistiques visés et économie cognitive :**
+  * **Zéro emboîtement externe :** l'auditeur n'a pas à mémoriser qu'un bloc englobant reste ouvert pendant plusieurs phrases.
+  * **Autonomie de chaque clause :** chaque proposition accumulée peut librement porter ses propres circonstants `$pre` / `$post`, ses modificateurs ou ses registres (`$sto`, `$rcl`) sans générer d'empilement de clôtures `$ee`.
+
+> **Énoncé cible :** « Soit il pleut, soit il neige. »
+
+```text
+$acc xor $v pleuvoir $e $acc xor $v neiger $e
+```
+
+```mermaid
+flowchart TD
+    subgraph acc ["Accumulation @t4 - $acc xor (sans clôture globale)"]
+        agg1(["agg1 : xor @t1"])
+        subgraph g1 ["g1 @t2"]
+            v1(v1 pleuvoir @t1) -->|sujet @t1| ctx1([$ctx])
+        end
+        subgraph g2 ["g2 @t4"]
+            v2(v2 neiger @t3) -->|sujet @t3| ctx2([$ctx])
+        end
+        agg1 -->|"membre #1 @t2"| g1
+        agg1 -->|"membre #2 @t4"| g2
+    end
+```
+
 ---
 
-### 2.4. Circonstants complexes (La triade `$pre`, `$post`, `$ins`)
+### 2.4. Circonstants complexes, logique et modalité (La triade `$pre`, `$post`, `$ins`)
 
-#### 2.4.1. Portée locale sur une prédication (`$pre`, `$post`)
-Pour situer une **prédication unique** dans le temps, l'espace, la cause ou la manière — notamment lorsque le circonstant est lui-même un syntagme complexe ou une proposition complète —, le Nuudiri utilise deux constructeurs symétriques : **`$pre`** (circonstant antéposé) et **`$post`** (circonstant postposé).
+Sur le Tableau Noir, les trois constructeurs **`$pre`** (antéposé), **`$post`** (postposé) et **`$ins`** (incise de contexte) ont une fonction graphique unique : **attacher un élément externe à une boîte cible** (la boîte prédicative principale pour `$pre`/`$post`, ou l'ancre `$ctx` de la scène active pour `$ins`).
 
-* **Relation portée par le lexique (`M2`) :** afin d'économiser le budget des particules `M1`, la nature de la relation circonstancielle (`temps`, `lieu`, `cause`, `avant`, `après`, etc.) est un lexème ordinaire placé en premier argument :
-  ```text
-  $pre <relation> $a <circonstant complexe> $e
-  <bloc principal>
-  $post <relation> $a <circonstant complexe> $e
-  ```
-* **Portée strictement locale :** plusieurs `$pre` peuvent se succéder avant le bloc principal, et plusieurs `$post` peuvent se succéder après. Tous se rattachent en parallèle à **un unique bloc principal** (n'importe lequel des 20 schémas prédicatifs définis en 2.1.1 : `$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), coincé entre le dernier `$pre` et le premier `$post`.
-* **Autonomie :** ce mécanisme fonctionne de façon autonome pour une phrase isolée, sans nécessiter l'ouverture d'une boîte de contexte `$opn ... $cls` (tout en pouvant naturellement apparaître à l'intérieur d'un contexte).
+Grâce à l'auto-ségrégation morphologique entre particules grammaticales (`M1`) et lexèmes (`M2`–`M4`), chacun de ces trois constructeurs admet nativement **deux régimes syntaxiques sans aucune ambiguïté** :
 
-> **Énoncé cible :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
+| Régime | Syntaxe canonique (complète) | Rôle du mot lexical (`M2`) | Arc produit sur le Tableau Noir |
+| :--- | :--- | :--- | :--- |
+| **Binaire** (avec `$a`) | `$pre <relation> $a <complexe> $e`<br>`$post <relation> $a <complexe> $e`<br>`$ins <relation> $a <complexe> $e` | Étiquette d'arc (`temps`, `cause`, `condition`…) | `g_complexe --\|<relation>\|--> g_cible` |
+| **Unaire** (sans `$a`) | `$pre <opérateur> $e`<br>`$post <opérateur> $e`<br>`$ins <opérateur> $e` | Nœud opérateur qualifiable (`non`, `probable très`…) | `op1 --\|mod\|--> g_cible` |
+
+* **Discrimination déterministe sans pile :** après avoir lu `$pre`, `$post` ou `$ins` suivi d'un lexème `M2`, la Machine Virtuelle regarde le mot suivant :
+  * s'il s'agit de **`$a`** (`M1`), elle bascule en **régime binaire** et attend un sous-graphe complexe fermé par `$e` ;
+  * en l'absence de `$a`, elle bascule en **régime unaire** : le lexème `M2` (éventuellement qualifié par juxtaposition ou `$q`) constitue directement le nœud opérateur qui modifie la boîte cible.
+
+---
+
+#### 2.4.1. Régime binaire : circonstants complexes et relations inter-propositionnelles
+En régime binaire, la nature de la relation est portée par un lexème ordinaire (`M2`), ce qui évite de consommer des particules `M1` pour chaque conjonction :
+
+* **Usages linguistiques visés :**
+  * *Circonstants de temps, lieu, manière, instrument, contrepartie :* `temps`, `lieu`, `avant`, `après`, `pendant`, `moyen`, `contre`.
+  * *Relations causales et explicatives :* `cause` (unifie en un seul mécanisme la subordination *parce que / puisque* et la coordination *car* du français).
+  * *Relations d'opposition et de concession :* `opposition`, `concession` (*mais*, *or*, *bien que*, *cependant*).
+  * *Relations conditionnelles et hypothétiques :* `condition`, `hypothèse` (*« Si P, alors Q »* via `$pre condition $a P $ee Q`, ou *« Q à condition que P »* via `Q $post condition $a P $ee`).
+* **Parti pris structural :** conformément à l'architecture du Nuudiri, la Machine Virtuelle reste strictement topologique : elle trace l'arc étiqueté `condition` entre les deux boîtes sans évaluer leur valeur de vérité, laissant à l'interlocuteur humain l'interprétation non factive de l'hypothèse.
+
+> **Énoncé cible (circonstants multiples) :** « Quand j'étais enfant, et que j'habitais à la campagne, je buvais du lait, chaque matin, avant de commencer la journée. »
 
 * *Circonstant antéposé 1 :* `$pre temps $a $sv $me $a être-enfant $ee` $\rightarrow$ crée `g1` et la place en attente.
 * *Circonstant antéposé 2 :* `$pre temps $a $svo $me $a habiter $a campagne $ee` $\rightarrow$ crée `g2` et la place en attente.
@@ -763,16 +815,52 @@ flowchart TD
     g5 -->|avant| g3
 ```
 
-#### 2.4.2. Portée globale sur un contexte par incise (`$ins`)
-Lorsqu'un locuteur se trouve à l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), il a souvent besoin de qualifier **l'ensemble de la scène** (cadre temporel, lieu, météo, ambiance) plutôt qu'une seule prédication isolée. C'est le rôle du constructeur **`$ins`** (*insert*), qui forme un trio cohérent avec `$pre` et `$post`.
+---
 
-* **Orthogonalité syntaxique :** `$ins` utilise exactement la même signature que `$pre` et `$post` :
-  ```text
-  $ins <relation> $a <circonstant complexe> $e
-  ```
-* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les incises `$ins` peuvent être énoncées **avant**, **après**, ou **entrelacées** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ins` sans tampon d'attente.
-* **Portée en cas d'emboîtement :** `$ins` qualifie toujours le contexte actif le plus interne.
-* **Représentation graphique :** chaque boîte de contexte contient l'ancre interne générique **`([$ctx])`** représentant la scène elle-même ; tous les circonstants introduits par `$ins` pointent vers cette ancre.
+#### 2.4.2. Régime unaire : négation, modalité et cadrage propositionnel
+En régime unaire, `$pre`, `$post` et `$ins` prennent directement pour opérateur un lexème `M2` (éventuellement qualifié par juxtaposition ou `$q`), relié à la boîte cible par l'arc **`mod`** (lu « modalise / modifie »).
+
+* **Usages linguistiques visés :**
+  * **Négation propositionnelle :** nier une prédication complète (*« Il est faux que… »* / négation globale de phrase via `$pre non $e ...`), en complément de la négation focale intra-syntagmatique portée par `qual` (`pomme rouge non` = *« une pomme non rouge »*).
+  * **Modalité épistémique et déontique :** exprimer la probabilité, la possibilité, l'obligation ou le souhait à l'échelle de l'événement entier (`possible`, `probable très`, `obligatoire`, `souhaitable`).
+  * **Force illocutoire et registre de scène :** marquer globalement l'interrogation (`question`), l'exclamation ou le statut narratif d'une scène complète (`$ins cauchemar $e`).
+* **Composition de portée (externe $\rightarrow$ interne) :** plusieurs `$pre` unaires peuvent s'empiler devant une même prédication ; l'opérateur le plus à gauche a la portée la plus large (`$pre probable $pre non $v pleuvoir $e` = *« Il est probable qu'il ne pleuve pas »*).
+
+##### Règles d'élision du `$e` en régime unaire
+Alors que le `$e` final est **toujours obligatoire en régime binaire**, la forme canonique unaire (`$pre <op> $e`, `$post <op> $e`, `$ins <op> $e`) autorise l'**élision du `$e` de clôture** chaque fois que la frontière droite est garantie par la morphologie `M1` ou par la fin du flux :
+
+1. **Élision devant toute particule grammaticale (`M1`) :**
+   * Pour **`$pre <op> [$e]`**, le `$e` est **toujours élidable** devant le bloc principal ou devant un autre `$pre`, puisque ceux-ci débutent obligatoirement par un mot-outil `M1` (`$v`, `$svo`, `$pre`…).
+   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule `M1` (autre `$post`, nouvelle phrase `$svo`/`$abo`/`$acc`/`$opn`, ou fermeture `$cls`).
+2. **Élision en fin de tour de parole :** à la fin d'un énoncé isolé, le `$e` final d'un `$post` unaire peut être omis sans ambiguïté.
+3. **Maintien obligatoire de `$e` devant un lexème nu (`M2`–`M4`) :** après un `$post` ou `$ins` unaire, le `$e` reste **obligatoire** uniquement si l'énoncé suivant commence directement par un mot lexical (`M2`–`M4`), c'est-à-dire une chaîne de qualification autonome dont l'encadrement `$x ... $e` a été élidé (`homme petit`). À défaut, le locuteur peut rétablir `$x` sur le syntagme suivant (`$v pleuvoir $e $post probable très $e homme petit` ou `$v pleuvoir $e $post probable très $x homme petit $e`).
+4. **Contraction `$ee` :** lorsqu'une proposition terminée par un `$post` unaire explicite est enchâssée dans un bloc binaire, les deux clôtures consécutives se contractent en **`$ee`**.
+
+| Énoncé français | Forme canonique (explicite) | Forme courante (avec élision) | Règle appliquée |
+| :--- | :--- | :--- | :--- |
+| *« Il ne pleut pas. »* | `$pre non $e $v pleuvoir $e` | `$pre non $v pleuvoir $e` | Borné à droite par `$v` (`M1`). |
+| *« Il est probable qu'il ne pleuve pas. »* | `$pre probable $e $pre non $e $v pleuvoir $e` | `$pre probable $pre non $v pleuvoir $e` | Borné par `$pre` puis `$v` (`M1`). |
+| *« Il pleut, très probablement. »* | `$v pleuvoir $e $post probable très $e` | `$v pleuvoir $e $post probable très` | Fin d'énoncé. |
+| *« Il pleut très probablement. Un petit homme… »* | `$v pleuvoir $e $post probable très $e $x homme petit $e` | `$v pleuvoir $e $post probable très $e homme petit` | Lexème nu `homme` (`M2`) : maintien de `$e` (ou de `$x`). |
+| *« Parce qu'il pleut probablement, je reste. »* | `$pre cause $a $v pleuvoir $e $post probable $e $e $sv $me $a rester $e` | `$pre cause $a $v pleuvoir $e $post probable $ee $sv $me $a rester $e` | Contraction `$e` + `$e` $\rightarrow$ `$ee`. |
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t3 - $pre probable $pre non $v pleuvoir $e"]
+        op1["op1 : probable @t1"] -->|mod @t3| g_base
+        op2["op2 : non @t2"] -->|mod @t3| g_base
+        subgraph g_base ["g_base @t3"]
+            v1(v1 pleuvoir @t3) -->|sujet @t3| ctx([$ctx])
+        end
+    end
+```
+
+---
+
+#### 2.4.3. Portée globale sur un contexte par incise (`$ins`)
+À l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), le constructeur **`$ins`** (*insert*) qualifie ou modalise **l'ensemble de la scène** en pointant directement vers l'ancre interne **`([$ctx])`** du contexte actif le plus interne.
+
+* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les incises `$ins` (binaires ou unaires) peuvent être énoncées **avant**, **après**, ou **entrelacées** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ins` sans tampon d'attente.
 
 > **Énoncé cible :** « [Début balade] Dimanche dernier, j'ai marché. Il pleuvait. J'ai vu un cerf. C'était dans une grande forêt. [Fin balade] »
 
@@ -945,3 +1033,58 @@ Sur l'exemple précédent (*« Je mange la pomme rouge que Pierre a cueillie »*
 $svo $me $a manger $a $new p $e
 $svo Pierre $a cueillir $a pomme $stoe p
 ```
+
+---
+
+### 3.3. Coordinations complexes, conditionnelles et portée des modalités
+
+#### a) Alternatives entre propositions entières (`$acc`)
+> **Énoncé cible :** « Ou bien Pierre lit un livre, ou bien Marie écrit une lettre. »
+
+```text
+$acc xor $svo Pierre $a lire $a livre $e
+$acc xor $svo Marie $a écrire $a lettre $e
+```
+
+#### b) Conditionnelles et reprise d'hypothèse (`$pre condition`)
+> **Énoncé cible :** « S'il pleut demain, je resterai à la maison. »
+
+```text
+$pre condition $a $v pleuvoir $e $post temps $a demain $ee
+$svo $me $a rester $a maison $e
+```
+*(La contraction finale `$ee` de la première ligne ferme simultanément `$post temps $a demain $e` et l'enveloppe conditionnelle `$pre condition $a ... $e`.)*
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t3 - Hypothèse ($pre condition)"]
+        v1(v1 pleuvoir @t1) -->|sujet @t1| ctx([$ctx])
+        subgraph g_t ["g_t @t2 - $post temps"]
+            n1(n1 demain @t2)
+        end
+        g_t -->|temps @t2| v1
+    end
+
+    subgraph g2 ["g2 @t4 - Conséquence"]
+        v2(v2 rester @t4) -->|sujet @t4| m1([$me])
+        v2 -->|objet @t4| n2(n2 maison @t4)
+    end
+
+    g1 -->|condition @t4| g2
+```
+
+#### c) Contrastes de portée pour la négation et la modalité
+La séparation entre qualification interne (`qual`) et modification propositionnelle (`$pre`/`$post` unaire) permet de lever sans ambiguïté les portées de la négation :
+
+* **Négation focale sur l'objet (*« Pierre mange une pomme pas rouge »*) :**
+  ```text
+  $svo Pierre $a manger $a pomme rouge non $e
+  ```
+* **Négation focale sur le verbe (*« Pierre ne mange pas la pomme [il la regarde] »*) :**
+  ```text
+  $svo Pierre $a manger non $a pomme $e
+  ```
+* **Négation propositionnelle globale (*« Il n'est pas vrai que Pierre mange une pomme »*) :**
+  ```text
+  $pre non $svo Pierre $a manger $a pomme $e
+  ```
