@@ -553,6 +553,8 @@ Sept contractions sont admises comme sucre syntaxique. Elles n'introduisent aucu
 | **`$anewe <clé>`** | `$a` + `$new <clé>` + `$e` | Pose une **promesse cataphorique** en dernier argument sous `<clé>` et ferme le bloc courant. | `$svo $me $a penser $anewe fait` |
 | **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`, `$agg`, ou un `$post`/`$ins` unaire explicite) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee`<br>`$pre cause $a $v pleuvoir $e $post probable $ee` |
 
+> **Absence de contraction triple (`$eee`) :** l'inventaire des contractions s'arrête à la double clôture `$ee`. Lorsque trois clôtures `$e` se succèdent théoriquement en fin de chaîne (par exemple une chaîne explicite `$x ... $e` fermant le dernier argument d'une proposition elle-même enchâssée dans un circonstant binaire `$pre`/`$post`/`$ins`), l'énoncé s'écrit **`$ee $e`** (ex. : `$pre temps $a $svo $me $a voir $a $x cerf grand $ee $e`), sauf si l'une des clôtures internes est facultative et élidée.
+
 > **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations de `$esto` (clôture + stockage de boîte), `$stoe` (stockage d'argument + clôture) et `$stoa` (stockage d'argument + séparateur) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
 
 #### Synergie entre variantes prédicatives (`$vso`, `$osv`) et contractions
@@ -574,8 +576,12 @@ Dans le schéma canonique `$svo`, le premier argument (le sujet) n'est pas préc
 #### 2.3.1. La thématisation pragmatique (`$abo`)
 Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche de la thématisation en japonais) : il permet de poser explicitement des éléments sur le Tableau Noir *avant* d'énoncer les prédications qui les concernent, qu'il s'agisse d'actants (décor, personnages) ou d'un verbe qualifié que l'on souhaite factoriser.
 
-* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), d'accumulateur (`$acc`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
-* **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
+* **Syntaxe et séparation obligatoire des thèmes (`$a`) :**
+  ```text
+  $abo <thème_1> [$a <thème_2> ... $a <thème_n>] $e
+  ```
+  Lorsque plusieurs entités ou pivots sont introduits dans un même bloc `$abo`, ils doivent **obligatoirement être séparés par `$a`** (ou par la contraction **`$stoa <clé>`** = `$sto <clé>` + `$a`, comme dans `$abo homme $stoa h chapeau$stoe c`). En effet, comme les chaînes de qualification autorisent l'élision de `$x ... $e` et du premier `$q`, deux thèmes juxtaposés sans `$a` (ex. `$abo homme grand pomme rouge $e`) seraient interprétés comme un seul thème dont le second terme qualifie le premier. * **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), d'accumulateur (`$acc`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
+* **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoa`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
 ##### a) Thématisation d'actants (installation du décor et des personnages)
 > **Énoncé cible :** « À propos d'un homme et d'une pomme. Il la mange. À propos de cet homme et d'un chien. Il le caresse. »
