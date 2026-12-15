@@ -405,6 +405,8 @@ Afin de concilier **économie de mots-clés grammaticaux**, **expressivité logi
 * **Règle d'homogénéité (non-mélange) :** une chaîne plate n'utilise qu'**un seul opérateur** (`$set` partout ou `$seq` partout). Pour combiner un ensemble et une séquence (ou une disjonction), on encadre le niveau supérieur avec `$agg` (ex. : `$agg seq $a A $set B $a C $e`).
 * **Orthogonalité avec les qualifications et les registres :** chaque membre d'un agrégat peut être qualifié normalement (`livre rouge $q ancien $set vêtement neuf`), et un `$stoa <clé>` ou `$stoe <clé>` placé en fin de chaîne mémorise l'agrégat complet (`livre $set vêtement $stoe achats`).
 
+* **Règle de portée strictement intra-constituant :** les opérateurs `$agg`, `$set` et `$seq` s'appliquent **uniquement à des mots lexicaux ou à des chaînes de qualification** (actants, verbes, circonstants nominaux) à l'intérieur d'un schéma donné. Ils ne doivent **jamais** être appliqués à des propositions ou phrases complètes (`$v`, `$sv`, `$svo`, etc.), afin d'éviter toute enveloppe récursive externe (de type `$agg xor $a ... $a ... $ee`) qui obligerait l'auditeur à maintenir une parenthèse ouverte sur plusieurs énoncés. Pour relier des propositions entières sous une loi associative, le Nuudiri utilise l'accumulateur sans clôture **`$acc`** (voir section 2.3.3).
+
 ##### d) Exemples et graphes résultants
 
 **Exemple 1 — Objet composite non ordonné (`$set`) :**
@@ -549,7 +551,7 @@ Sept contractions sont admises comme sucre syntaxique. Elles n'introduisent aucu
 | **`$arcl <clé>`** | `$a` + `$rcl <clé>` | Introduit un argument **médian** par coréférence au registre `<clé>`. | `$vso manger $arcl h $a pomme $e` |
 | **`$arcle <clé>`** | `$a` + `$rcl <clé>` + `$e` | Introduit le **dernier argument** par coréférence au registre `<clé>` et ferme le bloc courant. | `$svo Pierre $a cueillir $arcle p` |
 | **`$anewe <clé>`** | `$a` + `$new <clé>` + `$e` | Pose une **promesse cataphorique** en dernier argument sous `<clé>` et ferme le bloc courant. | `$svo $me $a penser $anewe fait` |
-| **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`, `$agg`) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee` |
+| **`$ee`** | `$e` + `$e` | Ferme simultanément une boîte interne (`$svo`, `$x`, `$agg`, ou un `$post`/`$ins` unaire explicite) et la boîte englobante (`$pre`, `$post`, `$ins`, `$svo`). | `$pre temps $a $svo $me $a être-enfant $ee`<br>`$pre cause $a $v pleuvoir $e $post probable $ee` |
 
 > **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations de `$esto` (clôture + stockage de boîte), `$stoe` (stockage d'argument + clôture) et `$stoa` (stockage d'argument + séparateur) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
 
