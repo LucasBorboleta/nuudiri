@@ -14,8 +14,9 @@ Le **Nuudiri** est une langue construite conçue selon une démarche d'ingénier
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
 ### Principes directeurs
-* **Auto-ségrégation lexicale :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un [document dédié](./nuudiri--une-morphologie-isolant-automatiquement-les-mots.md)) garantissent l'isolation automatique des mots dans le flux sonore.
-* **Invariabilité morphologique :** Les lexèmes sont strictement invariables ; toute relation grammaticale est portée par la structure.
+* **Auto-ségrégation morphologique :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un [document dédié](./nuudiri--une-morphologie-isolant-automatiquement-les-mots.md)) garantissent l'isolation automatique des mots dans le flux sonore.
+* **Partition syntaxique orthogonale ($W = P \sqcup L$) :** Indépendamment de la classification morphologique ($M_1$–$M_4$), le vocabulaire $W$ du Nuudiri se partitionne en deux ensembles disjoints : l'inventaire fermé des **particules grammaticales ($P$)**, repérées par le préfixe `$` (`$svo`, `$a`, `$e`, `$pre`, etc.), et l'inventaire ouvert des **lexèmes ($L$)** porteurs de contenu sémantique (noms, verbes, qualificatifs, relations, opérateurs et clés). Aucun mot de $L$ ne peut être homophone d'une particule de $P$.
+* **Invariabilité morphologique :** Les lexèmes de $L$ sont strictement invariables ; toute relation grammaticale est portée par la structure.
 * **Non-ambiguïté syntaxique et grammaticale :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
 * **Arguments implicites résolus :** Des arguments implicites pourraient être permis grâce à la gestion explicite de contextes (ça reste à décider). Ce principe reproduirait l'économie d'effort des locuteurs tout en leur offrant des leviers d'attention et d'emphase.
 * **Délimitation explicite des schémas :** Utilisation de particules en préposition (constructeurs), en postposition interne (séparateurs d'arguments `$a`) et en postposition finale (clôtures `$e`).
@@ -389,7 +390,7 @@ Afin de concilier **économie de mots-clés grammaticaux**, **expressivité logi
    ```text
    $agg <type> $a <item_1> $a <item_2> ... $a <item_n> $e
    ```
-   Un unique mot-clé grammatical `$agg` ouvre un nœud agrégat dont le **premier argument est un lexème ordinaire (`M2`)** précisant le type logique ou structurel (`et`, `ou`, `xor`, `suite`, `hasard`…). Ce mécanisme garde un inventaire ouvert sans consommer de particules `M1` et autorise l'emboîtement direct d'agrégats hétérogènes.
+   Un unique mot-clé grammatical `$agg` ouvre un nœud agrégat dont le **premier argument est un lexème ordinaire ($\in L$)** précisant le type logique ou structurel (`et`, `ou`, `xor`, `suite`, `hasard`…). Ce mécanisme garde un inventaire ouvert sans consommer de particules grammaticales ($\in P$) et autorise l'emboîtement direct d'agrégats hétérogènes.
 
 2. **Les opérateurs plats haute fréquence (`$set` et `$seq`) :**
    ```text
@@ -513,7 +514,7 @@ Pour éviter les recherches par filtrage ou les répétitions de syntagmes longs
 * **Cataphore par promesse nommée (`$new`) :**
   * **`$new <clé>` :** réserve immédiatement `<clé>` dans la table des registres sous la forme d'une *promesse en attente* rattachée au slot courant (et écrase toute allocation antérieure de `<clé>`), sans recourir à un pointeur positionnel de type file d'attente.
   * **Résolution :** aucune particule de liaison dédiée n'est requise. Dès que la Machine Virtuelle rencontre ensuite **`$sto <clé>`**, **`$esto <clé>`** ou **`$cls <clé>`**, elle détecte que `<clé>` est en attente, branche l'arc pendant sur la cible nouvellement créée, et actualise le registre sur cette cible (qui reste disponible pour de futurs `$rcl <clé>`).
-* **Contrainte syntaxique et orthogonalité :** `<clé>` est strictement **un seul mot** (`M2`). `$rcl <clé>` se comporte comme un lexème ordinaire ; il peut être qualifié normalement (ex. `$rcl humain fatigué`) et les séparateurs `$a` restent obligatoires (hors contractions définies en 2.2.3).
+* **Contrainte syntaxique et orthogonalité :** `<clé>` est strictement **un seul mot** ($\in L$). `$rcl <clé>` se comporte comme un lexème ordinaire ; il peut être qualifié normalement (ex. `$rcl humain fatigué`) et les séparateurs `$a` restent obligatoires (hors contractions définies en 2.2.3).
 
 > **Énoncé cible :** « Un homme mange une pomme rouge. Il l'aime beaucoup. »
 
@@ -580,7 +581,8 @@ Le constructeur **`$abo`** (*about*) a un rôle purement **pragmatique** (proche
   ```text
   $abo <thème_1> [$a <thème_2> ... $a <thème_n>] $e
   ```
-  Lorsque plusieurs entités ou pivots sont introduits dans un même bloc `$abo`, ils doivent **obligatoirement être séparés par `$a`** (ou par la contraction **`$stoa <clé>`** = `$sto <clé>` + `$a`, comme dans `$abo homme $stoa h chapeau$stoe c`). En effet, comme les chaînes de qualification autorisent l'élision de `$x ... $e` et du premier `$q`, deux thèmes juxtaposés sans `$a` (ex. `$abo homme grand pomme rouge $e`) seraient interprétés comme un seul thème dont le second terme qualifie le premier. * **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), d'accumulateur (`$acc`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
+  Lorsque plusieurs entités ou pivots sont introduits dans un même bloc `$abo`, ils doivent **obligatoirement être séparés par `$a`** (ou par la contraction **`$stoa <clé>`** = `$sto <clé>` + `$a`, comme dans `$abo homme $stoa h chapeau $stoe c`). En effet, comme les chaînes de qualification autorisent l'élision de `$x ... $e` et du premier `$q`, deux thèmes juxtaposés sans `$a` (ex. `$abo homme grand pomme rouge $e`) seraient interprétés comme un seul thème dont le second terme qualifie le premier. 
+* **Frontière structurelle :** un bloc `$abo ... $e` n'admet en son sein que des lexèmes, des chaînes de qualification (`$x ... $e`, avec leurs élisions usuelles), des agrégats portant sur ces éléments (`$agg`, `$set`, `$seq`), des ancres permanentes (`$me`) et des pointeurs de coréférence anaphoriques ou cataphoriques (`$rcl`, `$lst`, `$new`). Il n'enchâsse jamais de schémas prédicatifs (`$v`, `$sv`, `$ssv`, `$msv`, `$svo`, `$ssvo`, `$msvo`, `$svoi` et leurs variantes), de boîtes de contexte (`$opn`/`$cls`), d'accumulateur (`$acc`), de circonstants (`$pre`/`$post`/`$ins`), ni d'autre bloc `$abo` — tout en pouvant coréférencer via `$rcl` une boîte déjà réifiée.
 * **Appui sur les registres :** `$abo` ne possède pas de mécanique de coréférence propre ; il s'appuie directement sur `$sto`/`$stoa`/`$stoe`/`$rcl` (ou sur `$lst`) pour les reprises ultérieures.
 
 ##### a) Thématisation d'actants (installation du décor et des personnages)
@@ -668,10 +670,11 @@ flowchart TD
 #### 2.3.2. Les boîtes de contexte nommées (`$opn`, `$cls`)
 Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (une scène, un épisode, un récit, une hypothèse) sans recourir à des parenthèses anonymes difficiles à suivre à l'oral, le Nuudiri introduit une paire de macro-délimiteurs : **`$opn`** (*open*) et **`$cls`** (*close*).
 
-* **Clé sémantique obligatoire :** contrairement à la micro-clôture anonyme `$e` (qui ferme les schémas locaux `$svo`, `$x`, `$pre`, `$post`), `$opn` et `$cls` prennent obligatoirement en argument une **clé lexicale en un seul mot** (`M2`) porteuse de sens (ex. : `enfance`, `rêve`, `récit`) :
+* **Clé sémantique obligatoire :** contrairement à la micro-clôture anonyme `$e` (qui ferme les schémas locaux `$svo`, `$x`, `$pre`, `$post`), `$opn` et `$cls` prennent obligatoirement en argument une **clé lexicale en un seul mot** ($\in L$) porteuse de sens (ex. : `enfance`, `rêve`, `récit`) :
   ```text
   $opn <clé> ... $cls <clé>
   ```
+
 * **Enregistrement automatique dans les registres :** dès que `$cls <clé>` ferme la boîte de contexte, la Machine Virtuelle enregistre automatiquement cette boîte réifiée dans la table associative (`$sto`/`$rcl`) sous l'étiquette `<clé>` (et résout une éventuelle promesse `$new <clé>`). Il devient alors possible de désigner l'ensemble de la scène plus tard dans le discours via `$rcl <clé>`.
 * **Emboîtement maîtrisé :** les contextes peuvent s'emboîter (une boîte de contexte peut en contenir une autre), bien que la profondeur d'emboîtement soit encouragée à rester faible pour préserver la lisibilité cognitive. L'usage de clés sémantiques évite de compter les niveaux : le locuteur associe naturellement chaque `$cls <clé>` au `$opn <clé>` correspondant.
 * **Caractère optionnel :** pour des prédications simples et autonomes, l'encadrement `$opn ... $cls` n'est pas nécessaire.
@@ -720,7 +723,7 @@ Pour coordonner ou opposer des **propositions entières** (*« Soit il pleut, so
   $acc <op> <proposition_2>
   [... $acc <op> <proposition_n>]
   ```
-  L'opérateur `<op>` est un **unique mot lexical (`M2`)** précisant la loi d'agrégation (`xor`, `ou`, `et`, `suite`, `alternative`…).
+  L'opérateur `<op>` est un **unique mot lexical ($\in L$)** précisant la loi d'agrégation (`xor`, `ou`, `et`, `suite`, `alternative`…).
 * **Exécution sur la Machine Virtuelle (pliage gauche-droite sans pile) :**
   1. À la lecture de `$acc <op>`, la Machine Virtuelle ouvre un nœud agrégat `agg1 (type=<op>)` dans un registre d'accumulation courant, analyse normalement la boîte prédicative suivante (`g1`) et la rattache comme `membre #1`.
   2. Si l'énoncé immédiatement suivant commence à nouveau par `$acc` avec le **même** `<op>`, la Machine Virtuelle rattache la boîte `g2` comme `membre #2` de `agg1`, et ainsi de suite (loi associative d'un monoïde).
@@ -756,21 +759,21 @@ flowchart TD
 
 Sur le Tableau Noir, les trois constructeurs **`$pre`** (antéposé), **`$post`** (postposé) et **`$ins`** (incise de contexte) ont une fonction graphique unique : **attacher un élément externe à une boîte cible** (la boîte prédicative principale pour `$pre`/`$post`, ou l'ancre `$ctx` de la scène active pour `$ins`).
 
-Grâce à l'auto-ségrégation morphologique entre particules grammaticales (`M1`) et lexèmes (`M2`–`M4`), chacun de ces trois constructeurs admet nativement **deux régimes syntaxiques sans aucune ambiguïté** :
+Grâce à la disjonction syntaxique entre l'ensemble fermé des particules grammaticales ($P$) et l'ensemble ouvert des lexèmes ($L$), chacun de ces trois constructeurs admet nativement **deux régimes syntaxiques sans aucune ambiguïté** :
 
-| Régime | Syntaxe canonique (complète) | Rôle du mot lexical (`M2`) | Arc produit sur le Tableau Noir |
+| Régime | Syntaxe canonique (complète) | Rôle du lexème ($\in L$) | Arc produit sur le Tableau Noir |
 | :--- | :--- | :--- | :--- |
 | **Binaire** (avec `$a`) | `$pre <relation> $a <complexe> $e`<br>`$post <relation> $a <complexe> $e`<br>`$ins <relation> $a <complexe> $e` | Étiquette d'arc (`temps`, `cause`, `condition`…) | `g_complexe --\|<relation>\|--> g_cible` |
 | **Unaire** (sans `$a`) | `$pre <opérateur> $e`<br>`$post <opérateur> $e`<br>`$ins <opérateur> $e` | Nœud opérateur qualifiable (`non`, `probable très`…) | `op1 --\|mod\|--> g_cible` |
 
-* **Discrimination déterministe sans pile :** après avoir lu `$pre`, `$post` ou `$ins` suivi d'un lexème `M2`, la Machine Virtuelle regarde le mot suivant :
-  * s'il s'agit de **`$a`** (`M1`), elle bascule en **régime binaire** et attend un sous-graphe complexe fermé par `$e` ;
-  * en l'absence de `$a`, elle bascule en **régime unaire** : le lexème `M2` (éventuellement qualifié par juxtaposition ou `$q`) constitue directement le nœud opérateur qui modifie la boîte cible.
+* **Discrimination déterministe sans pile :** après avoir lu `$pre`, `$post` ou `$ins` suivi d'un lexème ($\in L$), la Machine Virtuelle regarde le mot suivant :
+  * s'il s'agit de **`$a`** ($\in P$), elle bascule en **régime binaire** et attend un sous-graphe complexe fermé par `$e` ;
+  * en l'absence de `$a`, elle bascule en **régime unaire** : le lexème ($\in L$, éventuellement qualifié par juxtaposition ou `$q`) constitue directement le nœud opérateur qui modifie la boîte cible.
 
 ---
 
 #### 2.4.1. Régime binaire : circonstants complexes et relations inter-propositionnelles
-En régime binaire, la nature de la relation est portée par un lexème ordinaire (`M2`), ce qui évite de consommer des particules `M1` pour chaque conjonction :
+En régime binaire, la nature de la relation est portée par un lexème ordinaire ($\in L$), ce qui évite de consommer des particules grammaticales ($\in P$) pour chaque conjonction :
 
 * **Usages linguistiques visés :**
   * *Circonstants de temps, lieu, manière, instrument, contrepartie :* `temps`, `lieu`, `avant`, `après`, `pendant`, `moyen`, `contre`.
@@ -824,7 +827,7 @@ flowchart TD
 ---
 
 #### 2.4.2. Régime unaire : négation, modalité et cadrage propositionnel
-En régime unaire, `$pre`, `$post` et `$ins` prennent directement pour opérateur un lexème `M2` (éventuellement qualifié par juxtaposition ou `$q`), relié à la boîte cible par l'arc **`mod`** (lu « modalise / modifie »).
+En régime unaire, `$pre`, `$post` et `$ins` prennent directement pour opérateur un lexème ($\in L$, éventuellement qualifié par juxtaposition ou `$q`), relié à la boîte cible par l'arc **`mod`** (lu « modalise / modifie »).
 
 * **Usages linguistiques visés :**
   * **Négation propositionnelle :** nier une prédication complète (*« Il est faux que… »* / négation globale de phrase via `$pre non $e ...`), en complément de la négation focale intra-syntagmatique portée par `qual` (`pomme rouge non` = *« une pomme non rouge »*).
@@ -833,21 +836,21 @@ En régime unaire, `$pre`, `$post` et `$ins` prennent directement pour opérateu
 * **Composition de portée (externe $\rightarrow$ interne) :** plusieurs `$pre` unaires peuvent s'empiler devant une même prédication ; l'opérateur le plus à gauche a la portée la plus large (`$pre probable $pre non $v pleuvoir $e` = *« Il est probable qu'il ne pleuve pas »*).
 
 ##### Règles d'élision du `$e` en régime unaire
-Alors que le `$e` final est **toujours obligatoire en régime binaire**, la forme canonique unaire (`$pre <op> $e`, `$post <op> $e`, `$ins <op> $e`) autorise l'**élision du `$e` de clôture** chaque fois que la frontière droite est garantie par la morphologie `M1` ou par la fin du flux :
+Alors que le `$e` final est **toujours obligatoire en régime binaire**, la forme canonique unaire (`$pre <op> $e`, `$post <op> $e`, `$ins <op> $e`) autorise l'**élision du `$e` de clôture** chaque fois que la frontière droite est garantie par une particule de $P$ ou par la fin du flux :
 
-1. **Élision devant toute particule grammaticale (`M1`) :**
-   * Pour **`$pre <op> [$e]`**, le `$e` est **toujours élidable** devant le bloc principal ou devant un autre `$pre`, puisque ceux-ci débutent obligatoirement par un mot-outil `M1` (`$v`, `$svo`, `$pre`…).
-   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule `M1` (autre `$post`, nouvelle phrase `$svo`/`$abo`/`$acc`/`$opn`, ou fermeture `$cls`).
+1. **Élision devant toute particule grammaticale ($\in P$) :**
+   * Pour **`$pre <op> [$e]`**, le `$e` est **toujours élidable** devant le bloc principal ou devant un autre `$pre`, puisque ceux-ci débutent obligatoirement par une particule de $P$ (`$v`, `$svo`, `$pre`…).
+   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule de $P$ (autre `$post`, nouvelle phrase `$svo`/`$abo`/`$acc`/`$opn`, ou fermeture `$cls`).
 2. **Élision en fin de tour de parole :** à la fin d'un énoncé isolé, le `$e` final d'un `$post` unaire peut être omis sans ambiguïté.
-3. **Maintien obligatoire de `$e` devant un lexème nu (`M2`–`M4`) :** après un `$post` ou `$ins` unaire, le `$e` reste **obligatoire** uniquement si l'énoncé suivant commence directement par un mot lexical (`M2`–`M4`), c'est-à-dire une chaîne de qualification autonome dont l'encadrement `$x ... $e` a été élidé (`homme petit`). À défaut, le locuteur peut rétablir `$x` sur le syntagme suivant (`$v pleuvoir $e $post probable très $e homme petit` ou `$v pleuvoir $e $post probable très $x homme petit $e`).
+3. **Maintien obligatoire de `$e` devant un lexème nu ($\in L$) :** après un `$post` ou `$ins` unaire, le `$e` reste **obligatoire** uniquement si l'énoncé suivant commence directement par un lexème ($\in L$), c'est-à-dire une chaîne de qualification autonome dont l'encadrement `$x ... $e` a été élidé (`homme petit`). À défaut, le locuteur peut rétablir `$x` sur le syntagme suivant (`$v pleuvoir $e $post probable très $e homme petit` ou `$v pleuvoir $e $post probable très $x homme petit $e`).
 4. **Contraction `$ee` :** lorsqu'une proposition terminée par un `$post` unaire explicite est enchâssée dans un bloc binaire, les deux clôtures consécutives se contractent en **`$ee`**.
 
 | Énoncé français | Forme canonique (explicite) | Forme courante (avec élision) | Règle appliquée |
 | :--- | :--- | :--- | :--- |
-| *« Il ne pleut pas. »* | `$pre non $e $v pleuvoir $e` | `$pre non $v pleuvoir $e` | Borné à droite par `$v` (`M1`). |
-| *« Il est probable qu'il ne pleuve pas. »* | `$pre probable $e $pre non $e $v pleuvoir $e` | `$pre probable $pre non $v pleuvoir $e` | Borné par `$pre` puis `$v` (`M1`). |
+| *« Il ne pleut pas. »* | `$pre non $e $v pleuvoir $e` | `$pre non $v pleuvoir $e` | Borné à droite par `$v` ($\in P$). |
+| *« Il est probable qu'il ne pleuve pas. »* | `$pre probable $e $pre non $e $v pleuvoir $e` | `$pre probable $pre non $v pleuvoir $e` | Borné par `$pre` puis `$v` ($\in P$). |
 | *« Il pleut, très probablement. »* | `$v pleuvoir $e $post probable très $e` | `$v pleuvoir $e $post probable très` | Fin d'énoncé. |
-| *« Il pleut très probablement. Un petit homme… »* | `$v pleuvoir $e $post probable très $e $x homme petit $e` | `$v pleuvoir $e $post probable très $e homme petit` | Lexème nu `homme` (`M2`) : maintien de `$e` (ou de `$x`). |
+| *« Il pleut très probablement. Un petit homme… »* | `$v pleuvoir $e $post probable très $e $x homme petit $e` | `$v pleuvoir $e $post probable très $e homme petit` | Lexème nu `homme` ($\in L$) : maintien de `$e` (ou de `$x`). |
 | *« Parce qu'il pleut probablement, je reste. »* | `$pre cause $a $v pleuvoir $e $post probable $e $e $sv $me $a rester $e` | `$pre cause $a $v pleuvoir $e $post probable $ee $sv $me $a rester $e` | Contraction `$e` + `$e` $\rightarrow$ `$ee`. |
 
 ```mermaid
