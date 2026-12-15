@@ -509,11 +509,11 @@ flowchart TD
 Pour éviter les recherches par filtrage ou les répétitions de syntagmes longs, la Machine Virtuelle dispose d'une **table associative de registres globaux** (clé $\rightarrow$ cible), inscrite sur le Tableau Noir et opérant aussi bien vers le passé (anaphore) que vers le futur (cataphore) :
 
 * **Anaphore (`$sto`, `$rcl`) :**
-  * **`$sto <clé>` (*store*) :** placé en fin d'argument, il mémorise le nœud tête de cet argument sous l'étiquette `<clé>`. Toute nouvelle assignation sur une `<clé>` déjà utilisée écrase la référence précédente (l'historique reste néanmoins traçable via `@t_k`).
-  * **`$rcl <clé>` (*recall*) :** rappelle l'élément actuellement stocké sous `<clé>` (nœud ou boîte réifiée) et trace un arc de coréférence vers lui.
+  * **`$sto <clé>` (*store*) :** placé en fin d'argument (ou via les contractions `$stoa` / `$stoe`), il mémorise sous l'étiquette `<clé>` le **nœud racine du slot courant** (le nœud tête du syntagme, ou le nœud agrégat `agg1` si le slot a été promu par `$set`/`$seq`). Toute nouvelle assignation sur une `<clé>` déjà utilisée écrase la référence précédente (l'historique reste néanmoins traçable via `@t_k`).
+  * **`$rcl <clé>` (*recall*) :** rappelle l'élément actuellement stocké sous `<clé>` (nœud, agrégat ou boîte réifiée) et trace un arc de coréférence vers lui.
 * **Cataphore par promesse nommée (`$new`) :**
   * **`$new <clé>` :** réserve immédiatement `<clé>` dans la table des registres sous la forme d'une *promesse en attente* rattachée au slot courant (et écrase toute allocation antérieure de `<clé>`), sans recourir à un pointeur positionnel de type file d'attente.
-  * **Résolution :** aucune particule de liaison dédiée n'est requise. Dès que la Machine Virtuelle rencontre ensuite **`$sto <clé>`**, **`$esto <clé>`** ou **`$cls <clé>`**, elle détecte que `<clé>` est en attente, branche l'arc pendant sur la cible nouvellement créée, et actualise le registre sur cette cible (qui reste disponible pour de futurs `$rcl <clé>`).
+  * **Résolution et bonne formation :** aucune particule de liaison dédiée n'est requise. Dès que la Machine Virtuelle rencontre ensuite **`$sto <clé>`** (y compris `$stoa` / `$stoe`), **`$esto <clé>`** ou **`$cls <clé>`**, elle détecte que `<clé>` est en attente, branche l'arc pendant sur la cible nouvellement créée, et actualise le registre sur cette cible (qui reste disponible pour de futurs `$rcl <clé>`). Un énoncé n'est bien formé que si toutes les promesses `$new <clé>` sont résolues avant la clôture de leur contexte ou la fin du discours.
 * **Contrainte syntaxique et orthogonalité :** `<clé>` est strictement **un seul mot** ($\in L$). `$rcl <clé>` se comporte comme un lexème ordinaire ; il peut être qualifié normalement (ex. `$rcl humain fatigué`) et les séparateurs `$a` restent obligatoires (hors contractions définies en 2.2.3).
 
 > **Énoncé cible :** « Un homme mange une pomme rouge. Il l'aime beaucoup. »
@@ -730,7 +730,7 @@ Pour coordonner ou opposer des **propositions entières** (*« Soit il pleut, so
 * **Exécution sur la Machine Virtuelle (pliage gauche-droite sans pile) :**
   1. À la lecture de `$acc <op>`, la Machine Virtuelle ouvre un nœud agrégat `agg1 (type=<op>)` dans un registre d'accumulation courant, analyse normalement la boîte prédicative suivante (`g1`) et la rattache comme `membre #1`.
   2. Si l'énoncé immédiatement suivant commence à nouveau par `$acc` avec le **même** `<op>`, la Machine Virtuelle rattache la boîte `g2` comme `membre #2` de `agg1`, et ainsi de suite (loi associative d'un monoïde).
-  3. Dès qu'une phrase suivante ne commence pas par `$acc <op>` (ou change d'opérateur, ou rencontre `$cls`), le registre d'accumulation se referme automatiquement, **sans aucune particule de clôture globale**.
+  3. Dès qu'une phrase suivante ne commence pas par `$acc <op>` (ou change d'opérateur, ou rencontre soit `$cls`, soit la clôture `$e` d'un bloc englobant `$pre`/`$post`/`$ins`), le registre d'accumulation se referme automatiquement et livre le nœud `agg1`, **sans aucune particule de clôture globale**.
 * **Usages linguistiques visés et économie cognitive :**
   * **Zéro emboîtement externe :** l'auditeur n'a pas à mémoriser qu'un bloc englobant reste ouvert pendant plusieurs phrases.
   * **Autonomie de chaque clause :** chaque proposition accumulée peut librement porter ses propres circonstants `$pre` / `$post`, ses modificateurs ou ses registres (`$sto`, `$rcl`) sans générer d'empilement de clôtures `$ee`.
@@ -1069,8 +1069,8 @@ $acc xor $svo Marie $a écrire $a lettre $e
 > **Énoncé cible :** « S'il pleut demain, je resterai à la maison. »
 
 ```text
-$pre condition $a $v pleuvoir $e $post temps $a demain $ee
-$svo $me $a rester $a maison $e
+$pre condition $a $v pleuvoir $e $post temps $a demain $ee 
+$sv $me $a rester $e $post lieu $a maison $e
 ```
 *(La contraction finale `$ee` de la première ligne ferme simultanément `$post temps $a demain $e` et l'enveloppe conditionnelle `$pre condition $a ... $e`.)*
 
@@ -1086,10 +1086,14 @@ flowchart TD
 
     subgraph g2 ["g2 @t4 - Conséquence"]
         v2(v2 rester @t4) -->|sujet @t4| m1([$me])
-        v2 -->|objet @t4| n2(n2 maison @t4)
+    end
+
+    subgraph g_l ["g_l @t5 - $post lieu"]
+        n2(n2 maison @t5)
     end
 
     g1 -->|condition @t4| g2
+    g_l -->|lieu @t5| g2
 ```
 
 #### c) Contrastes de portée pour la négation et la modalité
