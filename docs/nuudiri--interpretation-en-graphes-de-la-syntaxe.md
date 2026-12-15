@@ -557,6 +557,8 @@ Huit contractions sont admises comme sucre syntaxique. Elles n'introduisent aucu
 
 > **Absence de contraction triple (`$eee`) :** l'inventaire des contractions s'arrête à la double clôture `$ee`. Lorsque trois clôtures `$e` se succèdent théoriquement en fin de chaîne (par exemple une chaîne explicite `$x ... $e` fermant le dernier argument d'une proposition elle-même enchâssée dans un circonstant binaire `$pre`/`$post`/`$ins`), l'énoncé s'écrit **`$ee $e`** (ex. : `$pre temps $a $svo $me $a voir $a $x cerf grand $ee $e`), sauf si l'une des clôtures internes est facultative et élidée.
 
+> **Portée de `$esto <clé>` en présence de `$post` :** `$esto <clé>` ferme et mémorise toujours le noyau prédicatif nu (`$v`–`$isvo`) **avant** d'éventuels circonstants ou modificateurs postposés (`$v pleuvoir $esto pluie $post probable $e`). Le registre `<clé>` désigne strictement cette boîte prédicative de base (`$v pleuvoir $e`), tandis que les `$post` ultérieurs s'y rattachent de l'extérieur sans modifier le référent enregistré. En revanche, `$esto` ne peut jamais remplacer le `$e` final d'un `$post` ou `$ins` unaire.
+
 > **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations de `$esto` (clôture + stockage de boîte), `$stoe` (stockage d'argument + clôture) et `$stoa` (stockage d'argument + séparateur) devront être nettement distinctes afin d'éviter toute confusion à l'écoute.
 
 #### Synergie entre variantes prédicatives (`$vso`, `$osv`) et contractions
@@ -732,6 +734,7 @@ Pour coordonner ou opposer des **propositions entières** (*« Soit il pleut, so
 * **Usages linguistiques visés et économie cognitive :**
   * **Zéro emboîtement externe :** l'auditeur n'a pas à mémoriser qu'un bloc englobant reste ouvert pendant plusieurs phrases.
   * **Autonomie de chaque clause :** chaque proposition accumulée peut librement porter ses propres circonstants `$pre` / `$post`, ses modificateurs ou ses registres (`$sto`, `$rcl`) sans générer d'empilement de clôtures `$ee`.
+  * **Ordre strict avec `$pre` :** lorsqu'une proposition accumulée comporte un circonstant ou un modificateur antéposé (`$pre`), **`$acc <op>` doit toujours être placé en tête**, avant `$pre` (`$acc xor $pre non $v neiger $e`). Placer `$pre` avant `$acc` refermerait prématurément l'accumulation précédente.
 
 > **Énoncé cible :** « Soit il pleut, soit il neige. »
 
@@ -834,7 +837,9 @@ En régime unaire, `$pre`, `$post` et `$ins` prennent directement pour opérateu
   * **Négation propositionnelle :** nier une prédication complète (*« Il est faux que… »* / négation globale de phrase via `$pre non $e ...`), en complément de la négation focale intra-syntagmatique portée par `qual` (`pomme rouge non` = *« une pomme non rouge »*).
   * **Modalité épistémique et déontique :** exprimer la probabilité, la possibilité, l'obligation ou le souhait à l'échelle de l'événement entier (`possible`, `probable très`, `obligatoire`, `souhaitable`).
   * **Force illocutoire et registre de scène :** marquer globalement l'interrogation (`question`), l'exclamation ou le statut narratif d'une scène complète (`$ins cauchemar $e`).
-* **Composition de portée (externe $\rightarrow$ interne) :** plusieurs `$pre` unaires peuvent s'empiler devant une même prédication ; l'opérateur le plus à gauche a la portée la plus large (`$pre probable $pre non $v pleuvoir $e` = *« Il est probable qu'il ne pleuve pas »*).
+* **Attachement parallèle et gestion des portées :** conformément à la règle générale de la triade (2.4.1), plusieurs `$pre` ou `$post` unaires encadrant une même prédication s'y rattachent toujours **en parallèle** (sans imbrication entre eux). Pour hiérarchiser une modalité et une négation sans récursion, on combine qualification interne (`qual`) et modification externe (`mod`) :
+  * *« Il est probable qu'il ne pleuve pas »* ($\text{probable}(\text{non}(\text{pleuvoir}))$) : `non` qualifie le verbe à l'intérieur de la boîte `g1`, et `probable` modifie `g1` depuis l'extérieur (`$pre probable $v pleuvoir non $e`, ou avec mise en registre `$v pleuvoir non $esto pluie $post probable $e`).
+  * *« Il n'est pas probable qu'il pleuve »* ($\text{non}(\text{probable})(\text{pleuvoir})$) : `non` qualifie directement l'opérateur `probable` (`$pre probable non $v pleuvoir $e`).
 
 ##### Règles d'élision du `$e` en régime unaire
 Alors que le `$e` final est **toujours obligatoire en régime binaire**, la forme canonique unaire (`$pre <op> $e`, `$post <op> $e`, `$ins <op> $e`) autorise l'**élision du `$e` de clôture** chaque fois que la frontière droite est garantie par une particule de $P$ ou par la fin du flux :
@@ -849,19 +854,23 @@ Alors que le `$e` final est **toujours obligatoire en régime binaire**, la form
 | Énoncé français | Forme canonique (explicite) | Forme courante (avec élision) | Règle appliquée |
 | :--- | :--- | :--- | :--- |
 | *« Il ne pleut pas. »* | `$pre non $e $v pleuvoir $e` | `$pre non $v pleuvoir $e` | Borné à droite par `$v` ($\in P$). |
-| *« Il est probable qu'il ne pleuve pas. »* | `$pre probable $e $pre non $e $v pleuvoir $e` | `$pre probable $pre non $v pleuvoir $e` | Borné par `$pre` puis `$v` ($\in P$). |
+| *« Il est probable qu'il ne pleuve pas. »* | `$pre probable $e $v pleuvoir non $e` | `$pre probable $v pleuvoir non $e` | `non` qualifie `pleuvoir` ; `$pre` borné par `$v` ($\in P$). |
+| *« Il n'est pas probable qu'il pleuve. »* | `$pre probable non $e $v pleuvoir $e` | `$pre probable non $v pleuvoir $e` | `non` qualifie `probable` ; `$pre` borné par `$v` ($\in P$). |
 | *« Il pleut, très probablement. »* | `$v pleuvoir $e $post probable très $e` | `$v pleuvoir $e $post probable très` | Fin d'énoncé. |
 | *« Il pleut très probablement. Un petit homme… »* | `$v pleuvoir $e $post probable très $e $x homme petit $e` | `$v pleuvoir $e $post probable très $e homme petit` | Lexème nu `homme` ($\in L$) : maintien de `$e` (ou de `$x`). |
 | *« Parce qu'il pleut probablement, je reste. »* | `$pre cause $a $v pleuvoir $e $post probable $e $e $sv $me $a rester $e` | `$pre cause $a $v pleuvoir $e $post probable $ee $sv $me $a rester $e` | Contraction `$e` + `$e` $\rightarrow$ `$ee`. |
 
 ```mermaid
 flowchart TD
-    subgraph g1 ["g1 @t3 - $pre probable $pre non $v pleuvoir $e"]
-        op1["op1 : probable @t1"] -->|mod @t3| g_base
-        op2["op2 : non @t2"] -->|mod @t3| g_base
-        subgraph g_base ["g_base @t3"]
-            v1(v1 pleuvoir @t3) -->|sujet @t3| ctx([$ctx])
-        end
+    subgraph reg ["Registres @t2"]
+        r1["pluie : g1"]
+    end
+
+    op1["op1 : probable @t3"] -->|mod @t3| g1
+
+    subgraph g1 ["g1 @t2 - $v pleuvoir non $esto pluie $post probable $e"]
+        v1(v1 pleuvoir @t1) -->|sujet @t1| ctx([$ctx])
+        q1[q1 non @t1] -->|qual @t1| v1
     end
 ```
 
