@@ -757,6 +757,77 @@ flowchart TD
     end
 ```
 
+#### 2.3.4. L'interrogation partielle et les réponses elliptiques (`$wh`, `$ans`)
+Pour interroger un constituant précis d'un énoncé (*qui, quoi, quel, où, quand, pourquoi, comment, combien*) sans déplacer de mots ni encoder de catégories sémantiques dans la grammaire, le Nuudiri introduit le nœud inconnu *in situ* **`$wh`** (*wh-word*) et le bloc de réponse elliptique **`$ans`** (*answer*).
+
+* **1. Le nœud inconnu *in situ* (`$wh`) :**
+  * **Sémantique graphique :** chaque occurrence de `$wh` instancie sur le Tableau Noir un **nœud inconnu** (`?1`, `?2`…) à l'emplacement exact du rôle interrogé (`sujet`, `objet`, `tiers`, `verbe`, `qual`, ou argument d'un circonstant `$post temps $a $wh $e`).
+  * **Comportement syntaxique :** `$wh` se comporte comme un lexème tête (à l'instar de `$me` ou `$rcl <clé>`). Il s'emploie **nu** (*qui / quoi*) ou **restreint par qualification** (`$wh homme` = *quel homme*, `$wh pomme rouge` = *quelle pomme rouge*), et peut être mémorisé via `$sto <clé>` (`$wh $sto qui`).
+  * **Marquage illocutoire facultatif (`$pre question`) :** pour la Machine Virtuelle, la seule présence de `$wh` suffit à ouvrir le nœud `?1`. L'ajout de **`$pre question`** (ou `$post question`, voir section 2.4.2) reste toutefois recommandé à l'oral lorsque `$wh` apparaît tard dans la phrase, et distingue une **question directe** d'une **interrogative indirecte** (voir section 3.1.d).
+
+* **2. Le bloc de réponse elliptique (`$ans`) :**
+  ```text
+  $ans <val_1> [$a <val_2> ... $a <val_k>] $e
+  ```
+  * **Construction sur le schéma de `$abo` :** `$ans` ouvre un bloc sans verbe dont les constituants sont obligatoirement séparés par `$a` (ou `$stoa <clé>`) et clos par `$e`. Il admet exactement les mêmes éléments internes que `$abo` (lexèmes, chaînes de qualification, agrégats `$agg`/`$set`/`$seq`, ancres `$me`, pointeurs `$rcl`/`$lst`/`$new`, ainsi que `$wh` pour une sous-inconnue laissée ouverte), et n'enchâsse jamais de schéma prédicatif complet.
+  * **Résolution différée et liaison (`bind`) :** dans un dialogue ou un récit, la suite immédiate d'une question n'est pas nécessairement sa réponse (un commentaire, une demande de répétition ou une narration pouvant s'intercaler). Lorsqu'il est énoncé, `$ans` rattache ses éléments à la **dernière question directe ouverte** sur le Tableau Noir en traçant un arc de résolution horodaté (**`bind @t_m`**) vers chaque nœud `?i` dans leur ordre linéaire d'apparition.
+  * **Plafonnement pragmatique (jusqu'à 3 places `$wh`) :** par cohérence avec la valence verbale plafonnée à 3 actants, une question multiple comporte au plus **3 places `$wh`**, résolues dans l'ordre par `$ans`. Si l'une des inconnues reste ignorée, le locuteur laisse `$wh` dans le slot correspondant (`$ans Pierre $a $wh $e` : `Pierre` lie `?1`, tandis que `?2` reste ouvert).
+  * **Réponse courte à une question totale :** face à une interrogation totale (`$pre question` sans `$wh`), `$ans oui $e` ou `$ans non $e` pointe directement vers la boîte questionnée.
+
+* **3. Complémentarité avec `$pre`/`$post réponse` et effets de reprise :**
+  * Pour formuler une réponse sous la forme d'une **phrase complète** (non elliptique), le locuteur utilise `$pre réponse` ou `$post réponse` (régime unaire de la triade, section 2.4.2).
+  * En combinant `$ans ... $stoe <clé>` avec une prédication suivante (`$vso` / `$osv` + `$arcl` / `$arcle`), on obtient un effet de **mise en relief suivie d'une reprise** permettant de préciser ou de renforcer la réponse (*« Un grand homme — c'est lui qui mange la pomme »*).
+
+| Type d'échange | Syntaxe Nuudiri | Mécanisme sur le Tableau Noir |
+| :--- | :--- | :--- |
+| **Question sur un actant** (*« Qui mange une pomme ? »*) | `$pre question $svo $wh $a manger $a pomme $e` | `?1` occupe l'extrémité de l'arc `sujet` (le préfixe `$pre question` est facultatif). |
+| **Réponse elliptique simple** (*« Un grand homme. »*) | `$ans homme grand $e` | `n2(homme)` ($\leftarrow$ `grand`) trace l'arc `bind` vers `?1`. |
+| **Question sur un circonstant** (*« Quand pleut-il ? »*) | `$v pleuvoir $e $post temps $a $wh $e` | `?1` est l'argument du circonstant binaire `$post temps`. |
+| **Question multiple** (*« Qui mange quoi ? »*) | `$svo $wh $a manger $a $wh $e` | Instancie `?1` (`sujet`) puis `?2` (`objet`). |
+| **Réponse multiple partielle** (*« Pierre, mais je ne sais pas quoi. »*) | `$ans Pierre $a $wh $e` | `Pierre` lie `?1` ; `?2` demeure ouvert. |
+| **Réponse phrase complète** (*« Pierre mange une pomme. »*) | `$pre réponse $svo Pierre $a manger $a pomme $e` | `$pre réponse` marque la valeur illocutoire globale sans arc `bind` interne. |
+
+> **Énoncé cible (question, réponse différée et reprise de renforcement) :** « Qui mange la pomme ? [Pierre réfléchit.] — Un grand homme ; c'est lui qui mange la pomme. »
+
+```text
+$pre question $svo $wh $a manger $a pomme $stoe p
+$sv Pierre $a réfléchir $e
+$ans homme grand $stoe h 
+$vso manger $arcl h $arcle p
+```
+
+```mermaid
+flowchart TD
+    subgraph reg ["Registres"]
+        r1["p : n1 (@t1)"]
+        r2["h : n2 (@t3)"]
+    end
+
+    op_q["op1 : question @t1"] -->|mod @t1| g1
+
+    subgraph g1 ["g1 @t1 - Question partielle"]
+        v1(v1 manger @t1) -->|sujet @t1| wh1(["?1 : $wh @t1"])
+        v1 -->|objet @t1| n1(n1 pomme @t1)
+    end
+
+    subgraph g2 ["g2 @t2 - Narration intermédiaire"]
+        v2(v2 réfléchir @t2) -->|sujet @t2| n3(n3 Pierre @t2)
+    end
+
+    subgraph ans1 ["ans1 @t3 - Réponse elliptique"]
+        n2(n2 homme @t3)
+        q1[grand @t3] -->|qual @t3| n2
+    end
+
+    subgraph g3 ["g3 @t4 - Reprise de renforcement"]
+        v3(v3 manger @t4)
+    end
+
+    n2 -.->|bind @t3| wh1
+    v3 -.->|sujet coref @t4| n2
+    v3 -.->|objet coref @t4| n1
+```
+
 ---
 
 ### 2.4. Circonstants complexes, logique et modalité (La triade `$pre`, `$post`, `$ins`)
@@ -836,7 +907,7 @@ En régime unaire, `$pre`, `$post` et `$ins` prennent directement pour opérateu
 * **Usages linguistiques visés :**
   * **Négation propositionnelle :** nier une prédication complète (*« Il est faux que… »* / négation globale de phrase via `$pre non $e ...`), en complément de la négation focale intra-syntagmatique portée par `qual` (`pomme rouge non` = *« une pomme non rouge »*).
   * **Modalité épistémique et déontique :** exprimer la probabilité, la possibilité, l'obligation ou le souhait à l'échelle de l'événement entier (`possible`, `probable très`, `obligatoire`, `souhaitable`).
-  * **Force illocutoire et registre de scène :** marquer globalement l'interrogation (`question`), l'exclamation ou le statut narratif d'une scène complète (`$ins cauchemar $e`).
+  * **Force illocutoire et registre de scène :** marquer globalement l'interrogation (`question`, en complément de `$wh` en section 2.3.4), la réponse complète (`réponse`), l'exclamation ou le statut narratif d'une scène complète (`$ins cauchemar $e`).
 * **Attachement parallèle et gestion des portées :** conformément à la règle générale de la triade (2.4.1), plusieurs `$pre` ou `$post` unaires encadrant une même prédication s'y rattachent toujours **en parallèle** (sans imbrication entre eux). Pour hiérarchiser une modalité et une négation sans récursion, on combine qualification interne (`qual`) et modification externe (`mod`) :
   * *« Il est probable qu'il ne pleuve pas »* ($\text{probable}(\text{non}(\text{pleuvoir}))$) : `non` qualifie le verbe à l'intérieur de la boîte `g1`, et `probable` modifie `g1` depuis l'extérieur (`$pre probable $v pleuvoir non $e`, ou avec mise en registre `$v pleuvoir non $esto pluie $post probable $e`).
   * *« Il n'est pas probable qu'il pleuve »* ($\text{non}(\text{probable})(\text{pleuvoir})$) : `non` qualifie directement l'opérateur `probable` (`$pre probable non $v pleuvoir $e`).
@@ -976,6 +1047,16 @@ Si `$abo` ne peut jamais enchâsser directement un schéma `$svo`, il peut en re
 $sv chien $a voler $esto fait
 $abo $rcl fait $e
 $vso étonner $arcl fait $a $me $e
+```
+
+#### d) Les interrogatives indirectes (`$wh` + `$esto` / `$anewe`)
+Aucune particule dédiée n'est requise pour l'interrogation indirecte : il suffit de réifier (sans `$pre question`) une proposition contenant un nœud inconnu **`$wh`** via `$esto` ou `$anewe` :
+
+> **Énoncé cible :** « Je sais qui mange une pomme. »
+
+```text
+$svo $me $a savoir $anewe fait 
+$svo $wh $a manger $a pomme $esto fait
 ```
 
 ---
