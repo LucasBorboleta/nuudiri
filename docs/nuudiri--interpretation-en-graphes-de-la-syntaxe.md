@@ -18,7 +18,7 @@ Le **Nuudiri** est une langue construite conçue selon une démarche d'ingénier
 * **Partition syntaxique orthogonale ($W = P \sqcup L$) :** Indépendamment de la classification morphologique ($M_1$–$M_4$), le vocabulaire $W$ du Nuudiri se partitionne en deux ensembles disjoints : l'inventaire fermé des **particules grammaticales ($P$)**, repérées par le préfixe `$` (`$svo`, `$a`, `$e`, `$pre`, etc.), et l'inventaire ouvert des **lexèmes ($L$)** porteurs de contenu sémantique (noms, verbes, qualificatifs, relations, opérateurs et clés). Aucun mot de $L$ ne peut être homophone d'une particule de $P$.
 * **Invariabilité morphologique :** Les lexèmes de $L$ sont strictement invariables ; toute relation grammaticale est portée par la structure.
 * **Non-ambiguïté syntaxique et grammaticale :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
-* **Arguments implicites et ancre thématique :** Une ancre thématique mobile (`$t`, initialisée à `$me` et réaffectée par `$abo`) assure l'économie d'effort sans consulter le lexique. Les autres inférences implicites (ellipses contextuelles, gestuelle, savoirs partagés) relèvent des couches sémantique et corporelle cohabitant sur le Tableau Noir (section 1.1), hors du champ strict de la Machine Virtuelle grammaticale.
+* **Arguments implicites et ancre thématique :** Une ancre thématique mobile (`$t`, initialisée à `$me` et réaffectée par `$abo`, ou réinitialisée localement à l'ouverture d'un contexte énonciatif `$opnmy`) assure l'économie d'effort sans consulter le lexique. Les autres inférences implicites (ellipses contextuelles, gestuelle, savoirs partagés) relèvent des couches sémantique et corporelle cohabitant sur le Tableau Noir (section 1.1), hors du champ strict de la Machine Virtuelle grammaticale.
 * **Délimitation explicite des schémas :** Utilisation de particules en préposition (constructeurs), en postposition interne (séparateurs d'arguments `$a`) et en postposition finale (clôtures `$e` et `$esto`).
 * **Limitation de la récursivité :** La syntaxe privilégie des mécanismes linéaires et contextuels pour éviter l'empilement récursif de schémas emboîtés, tout en conservant la capacité de représenter des structures complexes. Il ne s'agit pas de faire parler les locuteurs dans un langage de programmation à la Lisp ! Toutefois, certains emboîtements bien définis et limités sont permis, là encore, pour soutenir un principe d'économie d'effort des locuteurs.
 * **Indépendance vis-à-vis des langues naturelles :** Les choix architecturaux sont guidés par la clarté logique et cognitive plutôt que par le calque des langues existantes — même si l'on retrouvera, par convergence, des mécanismes présents dans certaines langues naturelles.
@@ -39,8 +39,8 @@ Notre guide historique pour cette modélisation — bien que nous nous en écart
 
 L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
 * **Nœuds atomiques ($v \in V$) :** Représentent des concepts, des entités ou des prédicats instanciés (ex. : `manger`, `homme`, `pomme`). Chaque instanciation crée un identifiant unique (`n1`, `n2`, etc.), permettant de distinguer deux occurrences d'un même concept ou de pointer plusieurs fois vers la même instance.
-* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant ou un acte à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `tiers`, `self`, `selves`, `qual`, `membre`, `mod`, `bind`, `about`, `<relation>`, etc.). Sur le Tableau Noir, trois couches disjointes coexistent selon la source d'écriture ($E = E_{\text{gram}} \sqcup E_{\text{sem}} \sqcup E_{\text{corp}}$) :
-  * **$E_{\text{gram}}$ (machine grammaticale, objet du présent document) :** déterministe, sans pile et strictement aveugle au lexique sur $W = P \sqcup L$. Elle regroupe les *arcs directs* posés explicitement par la syntaxe et les *arcs de coréférence ou de résolution* (`coref`, `bind`) déduits mécaniquement (`$lst`, `$l1`–`$l3`, `$new`, `$t`, `$ans`).
+* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant ou un acte à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `tiers`, `self`, `selves`, `qual`, `membre`, `mod`, `bind`, `about`, `locuteur`, `allocutaire`, `<relation>`, etc.). Sur le Tableau Noir, trois couches disjointes coexistent selon la source d'écriture ($E = E_{\text{gram}} \sqcup E_{\text{sem}} \sqcup E_{\text{corp}}$) :
+  * **$E_{\text{gram}}$ (machine grammaticale, objet du présent document) :** déterministe, sans pile et strictement aveugle au lexique sur $W = P \sqcup L$. Elle regroupe les *arcs directs* posés explicitement par la syntaxe et les *arcs de coréférence ou de résolution* (`coref`, `bind`) déduits mécaniquement (`$lst`, `$l1`–`$l3`, `$new`, `$t`, `$ans`, `$opnmy`).
   * **$E_{\text{sem}}$ (machine sémantique et pragmatique, hors champ syntaxique) :** complète le graphe à partir du lexique (dont les gloses 0-aires de `$z`), des connaissances encyclopédiques et des implicatures conversationnelles.
   * **$E_{\text{corp}}$ (communication corporelle et prosodique, hors champ syntaxique) :** intègre le regard, le geste de pointage, la posture et l'intonation (par exemple identifier physiquement l'allocutaire ou résoudre le destinataire d'un salut nu `$z bonjour`).
   * *Cohabitation :* les couches hors champ complètent un graphe grammatical sous-spécifié sans le réécrire silencieusement ; une éventuelle tension (ironie, sous-entendu, lapsus) reste ainsi lisible comme écart entre couches.
@@ -48,12 +48,12 @@ L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $
   * *Réification :* Tout graphe $g \in \mathcal{G}$ peut servir de sommet (source ou cible) pour un arc situé à un niveau supérieur, permettant de qualifier ou de situer une relation entière.
   * *Perméabilité des frontières :* Le mécanisme de mise en boîte autorise aussi bien le **pointage global** de la boîte entière depuis l'extérieur que le **pointage direct d'un nœud interne** à une boîte depuis l'extérieur (coréférence et reprise thématique).
 * **Ancres permanentes pré-allouées, loci référentiels et pointeurs de thème :** Le Tableau Noir maintient en permanence des nœuds déictiques ou structurels directement accessibles sans instanciation préalable, ainsi que des pointeurs globaux sans pile :
-  * **`$me` :** déictique permanent désignant le locuteur courant.
-  * **`$you` :** déictique permanent désignant l'allocutaire courant (singulier ou pluriel), toujours distinct de `$me` dans la Machine Virtuelle (dans un monologue où l'on s'adresse à soi-même, l'identification physique relève de $E_{\text{sem}}$ / $E_{\text{corp}}$). `$you` peut servir de tête d'une chaîne de qualification ou d'un agrégat (ex. `$you deux`, `$abo $you Pierre`, `$me $set $you` pour un « nous » inclusif) ; toute qualification posée sur `$you` est **épisodique** (valide à `@t_k` / dans sa boîte `abo_k`) et ne rebaptise pas durablement l'ancre permanente pour la suite du discours.
-  * **`$ctx` :** ancre contextuelle permanente présente dès l'ouverture du discours (désignant par défaut la situation d'énonciation courante « ici et maintenant »), et réinstanciée localement à l'ouverture de chaque boîte de contexte (`$opn ... $cls`) pour recevoir les prédicats avalents (`$v`) et les circonstants de portée globale (`$ins`).
-  * **`$l1`, `$l2`, `$l3` :** trois **loci référentiels mobiles** (inspirés des langues signées, section 2.2.2), **initialisés vides à $t_0$**, recyclables à volonté pour suivre jusqu'à trois actants, agrégats ou propositions réifiées en parallèle sans inventer de clés lexicales.
-  * **`$t` :** ancre thématique mobile globale, **initialisée à `$me` à $t_0$** et réaffectée **uniquement** par `$abo` (vers le nœud racine `r_k` du thème énoncé). Aucune autre construction ne la réinitialise ni ne la restaure sur pile.
-  * **`abo_actif` *(état interne non lexicalisé)* :** cible des arcs pragmatiques `about` émis par `$z`. Il est **initialisé à `$ctx` à $t_0$** (jamais vide), puis définitivement aligné sur le même nœud racine `r_k` que `$t` dès le premier `$abo`. Tout arc `coref` issu de `$t` ou d'un locus `$l1`–`$l3` comme tout arc `about` issu de `$z` est figé à l'instant `@t_k` sur le sommet résolu à cet instant (jamais sur un pointeur mutable).
+  * **`$me` :** déictique désignant le locuteur courant (au niveau racine à $t_0$, ou l'ancre locale `me_k` dans un contexte `$opnmy`, section 2.3.2).
+  * **`$you` :** déictique désignant l'allocutaire courant (singulier ou pluriel), toujours distinct de `$me` dans la Machine Virtuelle (dans un monologue où l'on s'adresse à soi-même, l'identification physique relève de $E_{\text{sem}}$ / $E_{\text{corp}}$). Il est réinstancié localement en `you_k` dans un contexte `$opnmy`. `$you` peut servir de tête d'une chaîne de qualification ou d'un agrégat (ex. `$you deux`, `$abo $you Pierre`, `$me $set $you` pour un « nous » inclusif) ; toute qualification posée sur `$you` est **épisodique** (valide à `@t_k` / dans sa boîte `abo_k`) et ne rebaptise pas durablement l'ancre permanente pour la suite du discours.
+  * **`$ctx` :** ancre contextuelle permanente présente dès l'ouverture du discours (désignant par défaut la situation d'énonciation courante « ici et maintenant »), et réinstanciée localement à l'ouverture de chaque boîte de contexte (`$opn ... $cls` ou `$opnmy ... $cls`) pour recevoir les prédicats avalents (`$v`) et les circonstants de portée globale (`$ins`).
+  * **`$l1`, `$l2`, `$l3` :** trois **loci référentiels mobiles** (inspirés des langues signées, section 2.2.2), **initialisés vides à $t_0$**, recyclables à volonté pour suivre jusqu'à trois actants, agrégats ou propositions réifiées en parallèle sans inventer de clés lexicales. Les loci restent globaux et traversent les frontières des contextes `$opn` et `$opnmy`.
+  * **`$t` :** ancre thématique mobile globale, **initialisée à `$me` à $t_0$** et réaffectée **uniquement** par `$abo` (vers le nœud racine `r_k` du thème énoncé), ou réinitialisée à `me_k` dans un contexte énonciatif `$opnmy` puis restaurée à `$cls`.
+  * **`abo_actif` *(état interne non lexicalisé)* :** cible des arcs pragmatiques `about` émis par `$z`. Il est **initialisé à `$ctx` à $t_0$** (jamais vide), aligné sur le même nœud racine `r_k` que `$t` dès le premier `$abo`, et réinitialisé à `ctx_k` dans un contexte énonciatif `$opnmy` puis restauré à `$cls`. Tout arc `coref` issu de `$t` ou d'un locus `$l1`–`$l3` comme tout arc `about` issu de `$z` est figé à l'instant `@t_k` sur le sommet résolu à cet instant (jamais sur un pointeur mutable).
 
 ### 1.2. Horodatage pragmatique et règles de traçage
 Afin de capturer la dynamique pragmatique du discours (progression thématique, ajouts tardifs, focus d'attention et récence), chaque opération élémentaire effectuée sur le Tableau Noir reçoit une **étiquette temporelle discrète** ($t_0, t_1, t_2, \dots \in \mathbb{N}$) correspondant à l'horloge des actes d'énonciation (à ne pas confondre avec le temps grammatical interne à l'énoncé) :
@@ -103,7 +103,7 @@ Plutôt que d'associer chaque verbe du lexique à une signature positionnelle ri
 ##### a) Prédicats avalents : `$v` (ancrage sur `$ctx`)
 > **Énoncé cible :** « Il pleut. »
 
-Les phénomènes météorologiques ou situationnels sans actant lexicalisé utilisent le constructeur **`$v`** (sans séparateur `$a`). Le verbe instancié branche directement un arc `sujet` vers l'ancre contextuelle active **`$ctx`** (la situation d'énonciation par défaut, ou le `$ctx` local d'une boîte `$opn ... $cls`).
+Les phénomènes météorologiques ou situationnels sans actant lexicalisé utilisent le constructeur **`$v`** (sans séparateur `$a`). Le verbe instancié branche directement un arc `sujet` vers l'ancre contextuelle active **`$ctx`** (la situation d'énonciation par défaut, ou le `$ctx` local d'une boîte `$opn ... $cls` / `$opnmy ... $cls`).
 
 * *Syntaxe :* `$v pleuvoir $e` (3 mots)
 * *Chronologie :* `pleuvoir` est instancié (`@t1`) et immédiatement relié à `$ctx` (`@t1`). La clôture `$e` encapsule `g1 @t2`.
@@ -519,7 +519,7 @@ Sans ajouter de nouvelle particule à $P$ ni maintenir de table associative de r
 $lst $ctx <clé>
 ```
 
-* **Syntagme auto-clos et sans collision :** la Machine Virtuelle lit exactement **un seul lexème `<clé>`** ($\in L$, sans qualification `$q` ni clôture `$e` propre) et remonte l'horodatage `@t_k` pour pointer vers la **dernière boîte `$opn <clé> ... $cls <clé>` refermée**. Cette forme évite toute collision entre l'étiquette d'une scène (`$lst $ctx rêve`) et un éventuel nom commun identique prononcé à l'intérieur (`$lst rêve`).
+* **Syntagme auto-clos et sans collision :** la Machine Virtuelle lit exactement **un seul lexème `<clé>`** ($\in L$, sans qualification `$q` ni clôture `$e` propre) et remonte l'horodatage `@t_k` pour pointer vers la **dernière boîte `$opn <clé> ... $cls <clé>` ou `$opnmy <clé> ... $cls <clé>` refermée**. Cette forme évite toute collision entre l'étiquette d'une scène (`$lst $ctx rêve`) et un éventuel nom commun identique prononcé à l'intérieur (`$lst rêve`).
 * **Épinglage optionnel dans un locus :** comme tout rappel, `$lst $ctx <clé>` peut être épinglé dans un locus en fin de slot si la scène doit être citée plusieurs fois (ex. `$abo $lst $ctx rêve $l1`, ou `$svo $me $a aimer $a $lst $ctx rêve $l1 $e`).
 
 #### 2.2.2. Les loci référentiels (`$l1`, `$l2`, `$l3`), la clôture mémorisante (`$esto`) et la cataphore (`$new`)
@@ -528,12 +528,12 @@ Pour éviter d'inventer, de retenir et de gérer un espace ouvert de variables n
 > **Note terminologique :** dans une langue orale et écrite, le terme *locus* (emprunté par analogie aux *loci* spatiaux des langues signées) désigne un emplacement **mental et discursif**, non un point physique en trois dimensions. La perte de la simultanéité visuelle oblige précisément à compenser par une syntaxe positionnelle explicite (lecture en début de slot, écriture en fin de slot). Ce terme relève du formalisme interne de conception ; une grammaire pédagogique pourra simplement parler de *repères* (par exemple associés à une image *gauche / droite / loin* ou *ici / là / là-bas*).
 
 * **Charge cognitive alignée sur la mémoire de travail :** les langues signées maintiennent rarement plus de 2 à 4 loci actifs en parallèle dans l'espace de signation. Combinés à `$t`, les trois loci couvrent jusqu'à **4 référents tiers suivis simultanément** — actants concrets, agrégats, concepts abstraits, situations opposées ou propositions réifiées — puis se recyclent naturellement d'une scène à l'autre.
-* **Anaphore positionnelle sur `$l1`, `$l2`, `$l3` (lecture vs écriture sans pile) :** dans un slot ouvert (argument de `$v`–`$isvo`, tête de `$x`, membre de `$agg`/`$set`/`$seq`, thème `$abo`, valeur de `$ans`, argument de la triade binaire), la disjonction $W = P \sqcup L$ rend le rôle du locus déterministe selon l'état du slot :
+* **Anaphore positionnelle sur `$l1`, `$l2`, `$l3` (lecture vs écriture sans pile) :** dans un slot ouvert (argument de `$v`–`$isvo`, tête de `$x`, membre de `$agg`/`$set`/`$seq`, thème `$abo`, en-tête de `$opnmy`, valeur de `$ans`, argument de la triade binaire), la disjonction $W = P \sqcup L$ rend le rôle du locus déterministe selon l'état du slot :
   * **En début de slot (slot vide) — lecture :** `$l_i` rappelle la cible actuellement enregistrée dans le locus *i* et trace un arc `coref` figé à `@t_k` vers ce sommet (ex. `$svo $l1 $a aimer $a $l2 $e`). Il peut être qualifié normalement (`$l1 fatigué`).
-  * **En fin de slot (slot non vide) — écriture :** `$l_i` mémorise la **racine du slot courant** (nœud tête, agrégat `agg1` en fin de chaîne `$set`/`$seq`, ou boîte rappelée par `$lst $ctx <clé>`). Il **clôt les qualificatifs du slot** (aucun qualificatif ne peut le suivre dans ce slot : il est immédiatement suivi de `$a`, `$e` ou de la fin de `$abo`) et **un seul locus d'écriture** est admis par slot (`homme $l1 $l2` est interdit).
+  * **En fin de slot (slot non vide) — écriture :** `$l_i` mémorise la **racine du slot courant** (nœud tête, agrégat `agg1` en fin de chaîne `$set`/`$seq`, ou boîte rappelée par `$lst $ctx <clé>`). Il **clôt les qualificatifs du slot** (aucun qualificatif ne peut le suivre dans ce slot : il est immédiatement suivi de `$a`, `$e` ou de la fin de `$abo`/`$opnmy`) et **un seul locus d'écriture** est admis par slot (`homme $l1 $l2` est interdit).
   * **Lecture suivie d'écriture (copie ou transfert) :** `$abo $l1 $l2` lit `$l1`, le promeut en `$t` et le copie dans `$l2` ; `$l1 fatigué $l2` rappelle `$l1`, lui pose une qualification épisodique et copie le nœud tête dans `$l2` ; `$vso manger $at $l1 $a pomme $e` copie `$t` dans `$l1` (alors que `$vso manger $ata $l1 $e` ferme le slot de `$t` et *lit* `$l1` comme objet).
   * **Réaffectation / écrasement :** écrire une nouvelle cible dans `$l_i` écrase son contenu précédent ; les arcs `coref` déjà tracés à des instants antérieurs restent figés sur l'ancien sommet.
-* **Hors slot (boîtes prédicatives) — primitive obligatoire `$esto $l_i` :** juste après un `$e`, un locus nu ouvrirait un syntagme autonome (ex. `$l1 fatigué`). Pour clore une boîte prédicative (`$v`–`$isvo`) **et** l'enregistrer dans un locus, le Nuudiri impose la primitive **`$esto`** suivie d'un locus (`$sv chien $a voler $esto $l1`). *(Les boîtes multi-phrases `$opn <clé> ... $cls <clé>` ne passent ni par `$esto` ni par une table associative : elles se rappellent par `$lst $ctx <clé>`, section 2.2.1.)*
+* **Hors slot (boîtes prédicatives) — primitive obligatoire `$esto $l_i` :** juste après un `$e`, un locus nu ouvrirait un syntagme autonome (ex. `$l1 fatigué`). Pour clore une boîte prédicative (`$v`–`$isvo`) **et** l'enregistrer dans un locus, le Nuudiri impose la primitive **`$esto`** suivie d'un locus (`$sv chien $a voler $esto $l1`). *(Les boîtes multi-phrases `$opn`/`$opnmy ... $cls <clé>` ne passent ni par `$esto` ni par une table associative : elles se rappellent par `$lst $ctx <clé>`, section 2.2.1.)*
 * **Cataphore par promesse de locus (`$new $l_i`) :**
   * **`$new $l_i`** réserve immédiatement le locus *i* (strictement `$l1`, `$l2` ou `$l3` — jamais un lexème `<clé>` ni `$ctx <clé>`) sous forme de *promesse en attente* rattachée au slot courant, écrasant toute affectation antérieure sur `$l_i`.
   * **Résolution et bonne formation :** la promesse est résolue dès le prochain **`<arg> $l_i`** en fin de slot ou le prochain **`$esto $l_i`**, qui branche l'arc pendant sur la cible nouvellement créée et actualise `$l_i` pour de futures lectures. Un énoncé n'est bien formé que si toutes les promesses `$new $l_i` sont résolues avant la clôture de leur contexte ou la fin du discours.
@@ -620,18 +620,18 @@ Le constructeur **`$abo`** (*about*) remplit une double fonction **pragmatique e
   ```text
   $abo <thème unique> [$e]
   ```
-  Contrairement aux versions antérieures multi-thèmes, `$abo` n'admet ni séparateur `$a` ni liste de pivots : pour installer plusieurs référents nommés, on enchaîne soit des `$abo` successifs (avec locus d'écriture interne au besoin), soit des écritures de loci (`$l1`–`$l3`) directement en ligne dans les prédications. Alignée sur le régime unaire de la triade (section 2.4.2), la clôture `$e` d'`$abo` est :
-  * **élidable** devant toute particule de $P$ exclue d'`$abo` (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$cls`, `$pre`, `$post`, `$ins`) ainsi qu'en fin de tour de parole ;
+  Contrairement aux versions antérieures multi-thèmes, `$abo` n'admet ni séparateur `$a` ni liste de pivots : pour installer plusieurs référents nommés, on enchaîne soit des `$abo` successifs (avec locus d'écriture interne au besoin), soit des écritures de loci (`$l1`–`$l3`) directement en ligne dans les prédications. Alignée sur le régime unaire de la triade (section 2.4.2) et l'en-tête d'`$opnmy` (section 2.3.2), la clôture `$e` d'`$abo` est :
+  * **élidable** devant toute particule de $P$ exclue d'`$abo` (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$opnmy`, `$cls`, `$pre`, `$post`, `$ins`) ainsi qu'en fin de tour de parole ;
   * **obligatoire** devant un lexème nu ($\in L$, ex. `$abo $you Pierre $e homme petit`) **et devant un locus `$l1`–`$l3` ouvrant une nouvelle phrase autonome** (ex. `$abo homme $e $l1 fatigué`), car un locus immédiatement placé après le thème d'`$abo` est interprété comme une écriture dans ce locus (`$abo homme $l1`) ;
   * indépendante des clôtures internes : tout sous-bloc explicite ouvert à l'intérieur d'`$abo` (`$x ... $e`, `$agg ... $e`, `$lst ... $e`) conserve sa propre clôture avant l'élision éventuelle du `$e` d'`$abo` (ex. `$abo $x Pierre $e $z attention`).
 * **Contenu autorisé et frontière structurelle :**
   * *Autorisé (un unique constituant tête, éventuellement qualifié) :* un lexème ($\in L$), une chaîne de qualification (`$x ... $e` ou forme abrégée), une ancre permanente (`$me`, `$you`, `$ctx`), un locus en lecture (`$l1`, `$l2`, `$l3`), un pointeur de recherche arrière (`$lst <...>` ou `$lst $ctx <clé>`), un agrégat intra-constituant (`$agg`, `$set`, `$seq` pour thématiser un groupe comme un unique nœud racine, ex. `$abo Pierre $set Marie`), ainsi qu'un **unique locus en écriture** (`$l1`, `$l2` ou `$l3`) en fin de thème pour sauvegarder celui-ci avant qu'un futur `$abo` ne l'écrase (ex. `$abo homme $l1` ou `$abo $l1 $l2`).
-  * *Exclu :* `$t` et ses contractions (`$at`, `$ata`, `$ate`, pour éviter toute confusion entre ancien et nouveau thème et bloquer `$abo $t`), `$wh`, `$new`, `$a` (hors sous-bloc `$agg` explicite), `$esto` sur la boîte `$abo` elle-même, un second locus d'écriture (`$abo homme $l1 $l2`), tout schéma prédicatif (`$v`–`$isvo`), acte formulaire (`$z`), boîte de contexte (`$opn`/`$cls`), accumulateur (`$acc`), bloc de réponse (`$ans`), élément de la triade (`$pre`/`$post`/`$ins`), ou autre bloc `$abo`.
+  * *Exclu :* `$t` et ses contractions (`$at`, `$ata`, `$ate`, pour éviter toute confusion entre ancien et nouveau thème et bloquer `$abo $t`), `$wh`, `$new`, `$a` (hors sous-bloc `$agg` explicite), `$esto` sur la boîte `$abo` elle-même, un second locus d'écriture (`$abo homme $l1 $l2`), tout schéma prédicatif (`$v`–`$isvo`), acte formulaire (`$z`), boîte de contexte (`$opn`/`$opnmy`/`$cls`), accumulateur (`$acc`), bloc de réponse (`$ans`), élément de la triade (`$pre`/`$post`/`$ins`), ou autre bloc `$abo`.
 * **Cycle de vie global et absence de pile :**
   1. **Démarrage ($t_0$) :** `$t = $me` et `abo_actif = $ctx`.
-  2. **Sur `$abo <X> [$e]` (et uniquement là) :** `$t` et `abo_actif` basculent tous deux vers le **nœud racine `r_k`** du thème `abo_k`, écrasant leurs valeurs précédentes.
-  3. **Persistance globale :** aucune autre construction (`$pre`, `$post`, `$ins`, `$opn`, `$cls`, `$acc`, `$ans`, `$z`, prédications `$v`–`$isvo`, lectures ou écritures des loci `$l1`–`$l3`) ne réinitialise ni ne restaure `$t` ou `abo_actif`. C'est au locuteur de réaffirmer volontairement `$abo` (ex. `$abo $me`) pour reprendre la première personne ou revenir à un ancien protagoniste après une digression.
-  4. **Effet post-`$abo` sur `$z` :** dès le premier `$abo`, les deux pointeurs coïncident définitivement. Revenir à `$me` via `$abo $me` fait donc aussi pointer les arcs `about` des `$z` suivants vers `$me` (et non plus vers `$ctx` comme à $t_0$) ; pour replacer `abo_actif` sur la situation d'énonciation, il faut passer par `$abo $ctx` (qui place également `$t = $ctx`).
+  2. **Sur `$abo <X> [$e]` (et uniquement là, hors réinitialisation de contexte énonciatif) :** `$t` et `abo_actif` basculent tous deux vers le **nœud racine `r_k`** du thème `abo_k`, écrasant leurs valeurs précédentes.
+  3. **Persistance globale et portée sous `$opnmy` :** aucune autre construction (`$pre`, `$post`, `$ins`, `$opn`, `$acc`, `$ans`, `$z`, prédications `$v`–`$isvo`, lectures ou écritures des loci `$l1`–`$l3`) ne réinitialise ni ne restaure `$t` ou `abo_actif`. **Seule exception :** l'ouverture d'un contexte avec prise de rôle (`$opnmy`, section 2.3.2) réinitialise localement `$t` à `me_k` et `abo_actif` à `ctx_k` comme au début d'un discours, puis restaure les valeurs parentes à `$cls <clé>`.
+  4. **Effet post-`$abo` sur `$z` :** dès le premier `$abo` d'un même cadre énonciatif, les deux pointeurs coïncident définitivement. Revenir à `$me` via `$abo $me` fait donc aussi pointer les arcs `about` des `$z` suivants vers `$me` (et non plus vers `$ctx` comme à $t_0$) ; pour replacer `abo_actif` sur la situation d'énonciation, il faut passer par `$abo $ctx` (qui place également `$t = $ctx`).
 * **Vocatif et absence de « pioche » lexicale par `$z` :** le Nuudiri n'introduit aucune particule `$voc` dédiée. L'interpellation s'exprime par **`$abo $you <nom>`** (ex. `$abo $you Pierre $z bonjour`, 5 mots). `$abo` n'alimente aucun rôle argumental caché dans `$z` : `$abo pomme $z donner` reste une simple juxtaposition pragmatique, et les injonctions productives avec actant relèvent des schémas verbaux réguliers (`$osv pomme $a $you $a donner $e`, 7 mots, ou précédés de `$pre ordre`).
 
 ##### a) Chaîne thématique anonyme et retour explicite à `$me`
@@ -739,19 +739,27 @@ flowchart TD
     g2 -->|about @t3| you1
 ```
 
-#### 2.3.2. Les boîtes de contexte nommées (`$opn`, `$cls`)
-Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (une scène, un épisode, un récit, une hypothèse) sans recourir à des parenthèses anonymes difficiles à suivre à l'oral, le Nuudiri introduit une paire de macro-délimiteurs : **`$opn`** (*open*) et **`$cls`** (*close*).
+#### 2.3.2. Les boîtes de contexte nommées (`$opn`, `$opnmy`, `$cls`)
+Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (une scène, un épisode, un récit, une hypothèse ou une citation) sans recourir à des parenthèses anonymes difficiles à suivre à l'oral, le Nuudiri introduit une famille de macro-délimiteurs : deux constructeurs d'ouverture (**`$opn`** et **`$opnmy`**) et un destructeur unique (**`$cls`**).
 
-* **Clé sémantique obligatoire :** contrairement à la micro-clôture anonyme `$e` (qui ferme les schémas locaux `$svo`, `$x`, `$pre`, `$post`), `$opn` et `$cls` prennent obligatoirement en argument une **clé lexicale en un seul mot** ($\in L$) porteuse de sens (ex. : `enfance`, `rêve`, `récit`) :
-  ```text
-  $opn <clé> ... $cls <clé>
-  ```
+* **Clé sémantique obligatoire :** contrairement à la micro-clôture anonyme `$e` (qui ferme les schémas locaux `$svo`, `$x`, `$pre`, `$post`), `$opn`, `$opnmy` et `$cls` prennent obligatoirement en argument une **clé lexicale en un seul mot** ($\in L$) porteuse de sens (ex. : `enfance`, `rêve`, `récit`, `parole`).
+* **Deux constructeurs pour le même objet boîte `ctx_k` :**
 
+| Constructeur | Signature | Portée sur la VM à l'ouverture | Effet de `$cls <clé>` |
+| :--- | :--- | :--- | :--- |
+| **`$opn`** *(cadre événementiel)* | `$opn <clé> ... $cls <clé>` | Crée `ctx_k` et son ancre locale `$ctx` ; **hérite** de `$me`, `$you`, `$t` et `abo_actif` du parent. | Referme `ctx_k` et restaure `$ctx` du parent. |
+| **`$opnmy`** *(cadre énonciatif / prise de rôle)* | `$opnmy <clé> <loc> [$a <all>] [$e] ... $cls <clé>` | Crée `ctx_k`, `me_k` (lié à `<loc>`) et `you_k` (lié à `<all>`, ou ancre fraîche anonyme si absent) ; réinitialise **`$t ← me_k`** et **`abo_actif ← ctx_k`**. | Referme `ctx_k` et **restaure automatiquement** `($me, $you, $ctx, $t, abo_actif)` du cadre parent. |
+
+* **Prise de rôle (*role shift*) avec `$opnmy` :** inspiré du transfert personnel / *role shift* des langues signées (LSF, ASL), `$opnmy` (*open me-you*) modélise une citation directe ou une pensée rapportée comme un micro-discours autonome :
+  * **Évaluation préalable de l'en-tête :** `<loc>` et `<all>` sont évalués dans le **cadre parent** avant la bascule des ancres, ce qui autorise aussi bien l'inversion directe (`$opnmy r2 $you $a $me`) que la création et l'épinglage de loci à la volée (`$opnmy parole Pierre $l1 $a Marie $l2`).
+  * **Bascule sur le Tableau Noir :** `me_k` et `you_k` sont deux nœuds locaux distincts reliés par des arcs **`locuteur`** et **`allocutaire`** figés à `@t_i` vers `<loc>` et `<all>`. Si `<all>` est omis, `you_k` demeure une ancre locale anonyme libre (complétable par $E_{\text{sem}}$ / $E_{\text{corp}}$).
+  * **Loi d'élision du `$e` d'en-tête (identique à `$abo` et à la triade unaire) :** après `<clé>` (toujours 1 lexème $\in L$), le premier slot `<loc>` s'ouvre sans `$a`. La clôture `$e` finale d'en-tête est **élidable** devant toute particule de $P$ exclue du slot (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$opnmy`, `$cls`, `$pre`, `$post`, `$ins`) et **obligatoire** uniquement devant un lexème nu ($\in L$) ou un locus autonome (`$l1`–`$l3`) ouvrant le corps.
+  * **Perméabilité des loci :** `$l1`, `$l2`, `$l3` restent globaux et traversent librement les boîtes `$opn` et `$opnmy`.
 * **Rappel à la volée par `$lst $ctx <clé>` (sans table de registres) :** aucune table associative ni aucune promesse `$new $ctx <clé>` ne sont maintenues pour les boîtes de contexte. Dès que `$cls <clé>` referme la boîte `ctx_k`, celle-ci reste simplement tracée dans l'historique horodaté du Tableau Noir et peut être rappelée ultérieurement via **`$lst $ctx <clé>`** (section 2.2.1), puis éventuellement épinglée dans un locus.
-* **Emboîtement maîtrisé :** les contextes peuvent s'emboîter (une boîte de contexte peut en contenir une autre), bien que la profondeur d'emboîtement soit encouragée à rester faible pour préserver la lisibilité cognitive. L'usage de clés sémantiques évite de compter les niveaux : le locuteur associe naturellement chaque `$cls <clé>` au `$opn <clé>` correspondant.
+* **Emboîtement maîtrisé :** les contextes peuvent s'emboîter (une boîte de contexte peut en contenir une autre, y compris une citation dans une citation), bien que la profondeur d'emboîtement soit encouragée à rester faible pour préserver la lisibilité cognitive. L'usage de clés sémantiques évite de compter les niveaux : le locuteur associe naturellement chaque `$cls <clé>` au `$opn` ou `$opnmy <clé>` correspondant.
 * **Caractère optionnel :** pour des prédications simples et autonomes, l'encadrement `$opn ... $cls` n'est pas nécessaire.
 
-> **Énoncé cible :** « [Début journée] J'ai mangé une pomme. [Début rêve] Un chien volait. [Fin rêve] [Fin journée] J'aime ce rêve. »
+> **Énoncé cible (`$opn` simple) :** « [Début journée] J'ai mangé une pomme. [Début rêve] Un chien volait. [Fin rêve] [Fin journée] J'aime ce rêve. »
 
 * *Ouverture de `journée` :* `$opn journée`
 * *Prédication 1 :* `$svo $me $a manger $a pomme $e`
@@ -908,11 +916,11 @@ Le constructeur préfixe **`$z`** (pour *zéro argument syntaxique*, en prolonge
 $z <lexème>
 ```
 * **Strictement auto-clos et non qualifiable :** `$z` consomme exactement **un seul lexème** ($\in L$), ne prend ni séparateur `$a`, ni clôture `$e`, et n'accepte pas de qualification interne (`qual`). L'intensification, la modalisation ou le rattachement d'un motif passent par la triade `$pre` / `$post` / `$ins` (`$z merci $post beaucoup`, `$z attention $post cause $a voiture $e`), dont l'opérateur unaire reste lui-même qualifiable (`$z merci $post beaucoup vraiment`).
-* **Représentation compacte, arc `about` et horodatage honnête :** sur le Tableau Noir, `$z <lexème>` crée une boîte réifiée opaque `g_k @t_i` contenant un unique nœud atomique `n_j(<lexème> @t_i)`, sans arc actanciel interne, et trace un arc pragmatique **`about @t_i`** de `g_k` vers le sommet actuellement désigné par **`abo_actif`** (`$ctx` avant tout `$abo`, ou le nœud racine `r_j` du dernier `$abo`, figé à `@t_i`). L'horodatage pragmatique n'enregistre donc que le mot effectivement prononcé, sans injecter de nœuds ou d'arcs fantômes invisibles. Lorsqu'un `$z bonjour` est énoncé sans `$abo $you <nom>`, la résolution fine du destinataire relève des couches $E_{\text{sem}}$ et $E_{\text{corp}}$ (section 1.1).
+* **Représentation compacte, arc `about` et horodatage honnête :** sur le Tableau Noir, `$z <lexème>` crée une boîte réifiée opaque `g_k @t_i` contenant un unique nœud atomique `n_j(<lexème> @t_i)`, sans arc actanciel interne, et trace un arc pragmatique **`about @t_i`** de `g_k` vers le sommet actuellement désigné par **`abo_actif`** (`$ctx` avant tout `$abo`, ou le nœud racine `r_j` du dernier `$abo` du cadre actif, figé à `@t_i`). L'horodatage pragmatique n'enregistre donc que le mot effectivement prononcé, sans injecter de nœuds ou d'arcs fantômes invisibles. Lorsqu'un `$z bonjour` est énoncé sans `$abo $you <nom>`, la résolution fine du destinataire relève des couches $E_{\text{sem}}$ et $E_{\text{corp}}$ (section 1.1).
 * **Interactions avec `$e` et `$esto` :**
   * Comme `$z` $\in P$, un `$pre` unaire placé devant peut élider son `$e` (`$pre urgence $z attention`, `$pre ironie $z merci`).
   * Comme `$z` est clos dès la lecture de son unique lexème, il n'exige aucun `$e` même devant un syntagme nominal nu (`$z merci homme petit` est sans ambiguïté), et un bloc `$pre`/`$post`/`$ins` binaire encadrant un `$z` se ferme par un seul `$e` (sans `$ee`).
-  * En l'absence de `$e` final, `$esto $l_i` ne s'applique pas directement à `$z` ; pour mémoriser un acte `$z` en vue d'une reprise (par exemple une citation directe), on l'encadre par `$opn <clé> $z <lexème> $cls <clé>`, puis on le rappelle via `$lst $ctx <clé>` (éventuellement épinglé dans un locus : `$lst $ctx <clé> $l1`).
+  * En l'absence de `$e` final, `$esto $l_i` ne s'applique pas directement à `$z` ; pour mémoriser un acte `$z` en vue d'une reprise (par exemple une citation directe), on l'encadre par `$opn <clé> $z <lexème> $cls <clé>` ou **`$opnmy <clé> <loc> [$a <all>] $z <lexème> $cls <clé>`**, puis on le rappelle via `$lst $ctx <clé>` (éventuellement épinglé dans un locus : `$lst $ctx <clé> $l1`).
 
 ##### c) Lien avec le lexique : non-dépliement et garde-fous
 À l'inverse des 4 contractions syntaxiques de la section 2.2.3 (qui ne dépendent que de `P` et se décomposent mécaniquement) et du délimiteur primitif `$esto`, **`$z <lexème>` n'est jamais déplié dans le graphe du Tableau Noir**. Ce choix garantit que le graphe reste strictement **structural et pragmatique**, sans imposer de décomposition sémantique arbitraire (par ex. choisir entre `$svo $me $a saluer $a $you $e` et `$pre souhait $sv $you $a bien $e` pour *« Bonjour »*).
@@ -929,7 +937,7 @@ Afin de préserver la platitude linéaire et de bloquer toute récursivité cach
 * **Interdit dans les schémas prédicatifs (`$v`–`$isvo`), dans `$abo` et dans `$ans` :** `$z` produit une boîte d'acte complet et non un actant nominal. *(Face à une question directe, les réponses courtes `$ans oui $e` / `$ans non $e` restent distinctes de `$z` grâce à leur arc `bind`.)*
 * **Interdit à l'intérieur d'un autre `$z` :** garanti structurellement, `$z` n'admettant qu'un unique lexème de `L`.
 * **Autorisé au niveau racine :** tout énoncé autonome (`$z bonjour`, `$z attention`).
-* **Autorisé dans une boîte de contexte (`$opn ... $cls`) :** permet de capturer un acte pour le rappeler via `$lst $ctx <clé>` ou rapporter une formule en discours direct (`$opn salut $z bonjour $cls salut`, puis `$svoi Pierre $a dire $a $lst $ctx salut $a Marie $e`).
+* **Autorisé dans une boîte de contexte (`$opn` / `$opnmy ... $cls`) :** permet de capturer un acte pour le rappeler via `$lst $ctx <clé>` ou rapporter une formule en discours direct avec ses véritables repères déictiques (`$opnmy salut $l1 $a $l2 $z bonjour $cls salut`, puis `$svoi $l1 $a dire $a $lst $ctx salut $a $l2 $e`).
 * **Autorisé sous l'accumulateur plat (`$acc`) :** s'enchaîne sans parenthèse ouverte (`$acc suite $z attention $acc suite $pre ordre $sv $you $a freiner $e`, *« Attention, puis freine ! »*).
 * **Autorisé avec la triade (`$pre`, `$post`, `$ins`) des deux côtés :**
   * *En boîte cible :* `$z merci $post beaucoup vraiment`, `$pre urgence $z attention`, `$z attention $post cause $a voiture $e`.
@@ -944,7 +952,7 @@ Afin de préserver la platitude linéaire et de bloquer toute récursivité cach
 | **Évaluatifs et interjections** | `$z bravo`, `$z dommage`, `$z zut` | Prise de position affective portant sur `$ctx`. |
 | **Signaux et injonctions formulaires** | `$z attention`, `$z silence`, `$z stop`, `$z courage` | Alerte ou injonction figée sans actant lexical. |
 | **Enchaînement / causalité** | `$pre cause $a $z attention $e $sv $me $a freiner $e` | Boîte `$z` rattachée par `cause` à une prédication. |
-| **Discours rapporté / capture** | `$opn salut $z bonjour $cls salut` | Boîte rappelable par `$lst $ctx salut` (faute de `$esto`). |
+| **Discours rapporté / capture** | `$opnmy salut $l1 $a $l2 $z bonjour $cls salut` | Boîte rappelable par `$lst $ctx salut` (`abo_actif` localisé sur `ctx_k`). |
 | **Formule adressée (vocatif)** | `$abo $you Pierre $z bonjour` | Arc `about` → `$you` (qualifié épisodiquement par `Pierre`, section 2.3.1.c). |
 
 **Exemple 1 — Acte formulaire nuancé par `$post` unaire qualifié :**
@@ -1080,7 +1088,7 @@ Alors que le `$e` final est **toujours obligatoire en régime binaire**, la form
 
 1. **Élision devant toute particule grammaticale ($\in P$) :**
    * Pour **`$pre <op> [$e]`**, le `$e` est **toujours élidable** devant le bloc principal ou devant un autre `$pre`, puisque ceux-ci débutent obligatoirement par une particule de $P$ (`$v`, `$svo`, `$z`, `$pre`…).
-   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule de $P$ (autre `$post`, nouvelle phrase `$svo`/`$z`/`$abo`/`$acc`/`$opn`, fermeture `$cls`, ou ancre `$t` / locus `$l1`–`$l3` ouvrant un syntagme autonome comme `$t fatigué` ou `$l1 fatigué`).
+   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule de $P$ (autre `$post`, nouvelle phrase `$svo`/`$z`/`$abo`/`$acc`/`$opn`/`$opnmy`, fermeture `$cls`, ou ancre `$t` / locus `$l1`–`$l3` ouvrant un syntagme autonome comme `$t fatigué` ou `$l1 fatigué`).
 2. **Élision en fin de tour de parole :** à la fin d'un énoncé isolé, le `$e` final d'un `$post` unaire peut être omis sans ambiguïté.
 3. **Maintien obligatoire de `$e` devant un lexème nu ($\in L$) :** après un `$post` ou `$ins` unaire, le `$e` reste **obligatoire** uniquement si l'énoncé suivant commence directement par un lexème ($\in L$), c'est-à-dire une chaîne de qualification autonome dont l'encadrement `$x ... $e` a été élidé (`homme petit`). À défaut, le locuteur peut rétablir `$x` sur le syntagme suivant (`$v pleuvoir $e $post probable très $e homme petit` ou `$v pleuvoir $e $post probable très $x homme petit $e`).
 4. **Contraction `$ee` :** lorsqu'une proposition terminée par un `$post` unaire explicite est enchâssée dans un bloc binaire, les deux clôtures consécutives se contractent en **`$ee`**.
@@ -1111,9 +1119,9 @@ flowchart TD
 ---
 
 #### 2.4.3. Portée globale sur un contexte par incise (`$ins`)
-À l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>`), le constructeur **`$ins`** (*insert*) qualifie ou modalise **l'ensemble de la scène** en pointant directement vers l'ancre interne **`([$ctx])`** du contexte actif le plus interne.
+À l'intérieur d'une boîte de contexte ouverte (`$opn <clé> ... $cls <clé>` ou `$opnmy <clé> ... $cls <clé>`), le constructeur **`$ins`** (*insert*) qualifie ou modalise **l'ensemble de la scène** en pointant directement vers l'ancre interne **`([$ctx])`** du contexte actif le plus interne.
 
-* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les incises `$ins` (binaires ou unaires) peuvent être énoncées **avant**, **après**, ou **entrelacées** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn`, la Machine Virtuelle rattache immédiatement chaque `$ins` sans tampon d'attente.
+* **Placement libre (entrelacement) :** contrairement à `$pre`/`$post` qui encadrent une prédication unique, les incises `$ins` (binaires ou unaires) peuvent être énoncées **avant**, **après**, ou **entrelacées** avec les prédications principales du contexte. Comme la boîte de contexte existe déjà dès `$opn` / `$opnmy`, la Machine Virtuelle rattache immédiatement chaque `$ins` sans tampon d'attente.
 
 > **Énoncé cible :** « [Début balade] Dimanche dernier, j'ai marché. Il pleuvait. J'ai vu un cerf. C'était dans une grande forêt. [Fin balade] »
 
@@ -1166,7 +1174,7 @@ flowchart TD
 Les constructions qui suivent n'introduisent aucun mot-clé supplémentaire dans la Machine Virtuelle : elles résultent directement de la combinaison des mécanismes définis en section 2, sans jamais calquer l'enchâssement de surface des langues naturelles.
 
 ### 3.1. Les propositions complétives (proposition en place d'actant)
-Le Nuudiri ne reproduit pas l'enchâssement de surface des complétives françaises (*« que… »*). Une proposition jouant le rôle de sujet ou d'objet est traitée comme une **boîte réifiée** référencée par un arc `coref` (via `$esto` pour une proposition unique, ou `$opn ... $cls` pour un contenu multi-phrases), selon plusieurs ordres pragmatiques :
+Le Nuudiri ne reproduit pas l'enchâssement de surface des complétives françaises (*« que… »*). Une proposition jouant le rôle de sujet ou d'objet est traitée comme une **boîte réifiée** référencée par un arc `coref` (via `$esto` pour une proposition unique, ou `$opn`/`$opnmy ... $cls` pour un contenu multi-phrases), selon plusieurs ordres pragmatiques :
 
 #### a) Ordre anaphorique : contenu d'abord (`$esto` → `$l1`)
 > **Énoncé cible :** « Je pense qu'un chien vole. »
@@ -1353,3 +1361,32 @@ La séparation entre qualification interne (`qual`) et modification propositionn
   ```text
   $pre non $svo Pierre $a manger $a pomme $e
   ```
+
+---
+
+### 3.4. Discours rapporté direct et prise de rôle (`$opnmy`)
+Grâce à `$opnmy` (section 2.3.2), le discours rapporté direct bascule simultanément `$me`, `$you`, `$ctx`, `$t` et `abo_actif` sans aucune variable supplémentaire ni réinitialisation manuelle à la fermeture.
+
+#### a) Citation directe avec épinglage des loci dans l'en-tête
+> **Énoncé cible :** « Pierre a dit à Marie : "Je te donne un livre." »
+
+```text
+$opnmy parole Pierre $l1 $a Marie $l2
+$svoi $me $a donner $a livre $a $you $e
+$cls parole
+$svoi $l1 $a dire $a $lst $ctx parole $a $l2 $e
+```
+*(Les expressions `Pierre $l1` et `Marie $l2` sont évaluées dans le cadre parent avant la bascule : les loci `$l1` et `$l2` restent donc disponibles après `$cls parole` pour attribuer la parole à Pierre et Marie.)*
+
+#### b) Citations directes imbriquées (restauration automatique par `$cls`)
+> **Énoncé cible :** « Pierre m'a dit : "Marie m'a dit : ‘Je pars !’ Et je reste." »
+
+```text
+$opnmy p1 Pierre $l1 $a $me
+  $opnmy p2 Marie $l2 $a $me
+    $sv $me $a partir $e
+  $cls p2
+  $sv $me $a rester $e
+$cls p1
+```
+À la fermeture `$cls p2`, le quintuplet `($me, $you, $ctx, $t, abo_actif)` revient automatiquement sur `p1` (Pierre parle au narrateur) ; à la fermeture `$cls p1`, il revient au cadre racine du narrateur.
