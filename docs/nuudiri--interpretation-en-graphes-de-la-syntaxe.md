@@ -17,8 +17,8 @@ Le **Nuudiri** est une langue construite conçue selon une démarche d'ingénier
 * **Auto-ségrégation morphologique :** La phonologie et la morphologie (schémas $M_1$ à $M_4$ décrits dans un [document dédié](./nuudiri--une-morphologie-isolant-automatiquement-les-mots.md)) garantissent l'isolation automatique des mots dans le flux sonore.
 * **Partition syntaxique orthogonale ($W = P \sqcup L$) :** Indépendamment de la classification morphologique ($M_1$–$M_4$), le vocabulaire $W$ du Nuudiri se partitionne en deux ensembles disjoints : l'inventaire fermé des **particules grammaticales ($P$)**, repérées par le préfixe `$` (`$svo`, `$a`, `$e`, `$pre`, `$oth`, `$prv`, etc.), et l'inventaire ouvert des **lexèmes ($L$)** porteurs de contenu sémantique (noms, verbes, qualificatifs, relations, opérateurs et clés). Aucun mot de $L$ ne peut être homophone d'une particule de $P$.
 * **Invariabilité morphologique :** Les lexèmes de $L$ sont strictement invariables ; toute relation grammaticale est portée par la structure.
-* **Périmètre grammatical strict (arcs et référents de discours) :** La grammaire du Nuudiri ($E_{\text{gram}}$) a pour mandat exclusif de déterminer la **topologie des arcs** et la **gestion des référents de discours** (instanciation de nouveaux nœuds et coréférence vers des nœuds existants). Elle reste strictement aveugle au lexique et s'arrête devant la sémantique lexicale (ex. distinction massif/dénombrable) ainsi que devant la valeur de vérité.
-* **Non-ambiguïté syntaxique et grammaticale :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations entre les entités décrites.
+* **Périmètre grammatical strict (arcs et référents de discours) :** La grammaire du Nuudiri ($E_{\text{gram}}$) détermine exclusivement la **topologie des arcs** et la **gestion des référents de discours** (instanciation de nouveaux nœuds, coréférence et promesses : *« s'agit-il d'une nouvelle instance, d'une instance déjà posée ou d'une instance promise ? »*). Elle reste strictement aveugle au lexique et s'arrête devant la sémantique lexicale (ex. distinction massif/dénombrable) ainsi que devant la valeur de vérité (même si le locuteur s'appuie sur le lexique pour valider l'usage des valences ou de `$z`).
+* **Non-ambiguïté syntaxique et grammaticale :** Chaque énoncé possède une dérivation unique et une interprétation déterministe sur le plan grammatical, c'est-à-dire quant aux relations et aux coréférences entre les entités décrites.
 * **Arguments implicites et ancre thématique :** Une ancre thématique mobile (`$t`, initialisée à `$me` et réaffectée par `$abo`, ou réinitialisée localement à l'ouverture d'un contexte énonciatif `$opnmy`) ainsi qu'une mémoire implicite par tête lexicale (`$oth`, `$prv`) assurent l'économie d'effort sans consulter le lexique. Les autres inférences implicites (ellipses contextuelles, gestuelle, savoirs partagés) relèvent des couches sémantique et corporelle cohabitant sur le Tableau Noir (section 1.1), hors du champ strict de la Machine Virtuelle grammaticale.
 * **Délimitation explicite des schémas :** Utilisation de particules en préposition (constructeurs), en postposition interne (séparateurs d'arguments `$a`) et en postposition finale (clôtures `$e` et `$esto`).
 * **Limitation de la récursivité :** La syntaxe privilégie des mécanismes linéaires et contextuels pour éviter l'empilement récursif de schémas emboîtés, tout en conservant la capacité de représenter des structures complexes. Il ne s'agit pas de faire parler les locuteurs dans un langage de programmation à la Lisp ! Toutefois, certains emboîtements bien définis et limités sont permis, là encore, pour soutenir un principe d'économie d'effort des locuteurs.
@@ -40,9 +40,9 @@ Notre guide historique pour cette modélisation — bien que nous nous en écart
 
 L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $\mathcal{U} = (V, E, \mathcal{G})$ composé de :
 * **Nœuds atomiques ($v \in V$) :** Représentent des concepts, des entités ou des prédicats instanciés (ex. : `manger`, `homme`, `pomme`). Chaque instanciation crée un identifiant unique (`n1`, `n2`, etc.), permettant de distinguer deux occurrences d'un même concept ou de pointer plusieurs fois vers la même instance. Pour les têtes lexicales d'actants et de thèmes `$abo`, la coréférence vers la dernière instance est active par défaut, et `$oth` force l'allocation d'une nouvelle instance (section 2.2.1).
-* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant ou un acte à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`sujet`, `objet`, `tiers`, `self`, `selves`, `qual`, `membre`, `mod`, `bind`, `about`, `locuteur`, `allocutaire`, `<relation>`, etc.). Sur le Tableau Noir, trois couches disjointes coexistent selon la source d'écriture ($E = E_{\text{gram}} \sqcup E_{\text{sem}} \sqcup E_{\text{corp}}$) :
-  * **$E_{\text{gram}}$ (machine grammaticale, objet du présent document) :** déterministe, sans pile syntaxique et strictement aveugle au lexique sur $W = P \sqcup L$. Elle regroupe les *arcs directs* posés explicitement par la syntaxe et les *arcs de coréférence ou de résolution* (`coref`, `bind`) déduits mécaniquement (`$oth`, `$prv`, `$lst`, `$l1`–`$l3`, `$new`, `$t`, `$ans`, `$opnmy`).
-  * **$E_{\text{sem}}$ (machine sémantique et pragmatique, hors champ syntaxique) :** complète le graphe à partir du lexique (dont les gloses 0-aires de `$z`), des connaissances encyclopédiques et des implicatures conversationnelles.
+* **Arcs orientés et étiquetés ($e \in E$) :** Relient un nœud régissant ou un acte à un élément subordonné (nœud ou sous-graphe) en précisant sa fonction (`subj`, `obj`, `iobj`, `self`, `selves`, `qual`, `mem`, `mod`, `bind`, `about`, `spk`, `addr`, `<relation>`, etc.). Les étiquettes grammaticales fixes de la Machine Virtuelle sont notées en anglais abrégé ; les étiquettes issues directement du lexique (`<relation>`) conservent la langue du lexique. Sur le Tableau Noir, trois couches disjointes coexistent selon la source d'écriture ($E = E_{\text{gram}} \sqcup E_{\text{sem}} \sqcup E_{\text{corp}}$) :
+  * **$E_{\text{gram}}$ (machine grammaticale, objet du présent document) :** déterministe, sans pile syntaxique (hors caches référentiels bornés `($oth, $prv)`) et strictement aveugle au lexique sur $W = P \sqcup L$. Elle regroupe les *arcs directs* posés explicitement par la syntaxe et les *arcs de coréférence ou de résolution* (`coref`, `bind`) déduits mécaniquement (`$oth`, `$prv`, `$lst`, `$l1`–`$l3`, `$new`, `$t`, `$ans`, `$opnmy`), ainsi que le marquage pragmatique de raté/lapsus (`slip`, émis par `$fix`).
+  * **$E_{\text{sem}}$ (machine sémantique et pragmatique, hors champ syntaxique) :** complète le graphe à partir du lexique (dont les gloses 0-aires de `$z`), des connaissances encyclopédiques et des implicatures conversationnelles ; elle conserve la visibilité des éléments marqués `slip`.
   * **$E_{\text{corp}}$ (communication corporelle et prosodique, hors champ syntaxique) :** intègre le regard, le geste de pointage, la posture et l'intonation (par exemple identifier physiquement l'allocutaire ou résoudre le destinataire d'un salut nu `$z bonjour`).
   * *Cohabitation :* les couches hors champ complètent un graphe grammatical sous-spécifié sans le réécrire silencieusement ; une éventuelle tension (ironie, sous-entendu, lapsus) reste ainsi lisible comme écart entre couches.
 * **Graphes emboîtés ($g \in \mathcal{G}$) :** Un sous-graphe délimité (une « boîte » sur le tableau noir) regroupant un ensemble de nœuds et d'arcs.
@@ -52,16 +52,18 @@ L'univers grammatical sur le tableau noir est un graphe orienté hiérarchique $
   * **`$me` :** déictique désignant le locuteur courant (au niveau racine à $t_0$, ou l'ancre locale `me_k` dans un contexte `$opnmy`, section 2.3.2).
   * **`$you` :** déictique désignant l'allocutaire courant (singulier ou pluriel), toujours distinct de `$me` dans la Machine Virtuelle (dans un monologue où l'on s'adresse à soi-même, l'identification physique relève de $E_{\text{sem}}$ / $E_{\text{corp}}$). Il est réinstancié localement en `you_k` dans un contexte `$opnmy`. `$you` peut servir de tête d'une chaîne de qualification ou d'un agrégat (ex. `$you deux`, `$abo $you Pierre`, `$me $set $you` pour un « nous » inclusif) ; toute qualification posée sur `$you` est **épisodique** (valide à `@t_k` / dans sa boîte `abo_k`) et ne rebaptise pas durablement l'ancre permanente pour la suite du discours.
   * **`$ctx` :** ancre contextuelle permanente présente dès l'ouverture du discours (désignant par défaut la situation d'énonciation courante « ici et maintenant »), et réinstanciée localement à l'ouverture de chaque boîte de contexte (`$opn ... $cls` ou `$opnmy ... $cls`) pour recevoir les prédicats avalents (`$v`) et les circonstants de portée globale (`$ins`).
-  * **Cache LIFO global par tête lexicale (`$oth`, `$prv`) :** pour chaque lexème apparaissant comme tête d'actant (`$v`–`$svoi`) ou tête thématique d'`$abo`, la Machine Virtuelle maintient une pile LIFO globale de profondeur 2 (section 2.2.1), perméable à tous les contextes et jamais purgée automatiquement.
+  * **Piles LIFO par lexème (`$oth`, `$prv`) :** pour chaque lexème utilisé comme tête d'actant (dans `$v`–`$isvo`) ou tête lexicale de `$abo`, la Machine Virtuelle maintient une pile LIFO globale de **profondeur 2** (section 2.2.1), perméable à travers tous les contextes (`$opn`, `$opnmy`) et jamais réinitialisée.
   * **`$l1`, `$l2`, `$l3` :** trois **loci référentiels mobiles** (inspirés des langues signées, section 2.2.3), **initialisés vides à $t_0$**, recyclables à volonté pour suivre jusqu'à trois actants, agrégats ou propositions réifiées en parallèle sans inventer de clés lexicales. Les loci restent globaux et traversent les frontières des contextes `$opn` et `$opnmy`.
   * **`$t` :** ancre thématique mobile globale, **initialisée à `$me` à $t_0$** et réaffectée **uniquement** par `$abo` (vers le nœud racine `r_k` du thème énoncé), ou réinitialisée à `me_k` dans un contexte énonciatif `$opnmy` puis restaurée à `$cls`.
   * **`abo_actif` *(état interne non lexicalisé)* :** cible des arcs pragmatiques `about` émis par `$z`. Il est **initialisé à `$ctx` à $t_0$** (jamais vide), aligné sur le même nœud racine `r_k` que `$t` dès le premier `$abo`, et réinitialisé à `ctx_k` dans un contexte énonciatif `$opnmy` puis restauré à `$cls`. Tout arc `coref` issu de `$t`, du cache LIFO ou d'un locus `$l1`–`$l3` comme tout arc `about` issu de `$z` est figé à l'instant `@t_k` sur le sommet résolu à cet instant (jamais sur un pointeur mutable).
+  * **État `suspect` (après `$fix`) :** un locus `$l_i`, `$t`, `abo_actif` ou un sommet de pile `($oth, $prv)` modifié par une unité marquée `slip` bascule à l'état `suspect` (section 2.3.6) ; toute lecture déclenche une erreur jusqu'à réécriture explicite (ou nouvel empilement pour la pile).
 
 ### 1.2. Horodatage pragmatique et règles de traçage
 Afin de capturer la dynamique pragmatique du discours (progression thématique, ajouts tardifs, focus d'attention et récence), chaque opération élémentaire effectuée sur le Tableau Noir reçoit une **étiquette temporelle discrète** ($t_0, t_1, t_2, \dots \in \mathbb{N}$) correspondant à l'horloge des actes d'énonciation (à ne pas confondre avec le temps grammatical interne à l'énoncé) :
 * **Création d'un nœud ($v@t_k$) :** enregistre l'instant d'introduction du référent dans le discours.
 * **Pose d'un arc direct ou de coréférence ($e@t_k$) :** enregistre l'instant où la relation est assertée ou résolue.
 * **Mise en boîte ($g@t_k$) :** enregistre l'instant où un ensemble d'éléments est encapsulé en un sous-graphe réifié.
+* **Marquage de raté / lapsus (`slip @t_k`) :** le Tableau Noir fonctionne en **ajout seul (*append-only*)**. Une auto-réparation `$fix` (section 2.3.6) n'efface aucun nœud, arc ni boîte : elle y appose l'étiquette pragmatique `slip @t_k`, préservant intégralement la chronologie énonciative.
 
 Ce modèle de temps discret induit un **ordre total** sur les étapes de construction du graphe, permettant aux interlocuteurs de conserver la trace exacte du cheminement discursif.
 
@@ -78,34 +80,34 @@ Le jeu d'instructions du Nuudiri s'organise en quatre couches fonctionnelles : l
 ##### Principes d'architecture et choix de conception
 Plutôt que d'associer chaque verbe du lexique à une signature positionnelle rigide à 4 ou 5 places (comme en Lojban), le Nuudiri organise la prédication autour d'un **noyau fermé de classes relationnelles** fondé sur six décisions :
 
-1. **Plafonnement à 3 actants maximum (ergonomie cognitive) :** à l'instar de la grammaire de dépendance de Tesnière et de la majorité des langues naturelles, un verbe ne régit jamais plus de **3 actants** (`sujet`, `objet`, `tiers`). Cette borne évite d'avoir à mémoriser l'ordre de slots périphériques en mémoire de travail.
+1. **Plafonnement à 3 actants maximum (ergonomie cognitive) :** à l'instar de la grammaire de dépendance de Tesnière et de la majorité des langues naturelles, un verbe ne régit jamais plus de **3 actants** (`subj`, `obj`, `iobj`). Cette borne évite d'avoir à mémoriser l'ordre de slots périphériques en mémoire de travail.
 2. **Complétude expressive par circonstants (`$pre` / `$post`) :** au-delà de 3 participants (contrepartie d'un échange, instrument, bénéficiaire secondaire), les éléments supplémentaires sont rattachés à la boîte prédicative réifiée via des circonstants nommés par un lexème (`contre`, `moyen`, etc.).
 3. **Génération déterministe et limitée des variantes :** dans chaque classe, les variantes s'obtiennent par une loi unique — **promouvoir un constituant en position 1 tout en préservant l'ordre relatif des autres** — ce qui contient le nombre de mots-clés grammaticaux tout en modulant le relief pragmatique et en débloquant les contractions (`$at`, `$ata`, `$ate`).
-4. **Distinction topologique des arcs :** les étiquettes d'arcs (`sujet`, `objet`, `tiers`, `self`, `selves`) garantissent que chaque valence produit un graphe distinct et non ambigu, sans recourir à des arcs parallèles entre deux mêmes sommets.
+4. **Distinction topologique des arcs :** les étiquettes d'arcs (`subj`, `obj`, `iobj`, `self`, `selves`) garantissent que chaque valence produit un graphe distinct et non ambigu, sans recourir à des arcs parallèles entre deux mêmes sommets.
 5. **Loi générale de fusion d'actants (`self` et `selves`) :** les voix réfléchie (`self`) et réciproque (`selves`) opèrent comme une transformation uniforme par identification de rôles :
    * sur une base **divalente** (`s`, `o`), elles fusionnent `s` et `o` sans objet externe (`$ssv`, `$msv`) ;
-   * sur une base **trivalente** (`s`, `o`, `i`), elles fusionnent `s` et le tiers actant `i` tout en conservant un `objet` externe (`$ssvo`, `$msvo`).
+   * sur une base **trivalente** (`s`, `o`, `i`), elles fusionnent `s` et le tiers actant `i` tout en conservant un objet externe (`$ssvo`, `$msvo`).
 6. **Économie lexicale par polysémie valencielle :** un même lexème verbal invariable (`parler`, `laver`, `aider`, `acheter`) modifie son interprétation actancielle selon le constructeur qui l'encadre (intransitif, transitif, réfléchi ou réciproque).
 
 ##### Vue d'ensemble des 8 classes prédicatives (20 constructeurs)
 
 | Classe de valence | Canonique | Variantes (promotion en 1) | Étiquettes d'arcs | Exemple |
 | :--- | :--- | :--- | :--- | :--- |
-| **0 actant (Avalent)** | **`$v`** | — | `sujet` → `$ctx` | `$v pleuvoir $e` |
-| **1 actant (Monovalent)** | **`$sv`** | **`$vs`** | `sujet` | `$sv Paul $a parler $e` |
+| **0 actant (Avalent)** | **`$v`** | — | `subj` → `$ctx` | `$v pleuvoir $e` |
+| **1 actant (Monovalent)** | **`$sv`** | **`$vs`** | `subj` | `$sv Paul $a parler $e` |
 | **Réfléchi intransitif ($s = o$)** | **`$ssv`** | **`$vss`** | `self` | `$ssv Paul $a laver $e` |
 | **Réciproque intransitif ($s \leftrightarrow o$)** | **`$msv`** | **`$vms`** | `selves` ($\times n$) | `$msv Paul $a Marie $a aider $e` |
-| **2 actants asymétriques** | **`$svo`** | **`$vso`**, **`$osv`** | `sujet`, `objet` | `$svo homme $a manger $a pomme $e` |
-| **Réfléchi transitif ($s = i$)** | **`$ssvo`** | **`$vsso`**, **`$ossv`** | `self`, `objet` | `$ssvo Paul $a acheter $a livre $e` |
-| **Réciproque transitif ($s \leftrightarrow i$)** | **`$msvo`** | **`$vmso`**, **`$omsv`** | `selves` ($\times n$), `objet` | `$msvo Pierre $a Marie $a échanger $a livre $e` |
-| **3 actants (Ditransitif)** | **`$svoi`** | **`$vsoi`**, **`$osvi`**, **`$isvo`** | `sujet`, `objet`, `tiers` | `$svoi Pierre $a donner $a livre $a Marie $e` |
+| **2 actants asymétriques** | **`$svo`** | **`$vso`**, **`$osv`** | `subj`, `obj` | `$svo homme $a manger $a pomme $e` |
+| **Réfléchi transitif ($s = i$)** | **`$ssvo`** | **`$vsso`**, **`$ossv`** | `self`, `obj` | `$ssvo Paul $a acheter $a livre $e` |
+| **Réciproque transitif ($s \leftrightarrow i$)** | **`$msvo`** | **`$vmso`**, **`$omsv`** | `selves` ($\times n$), `obj` | `$msvo Pierre $a Marie $a échanger $a livre $e` |
+| **3 actants (Ditransitif)** | **`$svoi`** | **`$vsoi`**, **`$osvi`**, **`$isvo`** | `subj`, `obj`, `iobj` | `$svoi Pierre $a donner $a livre $a Marie $e` |
 
 ---
 
 ##### a) Prédicats avalents : `$v` (ancrage sur `$ctx`)
 > **Énoncé cible :** « Il pleut. »
 
-Les phénomènes météorologiques ou situationnels sans actant lexicalisé utilisent le constructeur **`$v`** (sans séparateur `$a`). Le verbe instancié branche directement un arc `sujet` vers l'ancre contextuelle active **`$ctx`** (la situation d'énonciation par défaut, ou le `$ctx` local d'une boîte `$opn ... $cls` / `$opnmy ... $cls`).
+Les phénomènes météorologiques ou situationnels sans actant lexicalisé utilisent le constructeur **`$v`** (sans séparateur `$a`). Le verbe instancié branche directement un arc `subj` vers l'ancre contextuelle active **`$ctx`** (la situation d'énonciation par défaut, ou le `$ctx` local d'une boîte `$opn ... $cls` / `$opnmy ... $cls`).
 
 * *Syntaxe :* `$v pleuvoir $e` (3 mots)
 * *Chronologie :* `pleuvoir` est instancié (`@t1`) et immédiatement relié à `$ctx` (`@t1`). La clôture `$e` encapsule `g1 @t2`.
@@ -113,7 +115,7 @@ Les phénomènes météorologiques ou situationnels sans actant lexicalisé util
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t2 - Schéma $v"]
-        v1(v1 pleuvoir @t1) -->|sujet @t1| ctx([$ctx])
+        v1(v1 pleuvoir @t1) -->|subj @t1| ctx([$ctx])
     end
 ```
 
@@ -126,14 +128,14 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t3 - Schéma $sv"]
-        v1(v1 parler @t2) -->|sujet @t2| n1(n1 Paul @t1)
+        v1(v1 parler @t2) -->|subj @t2| n1(n1 Paul @t1)
     end
 ```
 
 ##### c) Prédicats réfléchis intransitifs : `$ssv` et `$vss` (*Self Subject Verb*)
 > **Énoncé cible :** « Paul se lave. »
 
-Pour exprimer qu'un actant exerce l'action sur lui-même ($s = o$) sans dupliquer son nœud ni recourir à une coréférence lourde, le Nuudiri utilise **`$ssv`** (et sa variante verbe-initiale **`$vss`**). Le verbe trace un unique arc étiqueté **`self`** vers l'actant, distinguant immédiatement sur le graphe l'auto-action (`self`) de l'intransitif pur (`sujet`).
+Pour exprimer qu'un actant exerce l'action sur lui-même ($s = o$) sans dupliquer son nœud ni recourir à une coréférence lourde, le Nuudiri utilise **`$ssv`** (et sa variante verbe-initiale **`$vss`**). Le verbe trace un unique arc étiqueté **`self`** vers l'actant, distinguant immédiatement sur le graphe l'auto-action (`self`) de l'intransitif pur (`subj`).
 
 * **Forme canonique `$ssv` :** `$ssv Paul $a laver $e` (5 mots, contre 8 avec coréférence par locus `$svo Paul $l1 $a laver $a $l1 $e`).
 * **Variante verbale `$vss` :** `$vss laver $a Paul $e` (permet `$vss laver $ate` en 3 mots — *« Je me lave. »* par défaut — ou `$vss laver $a $l1 $e` en 5 mots).
@@ -176,13 +178,13 @@ D'un point de vue **strictement grammatical** (topologie du graphe), ces trois s
 
 **1. Forme canonique `$svo` (Sujet → Verbe → Objet)**
 * *Syntaxe :* `$svo homme $a manger $a pomme $e`
-* *Chronologie :* `homme` est introduit en premier (`@t1`) et mis en attente. À l'arrivée de `manger` (`@t2`), l'arc `sujet` est aussitôt tracé (`@t2`). À l'arrivée de `pomme` (`@t3`), l'arc `objet` est tracé (`@t3`). La particule `$e` ferme la boîte (`g1 @t4`).
+* *Chronologie :* `homme` est introduit en premier (`@t1`) et mis en attente. À l'arrivée de `manger` (`@t2`), l'arc `subj` est aussitôt tracé (`@t2`). À l'arrivée de `pomme` (`@t3`), l'arc `obj` est tracé (`@t3`). La particule `$e` ferme la boîte (`g1 @t4`).
 
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t4 - Schéma $svo"]
-        n2(n2 manger @t2) -->|sujet @t2| n1(n1 homme @t1)
-        n2 -->|objet @t3| n3(n3 pomme @t3)
+        n2(n2 manger @t2) -->|subj @t2| n1(n1 homme @t1)
+        n2 -->|obj @t3| n3(n3 pomme @t3)
     end
 ```
 
@@ -193,27 +195,27 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t4 - Schéma $vso"]
-        n1(n1 manger @t1) -->|sujet @t2| n2(n2 homme @t2)
-        n1 -->|objet @t3| n3(n3 pomme @t3)
+        n1(n1 manger @t1) -->|subj @t2| n2(n2 homme @t2)
+        n1 -->|obj @t3| n3(n3 pomme @t3)
     end
 ```
 
 **3. Variante objectale `$osv` (Objet → Sujet → Verbe)**
 * *Syntaxe :* `$osv pomme $a homme $a manger $e`
-* *Chronologie :* L'objet `pomme` (`@t1`) puis le sujet `homme` (`@t2`) sont posés en attente sur le Tableau Noir (effet de mise en relief et de suspens). Ce n'est qu'à l'arrivée du verbe `manger` (`@t3`) que les deux arcs `sujet` et `objet` sont simultanément tracés (`@t3`), avant la fermeture de la boîte (`g1 @t4`).
+* *Chronologie :* L'objet `pomme` (`@t1`) puis le sujet `homme` (`@t2`) sont posés en attente sur le Tableau Noir (effet de mise en relief et de suspens). Ce n'est qu'à l'arrivée du verbe `manger` (`@t3`) que les deux arcs `subj` et `obj` sont simultanément tracés (`@t3`), avant la fermeture de la boîte (`g1 @t4`).
 
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t4 - Schéma $osv"]
-        n3(n3 manger @t3) -->|sujet @t3| n2(n2 homme @t2)
-        n3 -->|objet @t3| n1(n1 pomme @t1)
+        n3(n3 manger @t3) -->|subj @t3| n2(n2 homme @t2)
+        n3 -->|obj @t3| n1(n1 pomme @t1)
     end
 ```
 
 ##### f) Prédicats trivalents (`$svoi`, `$vsoi`, `$osvi`, `$isvo`) et complétude à 4+ participants
 > **Énoncé cible :** « Pierre donne un livre à Marie. »
 
-La valence maximale de 3 actants ajoute au Sujet (`s`) et à l'Objet (`o`) un **tiers actant** (`i`, *destinataire / attribution / provenance*) relié par l'arc **`tiers`**. La règle de promotion en position 1 génère exactement 4 constructeurs :
+La valence maximale de 3 actants ajoute au Sujet (`s`) et à l'Objet (`o`) un **tiers actant** (`i`, *destinataire / attribution / provenance*) relié par l'arc **`iobj`**. La règle de promotion en position 1 génère exactement 4 constructeurs :
 
 | Variante | Syntaxe Nuudiri | Effet pragmatique et contractions |
 | :--- | :--- | :--- |
@@ -225,9 +227,9 @@ La valence maximale de 3 actants ajoute au Sujet (`s`) et à l'Objet (`o`) un **
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t5 - Schéma $svoi"]
-        v1(v1 donner @t2) -->|sujet @t2| n1(n1 Pierre @t1)
-        v1 -->|objet @t3| n2(n2 livre @t3)
-        v1 -->|tiers @t4| n3(n3 Marie @t4)
+        v1(v1 donner @t2) -->|subj @t2| n1(n1 Pierre @t1)
+        v1 -->|obj @t3| n2(n2 livre @t3)
+        v1 -->|iobj @t4| n3(n3 Marie @t4)
     end
 ```
 
@@ -244,9 +246,9 @@ $post contre $a euro 5000 $e
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t5 - Transaction trivalente"]
-        v1(v1 acheter @t2) -->|sujet @t2| n1(n1 Pierre @t1)
-        v1 -->|objet @t3| n2(n2 voiture @t3)
-        v1 -->|tiers @t4| n3(n3 Marie @t4)
+        v1(v1 acheter @t2) -->|subj @t2| n1(n1 Pierre @t1)
+        v1 -->|obj @t3| n2(n2 voiture @t3)
+        v1 -->|iobj @t4| n3(n3 Marie @t4)
     end
 
     subgraph g2 ["g2 @t7 - Circonstant $post"]
@@ -258,7 +260,7 @@ flowchart TD
 ```
 
 ##### g) Prédicats réfléchis et réciproques transitifs : `$ssvo` et `$msvo` (fusion $s$ et $i$)
-Lorsqu'un procès trivalent (`s` = agent, `o` = objet, `i` = bénéficiaire/destinataire) fusionne le sujet et le tiers actant tout en conservant un `objet` externe, la même loi génère deux classes transitives :
+Lorsqu'un procès trivalent (`s` = agent, `o` = objet, `i` = bénéficiaire/destinataire) fusionne le sujet et le tiers actant tout en conservant un objet externe, la même loi génère deux classes transitives :
 
 * **Réfléchi transitif (`$ssvo`, `$vsso`, `$ossv` — fusion $s = i$) :**
   > **Énoncé cible :** « Paul s'achète un livre. »
@@ -273,23 +275,23 @@ Lorsqu'un procès trivalent (`s` = agent, `o` = objet, `i` = bénéficiaire/dest
 
 ```mermaid
 flowchart TD
-    subgraph g1 ["g1 @t4 - Schéma $ssvo (self + objet)"]
+    subgraph g1 ["g1 @t4 - Schéma $ssvo (self + obj)"]
         v1(v1 acheter @t2) -->|self @t2| n1(n1 Paul @t1)
-        v1 -->|objet @t3| n2(n2 livre @t3)
+        v1 -->|obj @t3| n2(n2 livre @t3)
     end
 
-    subgraph g2 ["g2 @t6 - Schéma $msvo (selves + objet)"]
+    subgraph g2 ["g2 @t6 - Schéma $msvo (selves + obj)"]
         v2(v2 échanger @t4) -->|selves @t4| n3(n3 Pierre @t1)
         v2 -->|selves @t4| n4(n4 Paul @t2)
         v2 -->|selves @t4| n5(n5 Marie @t3)
-        v2 -->|objet @t5| n6(n6 livre @t5)
+        v2 -->|obj @t5| n6(n6 livre @t5)
     end
 ```
 
 ##### h) Synthèse sur la polysémie valencielle (`parler`, `laver`, `acheter`)
-Grâce à la séparation nette entre le **lexème verbal invariable** et la **topologie des arcs** (`sujet`, `objet`, `tiers`, `self`, `selves`), un même verbe couvre sans dérivation morphologique l'ensemble de son spectre actanciel :
+Grâce à la séparation nette entre le **lexème verbal invariable** et la **topologie des arcs** (`subj`, `obj`, `iobj`, `self`, `selves`), un même verbe couvre sans dérivation morphologique l'ensemble de son spectre actanciel :
 
-| Verbe | Intransitif (`sujet`) | Transitif (`sujet` + `objet`) | Réfléchi (`self` / `self`+`objet`) | Réciproque (`selves` / `selves`+`objet`) |
+| Verbe | Intransitif (`subj`) | Transitif (`subj` + `obj`) | Réfléchi (`self` / `self`+`obj`) | Réciproque (`selves` / `selves`+`obj`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **`parler`** | `$sv Paul $a parler $e`<br>*« Paul parle. »* | `$svo Paul $a parler $a anglais $e`<br>*« Paul parle anglais. »* | `$ssv Paul $a parler $e`<br>*« Paul se parle. »* | `$msv Paul $a Marie $a parler $e`<br>*« Paul et Marie se parlent. »* |
 | **`laver`** | *(usage peu usuel)* | `$svo Paul $a laver $a voiture $e`<br>*« Paul lave la voiture. »* | `$ssv Paul $a laver $e`<br>*« Paul se lave. »* | `$msv Paul $a Marie $a laver $e`<br>*« Paul et Marie se lavent mutuellement. »* |
@@ -298,12 +300,12 @@ Grâce à la séparation nette entre le **lexème verbal invariable** et la **to
 ```mermaid
 flowchart TD
     subgraph g1 ["1. $sv (intransitif)"]
-        v1(parler) -->|sujet| n1(Paul)
+        v1(parler) -->|subj| n1(Paul)
     end
 
     subgraph g2 ["2. $svo (transitif)"]
-        v2(parler) -->|sujet| n2(Paul)
-        v2 -->|objet| n3(anglais)
+        v2(parler) -->|subj| n2(Paul)
+        v2 -->|obj| n3(anglais)
     end
 
     subgraph g3 ["3. $ssv (réfléchi)"]
@@ -319,8 +321,6 @@ flowchart TD
 #### 2.1.2. Les chaînes de qualification (`$x`, `$q`) et leur emboîtement
 D'un point de vue logique, chaque qualificatif (épithète ou adverbe chez Tesnière) agit comme un **prédicat unaire** dont l'argument est le nœud qualifié : « petit homme » s'interprète comme $\text{petit}(\text{homme})$, et « très grand » comme $\text{très}(\text{grand})$. Conformément à la règle générale du Tableau Noir (**tout arc va de l'opérateur vers son argument**), chaque qualificatif pointe vers l'élément qu'il modifie via l'arc étiqueté **`qual`** (lu « qualifie »).
 
-> **Absence de boîte conteneur (rattachement direct sur la tête) :** une chaîne de qualification (`mot_1 mot_2 ...`) ne génère **aucune boîte englobante** sur le Tableau Noir. L'arc de dépendance (`sujet`, `objet`, thème de `$abo`, etc.) pointe directement vers la tête `mot_1`, et les qualifieurs s'y accrochent comme dépendants. Cette règle garantit la convergence de toutes les qualifications et prédications ultérieures sur le même nœud d'entité, en pleine cohérence avec le cache LIFO `($oth, $prv)` (section 2.2.1).
-
 ##### a) Mécanique des chaînes de qualification autonomes
 La syntaxe générale d'une chaîne de qualification est :
 `$x <tête> $q <qual_1> <qual_2> ... $q <qual'_1> <qual'_2> ... $e`
@@ -328,6 +328,7 @@ La syntaxe générale d'une chaîne de qualification est :
 Deux règles d'associativité régissent l'interprétation :
 * **Juxtaposition (associativité à droite) :** Dans `grand très`, le dernier terme qualifie le précédent (`très` $\xrightarrow{\text{qual}}$ `grand`), lequel qualifie la tête (`grand` $\xrightarrow{\text{qual}}$ `chapeau`).
 * **Séparateur `$q` (ramification parallèle) :** Chaque occurrence de `$q` rattache une nouvelle branche indépendante directement au nœud tête (`chapeau`).
+* **Attachement direct sur la tête (pas de boîte englobante) :** contrairement aux agrégats exocentriques (`$set`, `$seq`, `$agg`), une chaîne de qualification (construction endocentrique) ne crée aucune boîte conteneur supplémentaire. L'arc actanciel (`subj`, `obj`, `iobj`) et les arcs `qual` pointent directement sur la tête d'actant, ce qui préserve l'unicité du référent dans la pile `($oth, $prv)`.
 
 Pour alléger le discours, la grammaire autorise l'**élision contrôlée** des particules :
 * L'encadrement `$x ... $e` peut être omis (les deux particules sont alors omises ensemble).
@@ -376,8 +377,8 @@ Lorsqu'un argument d'un schéma prédicatif (`$svo`, `$vso`, `$osv`) est un synt
 ```mermaid
 flowchart TD
     subgraph g1 [g1 Prédication qualifiée]
-        n1(n1 porter) -->|sujet| n2(n2 homme)
-        n1 -->|objet| n3(n3 chapeau)
+        n1(n1 porter) -->|subj| n2(n2 homme)
+        n1 -->|obj| n3(n3 chapeau)
 
         q1[q1 petit] -->|qual| n2
         q2[q2 grand] -->|qual| n3
@@ -391,8 +392,8 @@ flowchart TD
 Pour exprimer la multiplicité au sein d'un même rôle syntaxique — par exemple un objet composite (*« des livres, des gâteaux et des fleurs »*), un prédicat composite (*« lisent, résument puis publient »* ou *« s'échangent ou s'achètent »*) ou un groupe d'actants coordonnés — sans multiplier les schémas de valence, le Nuudiri reprend la distinction opérée par Lucien Tesnière entre **connexion** (valence) et **jonction** (coordination).
 
 ##### a) Représentation sur le Tableau Noir
-Sur le Tableau Noir, tout agrégat est modélisé par un **nœud composite typé** (`agg1`, `agg2`…) d'où partent des arcs orientés et horodatés (`membre @t_k`) vers chacun de ses composants :
-* **Polymorphisme complet :** constituant un sommet cible unique sur le Tableau Noir, un nœud agrégat peut occuper indifféremment la place de `sujet`, `objet`, `tiers`, `verbe` ou `circonstant`.
+Sur le Tableau Noir, tout agrégat est modélisé par un **nœud composite typé** (`agg1`, `agg2`…) d'où partent des arcs orientés et horodatés (`mem @t_k`) vers chacun de ses composants :
+* **Polymorphisme complet :** constituant un sommet cible unique sur le Tableau Noir, un nœud agrégat peut occuper indifféremment la place de sujet, objet, tiers, verbe ou circonstant.
 * **Rôle de l'horodatage (`@t_k`) :** sur un agrégat non ordonné (`set`, `and`, `or`, `xor`), l'horodatage conserve la trace pragmatique de l'ordre d'énonciation ; sur une séquence (`seq`), il porte en outre la **sémantique de succession temporelle ou logique** entre les membres.
 
 ##### b) Deux mécanismes complémentaires de surface
@@ -414,7 +415,7 @@ Afin de concilier **économie de mots-clés grammaticaux**, **expressivité logi
    * **`$seq`** : collection ordonnée / enchaînement (*« A puis B »*, séquence où l'ordre des membres est pertinent).
 
 ##### c) Règles d'exécution sur la Machine Virtuelle (sans pile syntaxique)
-* **Promotion déterministe sans retour arrière :** lors de la lecture de `<item_1>` dans un slot donné, la Machine Virtuelle crée le nœud `n1`. Si elle rencontre ensuite `$set` ou `$seq` (au lieu de `$a` ou `$e`), elle promouvoit immédiatement `n1` en membre #1 d'un nœud agrégat `agg1` (`type=set` ou `type=seq`) et y rattache `<item_2>`, `<item_3>`, etc. jusqu'au prochain `$a` ou `$e` du schéma englobant.
+* **Promotion déterministe sans retour arrière :** lors de la lecture de `<item_1>` dans un slot donné, la Machine Virtuelle crée le nœud `n1`. Si elle rencontre ensuite `$set` ou `$seq` (au lieu de `$a` ou `$e`), elle promouvoit immédiatement `n1` en `mem #1` d'un nœud agrégat `agg1` (`type=set` ou `type=seq`) et y rattache `<item_2>`, `<item_3>`, etc. jusqu'au prochain `$a` ou `$e` du schéma englobant.
 * **Règle d'homogénéité (non-mélange) :** une chaîne plate n'utilise qu'**un seul opérateur** (`$set` partout ou `$seq` partout). Pour combiner un ensemble et une séquence (ou une disjonction), on encadre le niveau supérieur avec `$agg` (ex. : `$agg seq $a A $set B $a C $e`).
 * **Orthogonalité avec les qualifications et les loci :** chaque membre d'un agrégat peut être qualifié normalement (`livre rouge $q ancien $set vêtement neuf`), et un locus (`$l1`, `$l2` ou `$l3`) placé en fin de chaîne (juste avant `$a` ou `$e`) mémorise l'agrégat complet (`livre $set vêtement $l1`).
 * **Règle de portée strictement intra-constituant :** les opérateurs `$agg`, `$set` et `$seq` s'appliquent **uniquement à des mots lexicaux ou à des chaînes de qualification** (actants, verbes, circonstants nominaux) à l'intérieur d'un schéma donné. Ils ne doivent **jamais** être appliqués à des propositions ou phrases complètes (`$v`, `$sv`, `$svo`, etc.), afin d'éviter toute enveloppe récursive externe (de type `$agg xor $a ... $a ... $ee`) qui obligerait l'auditeur à maintenir une parenthèse ouverte sur plusieurs énoncés. Pour relier des propositions entières sous une loi associative, le Nuudiri utilise l'accumulateur sans clôture **`$acc`** (voir section 2.3.3).
@@ -431,12 +432,12 @@ $svo Pierre $a acheter souvent $a livre $set gâteau $set fleur $e
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t6 - Schéma $svo avec agrégat $set"]
-        v1(v1 acheter @t2) -->|sujet @t2| n1(n1 Pierre @t1)
+        v1(v1 acheter @t2) -->|subj @t2| n1(n1 Pierre @t1)
         q1[souvent @t2] -->|qual| v1
-        v1 -->|objet @t3| agg1(["agg1 : set @t4"])
-        agg1 -->|membre @t4| n2(n2 livre @t3)
-        agg1 -->|membre @t4| n3(n3 gâteau @t4)
-        agg1 -->|membre @t5| n4(n4 fleur @t5)
+        v1 -->|obj @t3| agg1(["agg1 : set @t4"])
+        agg1 -->|mem @t4| n2(n2 livre @t3)
+        agg1 -->|mem @t4| n3(n3 gâteau @t4)
+        agg1 -->|mem @t5| n4(n4 fleur @t5)
     end
 ```
 
@@ -450,11 +451,11 @@ $svo Pierre $a lire $seq résumer $seq publier $a livre $e
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t6 - Schéma $svo avec prédicat séquentiel $seq"]
-        agg1(["agg1 : seq @t3"]) -->|sujet @t2| n1(n1 Pierre @t1)
-        agg1 -->|objet @t5| n2(n2 livre @t5)
-        agg1 -->|"membre #1 @t3"| v1(v1 lire @t2)
-        agg1 -->|"membre #2 @t3"| v2(v2 résumer @t3)
-        agg1 -->|"membre #3 @t4"| v3(v3 publier @t4)
+        agg1(["agg1 : seq @t3"]) -->|subj @t2| n1(n1 Pierre @t1)
+        agg1 -->|obj @t5| n2(n2 livre @t5)
+        agg1 -->|"mem #1 @t3"| v1(v1 lire @t2)
+        agg1 -->|"mem #2 @t3"| v2(v2 résumer @t3)
+        agg1 -->|"mem #3 @t4"| v3(v3 publier @t4)
     end
 ```
 
@@ -471,9 +472,9 @@ flowchart TD
         agg1(["agg1 : xor @t4"]) -->|selves @t4| n1(n1 Pierre @t1)
         agg1 -->|selves @t4| n2(n2 Paul @t2)
         agg1 -->|selves @t4| n3(n3 Marie @t3)
-        agg1 -->|objet @t7| n4(n4 livre @t7)
-        agg1 -->|membre @t5| v1(v1 échanger @t5)
-        agg1 -->|membre @t6| v2(v2 acheter @t6)
+        agg1 -->|obj @t7| n4(n4 livre @t7)
+        agg1 -->|mem @t5| v1(v1 échanger @t5)
+        agg1 -->|mem @t6| v2(v2 acheter @t6)
     end
 ```
 
@@ -481,35 +482,40 @@ flowchart TD
 
 ### 2.2. Mémoire et coréférence (Navigation sur le Tableau Noir)
 
-#### 2.2.1. Gestion implicite des référents par pile LIFO (`$oth`, `$prv`)
-Afin de soulager la charge cognitive à l'oral — sans obliger le locuteur à anticiper quels objets méritent un locus `$l1`–`$l3` —, le Nuudiri adopte une règle de **coréférence implicite par défaut** sur les têtes lexicales d'entités, complétée par deux particules strictement préfixes : **`$oth`** (*other*) et **`$prv`** (*previous*).
+#### 2.2.1. Coréférence implicite par pile LIFO (`$oth`, `$prv`)
+Par défaut, la réutilisation d'un même lexème comme tête d'actant renvoie à la **dernière instance créée** de ce lexème, sans obliger le locuteur à réserver un locus à l'avance. Cette mémoire implicite repose sur une **pile LIFO globale de profondeur 2 par lexème** (sans retour arrière ni promotion LRU à la lecture, afin d'éviter tout effet de ping-pong en dialogue alterné).
 
-* **Modèle de mémoire (pile LIFO globale de profondeur 2) :** pour chaque lexème éligible, la Machine Virtuelle maintient une **pile LIFO** (*Last In, First Out*) indexée par l'horodatage global :
-  * **Profondeur adressable = 2 :** seuls le sommet de pile (rang 1) et l'élément immédiatement sous le sommet (rang 2) sont directement adressables. Au-delà de 2 instances actives d'un même lexème, le locuteur recourt aux loci (`$l1`–`$l3`) ou au filtre `$lst`.
-  * **Discipline LIFO stricte :** consulter le rang 2 via `$prv` **ne modifie pas** l'ordre de la pile (pas de remontée LRU), afin d'éviter tout effet ping-pong en dialogue alterné.
-  * **Perméabilité totale et absence de purge :** les piles sont globales, traversent librement les contextes (y compris le discours rapporté `$opnmy ... $cls`) et ne subissent aucune remise à zéro automatique. Si une instance est trop ancienne dans l'horodatage, la pragmatique (demande de précision entre locuteurs) prend le relais.
-* **Portée du cache (cibles éligibles) :**
-  * **Inclus :** uniquement les **têtes lexicales d'actants** (premier lexème d'un argument non verbal dans les slots `$v`–`$svoi`) et les **têtes lexicales thématiques de `$abo`** (hors pronoms/particules comme `$you`, ou agrégats `$agg`).
-  * **Exclus :** les prédicats / verbes, les qualifieurs en position de dépendant (`mot_2`, `mot_3`, ... dans une chaîne de qualification), ainsi que les particules et pointeurs explicites (`$me`, `$you`, `$l1`–`$l3`, `$lst`).
-* **Opérateurs et comportement VM (lecture linéaire gauche-droite sans retour arrière) :**
+* **Trois formes de surface (strictement préfixes, lecture linéaire gauche-droite) :**
+  * **`<tête> [qual...]` (mot nu) :** renvoie le **sommet** de la pile de `<tête>`. Si la pile est vide (première apparition), effectue un **auto-push** implicite (création de la première instance).
+  * **`$oth <tête> [qual...]` (*other*) :** crée et empile une **nouvelle instance** au sommet de la pile de `<tête>` (en repoussant l'ancien sommet à la position `$prv`). La mise en cache porte **uniquement sur le lexème tête** (`<tête>`), jamais sur les qualificatifs qui suivent.
+  * **`$prv <tête>` (*previous*) :** désigne l'instance située **juste sous le sommet**. Opérateur strictement préfixe prenant **un seul lexème** (sans chaîne de qualification) ; déclenche une **erreur de résolution** si la pile contient moins de 2 éléments.
+* **Portée stricte du cache :** la pile `($oth, $prv)` s'applique **uniquement aux têtes d'actants** (arguments non verbaux des slots des 20 constructeurs `$v`–`$isvo`) **et aux têtes lexicales de `$abo`**. Elle exclut les verbes/prédicats, les qualificatifs (`qual`), les ancres permanentes (`$me`, `$you`, `$ctx`), les loci, `$wh` et les boîtes (`$agg`, `$set`, `$seq`, `$ctx`).
+* **Perméabilité totale et absence de purge :** les piles sont globales, traversent librement les boîtes `$opn` et `$opnmy` (y compris le discours rapporté) et ne sont jamais remises à zéro. L'horodatage global `@t_k` trace la récence réelle ; si une instance antérieure devient trop éloignée ou est évincée de la profondeur 2, les interlocuteurs la reprécisent via `$lst` ou demandent clarification.
+* **Rôle complémentaire de `$lst` et des loci (`$l1`–`$l3`) :** `$oth`/`$prv` gèrent la récence locale de deux instances d'un même lexème ; `$lst` reste nécessaire pour filtrer par qualificatif ou repêcher une instance plus ancienne (et rappeler `$lst $ctx <clé>`), tandis que `$l1`–`$l3` servent à abréger des mots longs (`M3`/`M4`) ou à épingler plus de 2 instances sur la durée.
+* **Interaction avec `$fix` (section 2.3.6) :** seule une **création** (`auto-push` ou `$oth`) invalidée par `$fix` marque le sommet de la pile à l'état **`suspect`** (erreur à la lecture). Une simple *lecture* dans une phrase annulée laisse le sommet intact. Un `$oth` ultérieur suit la règle LIFO pure : il empile normalement la nouvelle instance au sommet et fait descendre le sommet `suspect` en position `$prv` (sans écrasement spécial).
 
-| Forme de surface | Comportement VM | Remarques |
-| :--- | :--- | :--- |
-| **`mot_1 [mot_2 ...]`** *(mot nu)* | Renvoie le **sommet** de la pile de `mot_1`. Si la pile est vide, effectue un **auto-push** implicite (création d'une première instance). | Cas par défaut à coût verbal nul. |
-| **`$oth mot_1 [mot_2 ...]`** | **Empile (*push*)** une nouvelle instance au sommet de la pile de `mot_1`. | Seule la tête `mot_1` est mise en cache ; `mot_2 ...` s'y rattachent comme qualifieurs. |
-| **`$prv mot_1`** | Renvoie l'instance située **juste sous le sommet** (rang 2) de la pile de `mot_1`. | N'accepte qu'**un seul lexème** (pas de chaîne de qualification). **Erreur de résolution** si la pile contient moins de 2 éléments. |
-
-> **Point en attente (`$fix`) :** l'interaction avec un futur mécanisme global de réparation orale (`$fix`) — notamment l'exécution d'un `pop` sur la pile lorsqu'une réparation annule un `$oth` — sera définie dans le cadre de la spécification générale de `$fix`.
-
-**Exemple — Distinction de deux instances d'un même lexème :**
-> **Énoncé cible :** « Un grand homme mange une pomme. Un autre homme, petit, mange une poire. Le premier homme regarde la pomme. »
+> **Énoncé cible :** « Un homme regarde un autre homme. Le premier homme parle. »
 
 ```text
-$svo homme grand $a manger $a pomme $e
-$svo $oth homme petit $a manger $a poire $e
-$svo $prv homme $a regarder $a pomme $e
+$svo homme $a regarder $a $oth homme $e
+$sv $prv homme $a parler $e
 ```
-*À $t_1$, `homme` et `pomme` font un auto-push. À $t_2$, `$oth homme petit` empile un second homme au sommet de la pile `homme` (repoussant le grand homme au rang 2). À $t_3$, `$prv homme` rappelle directement le grand homme et `pomme` nu rappelle la pomme sans recourir à `$lst` ni aux loci.*
+
+```mermaid
+flowchart TD
+    subgraph g1 ["g1 @t1 - $svo homme $a regarder $a $oth homme $e"]
+        v1(v1 regarder @t1) -->|subj @t1| n1(n1 homme @t1)
+        v1 -->|obj @t1| n2(n2 homme @t1)
+    end
+    subgraph stack ["Pile LIFO de homme @t1"]
+        s0["sommet : n2"]
+        s1["$prv : n1"]
+    end
+    subgraph g2 ["g2 @t2 - $sv $prv homme $a parler $e"]
+        v2(v2 parler @t2)
+    end
+    v2 -.->|subj coref @t2| n1
+```
 
 #### 2.2.2. La coréférence par recherche récente (`$lst`)
 Le constructeur **`$lst`** (*last*) permet de désigner un nœud déjà présent sur le Tableau Noir en exploitant l'horodatage pragmatique (`@t_k`), notamment lorsqu'une recherche porte au-delà de la profondeur 2 du cache LIFO ou nécessite un filtrage par qualificatifs.
@@ -518,7 +524,7 @@ Le constructeur **`$lst`** (*last*) permet de désigner un nœud déjà présent
   ```text
   $lst <tête> [$q <qual_1> ... ] [$e]
   ```
-* **Filtrage vs Construction :** contrairement à `$x` qui *crée* de nouveaux nœuds et arcs `qual`, `$lst` *filtre* l'existant. La Machine Virtuelle remonte la ligne d'horodatage `@t_k` en arrière et retourne le nœud le plus récent portant `<tête>` et vérifiant l'ensemble des qualifications demandées.
+* **Filtrage vs Construction :** contrairement à `$x` qui *crée* de nouveaux nœuds et arcs `qual`, `$lst` *filtre* l'existant. La Machine Virtuelle remonte la ligne d'horodatage `@t_k` en arrière (en ignorant tout élément marqué `slip`) et retourne le nœud le plus récent portant `<tête>` et vérifiant l'ensemble des qualifications demandées.
 
 > **Énoncé cible :** « Un grand homme mange une pomme. Un petit homme mange une poire. Le grand homme regarde la pomme. »
 
@@ -529,21 +535,21 @@ Le constructeur **`$lst`** (*last*) permet de désigner un nœud déjà présent
 ```mermaid
 flowchart TD
     subgraph g1 [g1 @t1]
-        v1(v1 manger @t1) -->|sujet| n1(n1 homme @t1)
-        v1 -->|objet| n2(n2 pomme @t1)
+        v1(v1 manger @t1) -->|subj| n1(n1 homme @t1)
+        v1 -->|obj| n2(n2 pomme @t1)
         q1[grand @t1] -->|qual| n1
     end
     subgraph g2 [g2 @t2]
-        v2(v2 manger @t2) -->|sujet| n3(n3 homme @t2)
-        v2 -->|objet| n4(n4 poire @t2)
+        v2(v2 manger @t2) -->|subj| n3(n3 homme @t2)
+        v2 -->|obj| n4(n4 poire @t2)
         q2[petit @t2] -->|qual| n3
     end
     subgraph g3 [g3 @t3]
         v3(v3 regarder @t3)
     end
 
-    v3 -.->|sujet coref @t3| n1
-    v3 -.->|objet coref @t3| n2
+    v3 -.->|subj coref @t3| n1
+    v3 -.->|obj coref @t3| n2
 ```
 
 ##### Rappel d'une boîte de contexte fermée (`$lst $ctx <clé>`)
@@ -553,7 +559,7 @@ Sans ajouter de nouvelle particule à $P$ ni maintenir de table associative de r
 $lst $ctx <clé>
 ```
 
-* **Syntagme auto-clos et sans collision :** la Machine Virtuelle lit exactement **un seul lexème `<clé>`** ($\in L$, sans qualification `$q` ni clôture `$e` propre) et remonte l'horodatage `@t_k` pour pointer vers la **dernière boîte `$opn <clé> ... $cls <clé>` ou `$opnmy <clé> ... $cls <clé>` refermée**. Cette forme évite toute collision entre l'étiquette d'une scène (`$lst $ctx rêve`) et un éventuel nom commun identique prononcé à l'intérieur (`$lst rêve`).
+* **Syntagme auto-clos et sans collision :** la Machine Virtuelle lit exactement **un seul lexème `<clé>`** ($\in L$, sans qualification `$q` ni clôture `$e` propre) et remonte l'horodatage `@t_k` pour pointer vers la **dernière boîte `$opn <clé> ... $cls <clé>` ou `$opnmy <clé> ... $cls <clé>` refermée et non marquée `slip`**. Cette forme évite toute collision entre l'étiquette d'une scène (`$lst $ctx rêve`) et un éventuel nom commun identique prononcé à l'intérieur (`$lst rêve`).
 * **Épinglage optionnel dans un locus :** comme tout rappel, `$lst $ctx <clé>` peut être épinglé dans un locus en fin de slot si la scène doit être citée plusieurs fois (ex. `$abo $lst $ctx rêve $l1`, ou `$svo $me $a aimer $a $lst $ctx rêve $l1 $e`).
 
 #### 2.2.3. Les loci référentiels (`$l1`, `$l2`, `$l3`), la clôture mémorisante (`$esto`) et la cataphore (`$new`)
@@ -591,8 +597,8 @@ flowchart TD
         r2["l2 : n2"]
     end
     subgraph g1 [g1 @t1]
-        v1(v1 manger @t1) -->|sujet| n1(n1 homme @t1)
-        v1 -->|objet| n2(n2 pomme @t1)
+        v1(v1 manger @t1) -->|subj| n1(n1 homme @t1)
+        v1 -->|obj| n2(n2 pomme @t1)
         q1[rouge @t1] -->|qual| n2
     end
     subgraph g2 [g2 @t2]
@@ -600,8 +606,8 @@ flowchart TD
         q2[beaucoup @t2] -->|qual| v2
     end
 
-    v2 -.->|sujet coref @t2| n1
-    v2 -.->|objet coref @t2| n2
+    v2 -.->|subj coref @t2| n1
+    v2 -.->|obj coref @t2| n2
 ```
 
 **Exemple 2 — Opposition de situations abstraites (`$esto $l1`, `$esto $l2`) :**
@@ -637,7 +643,7 @@ L'inventaire des contractions syntaxiques (sucre décomposable mécaniquement en
 
 > **Portée de `$esto $l_i` en présence de `$post` :** `$esto $l_i` ferme et mémorise toujours le noyau prédicatif nu (`$v`–`$isvo`) **avant** d'éventuels circonstants ou modificateurs postposés (`$v pleuvoir $esto $l1 $post probable $e`). Le locus `$l1` désigne strictement cette boîte prédicative de base (`$v pleuvoir $e`), tandis que les `$post` ultérieurs s'y rattachent de l'extérieur sans modifier le référent enregistré. En revanche, `$esto` ne peut jamais remplacer le `$e` final d'un `$post` ou `$ins` unaire.
 
-> **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations des loci très fréquents **`$l1`**, **`$l2`**, **`$l3`**, de la primitive **`$esto`**, des opérateurs **`$oth`**, **`$prv`** et de la triade **`$at`**, **`$ata`**, **`$ate`** devront être nettement distinctes entre elles et séparées de `$a`, `$t` et `$e` afin d'éviter toute confusion à l'écoute.
+> **Contrainte phonétique :** lors de l'assignation des formes orales aux mots-clés grammaticaux, les réalisations des loci très fréquents **`$l1`**, **`$l2`**, **`$l3`**, de la primitive **`$esto`**, des opérateurs **`$oth`**, **`$prv`**, **`$fix`** et de la triade **`$at`**, **`$ata`**, **`$ate`** devront être nettement distinctes entre elles et séparées de `$a`, `$t` et `$e` afin d'éviter toute confusion à l'écoute.
 
 #### Synergie entre variantes prédicatives (`$vso`, `$osv`) et contractions sur `$t`
 Sans `$arcl` ni `$arcle`, les variantes `$vso` et `$osv` conservent la même longueur que `$svo` lorsqu'elles rappellent un locus (7 mots dans les trois cas pour `$svo $l1 $a manger $a pomme $e`, `$vso manger $a $l1 $a pomme $e` et `$osv pomme $a $l1 $a manger $e`) : leur rôle y est purement pragmatique (focus). En revanche, dès que le sujet correspond au **thème actif `$t`**, basculer en `$vs`/`$vso`/`$vsoi` le repousse derrière `$a` et débloque `$ata` ou `$ate` :
@@ -657,7 +663,7 @@ Le constructeur **`$abo`** (*about*) remplit une double fonction **pragmatique e
   $abo <thème unique> [$e]
   ```
   Contrairement aux versions antérieures multi-thèmes, `$abo` n'admet ni séparateur `$a` ni liste de pivots : pour installer plusieurs référents nommés, on enchaîne soit des `$abo` successifs (avec locus d'écriture interne au besoin), soit des écritures de loci (`$l1`–`$l3`) directement en ligne dans les prédications. Alignée sur le régime unaire de la triade (section 2.4.2) et l'en-tête d'`$opnmy` (section 2.3.2), la clôture `$e` d'`$abo` est :
-  * **élidable** devant toute particule de $P$ exclue d'`$abo` (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$opnmy`, `$cls`, `$pre`, `$post`, `$ins`) ainsi qu'en fin de tour de parole ;
+  * **élidable** devant toute particule de $P$ exclue d'`$abo` (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$opnmy`, `$cls`, `$pre`, `$post`, `$ins`, `$fix`) ainsi qu'en fin de tour de parole ;
   * **obligatoire** devant un lexème nu ($\in L$, ex. `$abo $you Pierre $e homme petit`) **et devant un locus `$l1`–`$l3` ouvrant une nouvelle phrase autonome** (ex. `$abo homme $e $l1 fatigué`), car un locus immédiatement placé après le thème d'`$abo` est interprété comme une écriture dans ce locus (`$abo homme $l1`) ;
   * indépendante des clôtures internes : tout sous-bloc explicite ouvert à l'intérieur d'`$abo` (`$x ... $e`, `$agg ... $e`, `$lst ... $e`) conserve sa propre clôture avant l'élision éventuelle du `$e` d'`$abo` (ex. `$abo $x Pierre $e $z attention`).
 * **Contenu autorisé et frontière structurelle :**
@@ -668,6 +674,7 @@ Le constructeur **`$abo`** (*about*) remplit une double fonction **pragmatique e
   2. **Sur `$abo <X> [$e]` (et uniquement là, hors réinitialisation de contexte énonciatif) :** `$t` et `abo_actif` basculent tous deux vers le **nœud racine `r_k`** du thème `abo_k`, écrasant leurs valeurs précédentes.
   3. **Persistance globale et portée sous `$opnmy` :** aucune autre construction (`$pre`, `$post`, `$ins`, `$opn`, `$acc`, `$ans`, `$z`, prédications `$v`–`$isvo`, lectures ou écritures des loci `$l1`–`$l3`) ne réinitialise ni ne restaure `$t` ou `abo_actif`. **Seule exception :** l'ouverture d'un contexte avec prise de rôle (`$opnmy`, section 2.3.2) réinitialise localement `$t` à `me_k` et `abo_actif` à `ctx_k` comme au début d'un discours, puis restaure les valeurs parentes à `$cls <clé>`.
   4. **Effet post-`$abo` sur `$z` :** dès le premier `$abo` d'un même cadre énonciatif, les deux pointeurs coïncident définitivement. Revenir à `$me` via `$abo $me` fait donc aussi pointer les arcs `about` des `$z` suivants vers `$me` (et non plus vers `$ctx` comme à $t_0$) ; pour replacer `abo_actif` sur la situation d'énonciation, il faut passer par `$abo $ctx` (qui place également `$t = $ctx`).
+  5. **Interaction avec `($oth, $prv)` et `$fix` :** lorsqu'un `$abo` porte sur une tête lexicale ($\in L$, hors ancres permanentes, loci et agrégats), cette tête alimente également la pile LIFO `($oth, $prv)` (section 2.2.1). Si un `$abo` est annulé par `$fix` (section 2.3.6), `$t` et `abo_actif` passent à l'état `suspect` jusqu'au prochain `$abo` explicite (et le sommet de la pile est marqué `suspect` uniquement si cet `$abo` avait *créé* l'instance).
 * **Vocatif et absence de « pioche » lexicale par `$z` :** le Nuudiri n'introduit aucune particule `$voc` dédiée. L'interpellation s'exprime par **`$abo $you <nom>`** (ex. `$abo $you Pierre $z bonjour`, 5 mots). `$abo` n'alimente aucun rôle argumental caché dans `$z` : `$abo pomme $z donner` reste une simple juxtaposition pragmatique, et les injonctions productives avec actant relèvent des schémas verbaux réguliers (`$osv pomme $a $you $a donner $e`, 7 mots, ou précédés de `$pre ordre`).
 
 ##### a) Chaîne thématique anonyme et retour explicite à `$me`
@@ -690,11 +697,11 @@ flowchart TD
     end
 
     subgraph g1 ["g1 @t2 - $vso manger $ata pomme $e"]
-        v1(v1 manger @t2) -->|objet @t2| n2(n2 pomme @t2)
+        v1(v1 manger @t2) -->|obj @t2| n2(n2 pomme @t2)
     end
 
     subgraph g2 ["g2 @t3 - $vso caresser $ata chien $e"]
-        v2(v2 caresser @t3) -->|objet @t3| n3(n3 chien @t3)
+        v2(v2 caresser @t3) -->|obj @t3| n3(n3 chien @t3)
     end
 
     subgraph abo2 ["abo2 @t4 - $abo $me"]
@@ -705,9 +712,9 @@ flowchart TD
         v3(v3 partir @t5)
     end
 
-    v1 -.->|"sujet coref ($t) @t2"| n1
-    v2 -.->|"sujet coref ($t) @t3"| n1
-    v3 -.->|"sujet coref ($t) @t5"| m1
+    v1 -.->|"subj coref ($t) @t2"| n1
+    v2 -.->|"subj coref ($t) @t3"| n1
+    v3 -.->|"subj coref ($t) @t5"| m1
 ```
 
 ##### b) Factorisation d'un verbe doublement qualifié
@@ -740,10 +747,10 @@ flowchart TD
         m1([$me])
     end
 
-    n1 -.->|"sujet coref @t2"| n2
-    n1 -.->|"objet coref @t2"| n3
-    n1 -.->|"objet coref @t3"| n4
-    n1 -.->|"sujet coref @t3"| m1
+    n1 -.->|"subj coref @t2"| n2
+    n1 -.->|"obj coref @t2"| n3
+    n1 -.->|"obj coref @t3"| n4
+    n1 -.->|"subj coref @t3"| m1
 ```
 
 ##### c) Vocatif et enchaînement d'actes formulaires (`$abo $you <nom>` + `$z`)
@@ -788,8 +795,8 @@ Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (un
 
 * **Prise de rôle (*role shift*) avec `$opnmy` :** inspiré du transfert personnel / *role shift* des langues signées (LSF, ASL), `$opnmy` (*open me-you*) modélise une citation directe ou une pensée rapportée comme un micro-discours autonome :
   * **Évaluation préalable de l'en-tête :** `<loc>` et `<all>` sont évalués dans le **cadre parent** avant la bascule des ancres, ce qui autorise aussi bien l'inversion directe (`$opnmy r2 $you $a $me`) que la création et l'épinglage de loci à la volée (`$opnmy parole Pierre $l1 $a Marie $l2`).
-  * **Bascule sur le Tableau Noir :** `me_k` et `you_k` sont deux nœuds locaux distincts reliés par des arcs **`locuteur`** et **`allocutaire`** figés à `@t_i` vers `<loc>` et `<all>`. Si `<all>` est omis, `you_k` demeure une ancre locale anonyme libre (complétable par $E_{\text{sem}}$ / $E_{\text{corp}}$).
-  * **Loi d'élision du `$e` d'en-tête (identique à `$abo` et à la triade unaire) :** après `<clé>` (toujours 1 lexème $\in L$), le premier slot `<loc>` s'ouvre sans `$a`. La clôture `$e` finale d'en-tête est **élidable** devant toute particule de $P$ exclue du slot (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$opnmy`, `$cls`, `$pre`, `$post`, `$ins`) et **obligatoire** uniquement devant un lexème nu ($\in L$) ou un locus autonome (`$l1`–`$l3`) ouvrant le corps.
+  * **Bascule sur le Tableau Noir :** `me_k` et `you_k` sont deux nœuds locaux distincts reliés par des arcs **`spk`** et **`addr`** figés à `@t_i` vers `<loc>` et `<all>`. Si `<all>` est omis, `you_k` demeure une ancre locale anonyme libre (complétable par $E_{\text{sem}}$ / $E_{\text{corp}}$).
+  * **Loi d'élision du `$e` d'en-tête (identique à `$abo` et à la triade unaire) :** après `<clé>` (toujours 1 lexème $\in L$), le premier slot `<loc>` s'ouvre sans `$a`. La clôture `$e` finale d'en-tête est **élidable** devant toute particule de $P$ exclue du slot (`$v`–`$isvo`, `$z`, `$t`, `$at`, `$ata`, `$ate`, `$abo`, `$ans`, `$acc`, `$opn`, `$opnmy`, `$cls`, `$pre`, `$post`, `$ins`, `$fix`) et **obligatoire** uniquement devant un lexème nu ($\in L$) ou un locus autonome (`$l1`–`$l3`) ouvrant le corps.
   * **Perméabilité des loci et du cache LIFO :** `$l1`, `$l2`, `$l3` ainsi que les piles `($oth, $prv)` restent globaux et traversent librement les boîtes `$opn` et `$opnmy`.
 * **Rappel à la volée par `$lst $ctx <clé>` (sans table de registres) :** aucune table associative ni aucune promesse `$new $ctx <clé>` ne sont maintenues pour les boîtes de contexte. Dès que `$cls <clé>` referme la boîte `ctx_k`, celle-ci reste simplement tracée dans l'historique horodaté du Tableau Noir et peut être rappelée ultérieurement via **`$lst $ctx <clé>`** (section 2.2.2), puis éventuellement épinglée dans un locus.
 * **Emboîtement maîtrisé :** les contextes peuvent s'emboîter (une boîte de contexte peut en contenir une autre, y compris une citation dans une citation), bien que la profondeur d'emboîtement soit encouragée à rester faible pour préserver la lisibilité cognitive. L'usage de clés sémantiques évite de compter les niveaux : le locuteur associe naturellement chaque `$cls <clé>` au `$opn` ou `$opnmy <clé>` correspondant.
@@ -807,22 +814,22 @@ Pour regrouper un ensemble d'énoncés au sein d'une même unité discursive (un
 flowchart TD
     subgraph ctx_j [ctx_j : journée]
         subgraph g1 [g1]
-            v1(manger) -->|sujet| m1([$me])
-            v1 -->|objet| n1(pomme)
+            v1(manger) -->|subj| m1([$me])
+            v1 -->|obj| n1(pomme)
         end
 
         subgraph ctx_r [ctx_r : rêve]
             subgraph g2 [g2]
-                v2(voler) -->|sujet| n2(chien)
+                v2(voler) -->|subj| n2(chien)
             end
         end
     end
 
     subgraph g3 [g3]
-        v3(aimer) -->|sujet| m2([$me])
+        v3(aimer) -->|subj| m2([$me])
     end
 
-    v3 -.->|objet coref| ctx_r
+    v3 -.->|obj coref| ctx_r
 ```
 
 #### 2.3.3. L'accumulation de propositions (`$acc`) : agrégation sans parenthèses
@@ -836,9 +843,10 @@ Pour coordonner ou opposer des **propositions entières** (*« Soit il pleut, so
   ```
   L'opérateur `<op>` est un **unique mot lexical ($\in L$)** précisant la loi d'agrégation (`xor`, `ou`, `et`, `suite`, `alternative`…).
 * **Exécution sur la Machine Virtuelle (pliage gauche-droite sans pile syntaxique) :**
-  1. À la lecture de `$acc <op>`, la Machine Virtuelle ouvre un nœud agrégat `agg1 (type=<op>)` dans un registre d'accumulation courant, analyse normalement la boîte suivante (`g1`, prédicative ou acte formulaire `$z`) et la rattache comme `membre #1`. L'accumulation ne modifie ni `$t`, ni `abo_actif`, ni les loci `$l1`–`$l3` (hors écriture explicite interne à une clause).
-  2. Si l'énoncé immédiatement suivant commence à nouveau par `$acc` avec le **même** `<op>`, la Machine Virtuelle rattache la boîte `g2` comme `membre #2` de `agg1`, et ainsi de suite (loi associative d'un monoïde).
+  1. À la lecture de `$acc <op>`, la Machine Virtuelle ouvre un nœud agrégat `agg1 (type=<op>)` dans un registre d'accumulation courant, analyse normalement la boîte suivante (`g1`, prédicative ou acte formulaire `$z`) et la rattache comme `mem #1`. L'accumulation ne modifie ni `$t`, ni `abo_actif`, ni les loci `$l1`–`$l3` (hors écriture explicite interne à une clause).
+  2. Si l'énoncé immédiatement suivant commence à nouveau par `$acc` avec le **même** `<op>`, la Machine Virtuelle rattache la boîte `g2` comme `mem #2` de `agg1`, et ainsi de suite (loi associative d'un monoïde).
   3. Dès qu'une phrase suivante ne commence pas par `$acc <op>` (ou change d'opérateur, ou rencontre soit `$cls`, soit la clôture `$e` d'un bloc englobant `$pre`/`$post`/`$ins`), le registre d'accumulation se referme automatiquement et livre le nœud `agg1`, **sans aucune particule de clôture globale**.
+  4. **Réparation par `$fix` (section 2.3.6) :** tant que l'accumulation est ouverte, `$fix` invalide rétroactivement **toute** la construction `$acc <op>` en cours (étiquette `slip @t_m`) et libère immédiatement l'accumulateur ainsi que son `<op>` associé, permettant de redémarrer une nouvelle chaîne `$acc <op>` (y compris juste après `$fix`). Une fois l'accumulation implicitement refermée par un énoncé ordinaire, `$fix` ne cible plus que ce nouvel énoncé.
 * **Usages linguistiques visés et économie cognitive :**
   * **Zéro emboîtement externe :** l'auditeur n'a pas à mémoriser qu'un bloc englobant reste ouvert pendant plusieurs phrases.
   * **Autonomie de chaque clause :** chaque proposition accumulée peut librement porter ses propres circonstants `$pre` / `$post`, ses modificateurs ou ses affectations de loci (`$l1`–`$l3`, `$esto`) sans générer d'empilement de clôtures `$ee`.
@@ -855,13 +863,13 @@ flowchart TD
     subgraph acc ["Accumulation @t4 - $acc xor (sans clôture globale)"]
         agg1(["agg1 : xor @t1"])
         subgraph g1 ["g1 @t2"]
-            v1(v1 pleuvoir @t1) -->|sujet @t1| ctx1([$ctx])
+            v1(v1 pleuvoir @t1) -->|subj @t1| ctx1([$ctx])
         end
         subgraph g2 ["g2 @t4"]
-            v2(v2 neiger @t3) -->|sujet @t3| ctx2([$ctx])
+            v2(v2 neiger @t3) -->|subj @t3| ctx2([$ctx])
         end
-        agg1 -->|"membre #1 @t2"| g1
-        agg1 -->|"membre #2 @t4"| g2
+        agg1 -->|"mem #1 @t2"| g1
+        agg1 -->|"mem #2 @t4"| g2
     end
 ```
 
@@ -869,7 +877,7 @@ flowchart TD
 Pour interroger un constituant précis d'un énoncé (*qui, quoi, quel, où, quand, pourquoi, comment, combien*) sans déplacer de mots ni encoder de catégories sémantiques dans la grammaire, le Nuudiri introduit le nœud inconnu *in situ* **`$wh`** (*wh-word*) et le bloc de réponse elliptique **`$ans`** (*answer*).
 
 * **1. Le nœud inconnu *in situ* (`$wh`) :**
-  * **Sémantique graphique :** chaque occurrence de `$wh` instancie sur le Tableau Noir un **nœud inconnu** (`?1`, `?2`…) à l'emplacement exact du rôle interrogé (`sujet`, `objet`, `tiers`, `verbe`, `qual`, ou argument d'un circonstant `$post temps $a $wh $e`).
+  * **Sémantique graphique :** chaque occurrence de `$wh` instancie sur le Tableau Noir un **nœud inconnu** (`?1`, `?2`…) à l'emplacement exact du rôle interrogé (sujet, objet, tiers, verbe, qualificatif ou argument d'un circonstant `$post temps $a $wh $e`).
   * **Comportement syntaxique :** `$wh` se comporte comme un lexème tête (à l'instar de `$me` ou `$l1`). Il s'emploie **nu** (*qui / quoi*) ou **restreint par qualification** (`$wh homme` = *quel homme*, `$wh pomme rouge` = *quelle pomme rouge*), et peut être épinglé dans un locus en fin de slot (`$wh $l1`).
   * **Marquage illocutoire facultatif (`$pre question`) :** pour la Machine Virtuelle, la seule présence de `$wh` suffit à ouvrir le nœud `?1`. L'ajout de **`$pre question`** (ou `$post question`, voir section 2.4.2) reste toutefois recommandé à l'oral lorsque `$wh` apparaît tard dans la phrase, et distingue une **question directe** d'une **interrogative indirecte** (voir section 3.1.d).
 
@@ -888,10 +896,10 @@ Pour interroger un constituant précis d'un énoncé (*qui, quoi, quel, où, qua
 
 | Type d'échange | Syntaxe Nuudiri | Mécanisme sur le Tableau Noir |
 | :--- | :--- | :--- |
-| **Question sur un actant** (*« Qui mange une pomme ? »*) | `$pre question $svo $wh $a manger $a pomme $e` | `?1` occupe l'extrémité de l'arc `sujet` (le préfixe `$pre question` est facultatif). |
+| **Question sur un actant** (*« Qui mange une pomme ? »*) | `$pre question $svo $wh $a manger $a pomme $e` | `?1` occupe l'extrémité de l'arc `subj` (le préfixe `$pre question` est facultatif). |
 | **Réponse elliptique simple** (*« Un grand homme. »*) | `$ans homme grand $e` | `n2(homme)` (← `grand`) trace l'arc `bind` vers `?1`. |
 | **Question sur un circonstant** (*« Quand pleut-il ? »*) | `$v pleuvoir $e $post temps $a $wh $e` | `?1` est l'argument du circonstant binaire `$post temps`. |
-| **Question multiple** (*« Qui mange quoi ? »*) | `$svo $wh $a manger $a $wh $e` | Instancie `?1` (`sujet`) puis `?2` (`objet`). |
+| **Question multiple** (*« Qui mange quoi ? »*) | `$svo $wh $a manger $a $wh $e` | Instancie `?1` (`subj`) puis `?2` (`obj`). |
 | **Réponse multiple partielle** (*« Pierre, mais je ne sais pas quoi. »*) | `$ans Pierre $a $wh $e` | `Pierre` lie `?1` ; `?2` demeure ouvert. |
 | **Réponse phrase complète** (*« Pierre mange une pomme. »*) | `$pre réponse $svo Pierre $a manger $a pomme $e` | `$pre réponse` marque la valeur illocutoire globale sans arc `bind` interne. |
 
@@ -914,12 +922,12 @@ flowchart TD
     op_q["op1 : question @t1"] -->|mod @t1| g1
 
     subgraph g1 ["g1 @t1 - Question partielle"]
-        v1(v1 manger @t1) -->|sujet @t1| wh1(["?1 : $wh @t1"])
-        v1 -->|objet @t1| n1(n1 pomme @t1)
+        v1(v1 manger @t1) -->|subj @t1| wh1(["?1 : $wh @t1"])
+        v1 -->|obj @t1| n1(n1 pomme @t1)
     end
 
     subgraph g2 ["g2 @t2 - Narration intermédiaire"]
-        v2(v2 réfléchir @t2) -->|sujet @t2| n3(n3 Pierre @t2)
+        v2(v2 réfléchir @t2) -->|subj @t2| n3(n3 Pierre @t2)
     end
 
     subgraph ans1 ["ans1 @t3 - Réponse elliptique"]
@@ -932,8 +940,8 @@ flowchart TD
     end
 
     n2 -.->|bind @t3| wh1
-    v3 -.->|sujet coref @t4| n2
-    v3 -.->|objet coref @t4| n1
+    v3 -.->|subj coref @t4| n2
+    v3 -.->|obj coref @t4| n1
 ```
 
 #### 2.3.5. Les actes formulaires et signaux pragmatiques compacts (`$z`)
@@ -1027,12 +1035,41 @@ flowchart TD
     end
 
     subgraph g2 ["g2 @t4 - Bloc principal ($sv)"]
-        v1(v1 freiner @t3) -->|sujet @t3| m1([$me])
+        v1(v1 freiner @t3) -->|subj @t3| m1([$me])
     end
 
     g1 -->|about @t1| ctx1
     g1 -->|cause @t4| g2
 ```
+
+#### 2.3.6. Auto-réparation pragmatique (`$fix`) et étiquette `slip`
+Conçue pour la parole spontanée, la particule **`$fix`** signale un **raté** ou un **lapsus** (*slip*). Fidèle au modèle en ajout seul du Tableau Noir, elle n'efface rien : elle appose l'étiquette pragmatique **`slip @t_m`** sur les éléments créés par l'unité annulée, qui demeure lisible par $E_{\text{sem}}$ et $E_{\text{corp}}$ sans être tenue pour solide par la Machine Virtuelle.
+
+* **Deux formes syntaxiques (sans clôture `$e`, sans chirurgie fine) :**
+  * **`$fix` (nu) :** marque `slip` l'unité de haut niveau **en cours de construction ou tout juste construite**. *(Micro-contrainte : juste après un `$fix` nu, un syntagme autonome qualifiant `$ctx` doit s'écrire `$x $ctx ... $e`.)*
+  * **`$fix $ctx <clé>` :** marque `slip` la boîte de contexte nommée `<clé>` (symétrique de `$lst $ctx <clé>`).
+* **Granularité atomique (« tout-ou-rien ») et interdiction de `$fix $fix` :**
+  * **Cibles de `$fix` nu :** `$abo` ; un **bloc de prédication complet** `$pre* + noyau ($v–$isvo ou $z) + $post*` (un `$fix` sur un `$pre` ou un `$post` — y compris binaire — invalide tout le bloc avec les `$pre`/`$post` déjà posés) ; un **`$ins` isolé** (sans invalider le contexte englobant) ; `$ans` ; une chaîne **`$acc <op>` complète** (invalidation rétroactive et libération immédiate de l'accumulateur et de `<op>`).
+  * **Cible de `$fix $ctx <clé>` :** si `<clé>` est encore ouvert, la boîte est marquée `slip`, **refermée immédiatement**, et le cadre parent `($me, $you, $ctx)` est restauré (pour ne pas rester piégé dans un `$opnmy` avorté). Si `<clé>` est déjà fermé, la dernière boîte `<clé>` active est marquée `slip`.
+  * **Un seul cran à la fois :** l'enchaînement direct **`$fix $fix`** est exclu (pas de pile d'annulation). En revanche, enchaîner des reprises successives (`P1 $fix P2 $fix P3`) reste permis.
+* **Absence de *rollback* silencieux (état `suspect`) :**
+
+| Élément touché par l'unité `slip` | Statut sur le Tableau Noir / VM | Conséquence pour la suite |
+| :--- | :--- | :--- |
+| **Nœuds, arcs et boîtes créés dedans** | `slip @t_m` (conservés) | Ignorés par `$lst` et `$lst $ctx`. |
+| **Nœuds anciens simplement lus** | Inchangés (valides) | Seul l'arc issu de l'unité annulée passe `slip @t_m`. |
+| **Locus écrit (`$l1`–`$l3`), `$t` ou `abo_actif`** | **`suspect`** | Erreur en lecture tant qu'il n'est pas réécrit explicitement. |
+| **Promesse `$new $l_i`** | Créée : `slip` ; résolue : rouverte / `suspect` | Évite de valider une cataphore sur un contenu annulé. |
+| **Pile `($oth, $prv)`** | Sommet **`suspect`** sur **création** uniquement (`auto-push` ou `$oth`) | Erreur en lecture du sommet ; jamais affecté par une simple lecture. Un `$oth` ultérieur empile en LIFO pur (pousse le sommet `suspect` en `$prv`). |
+
+> **Énoncé cible :** « Un homme mange un gâteau — oups, un homme mange une baguette. »
+
+```text
+$svo homme $a manger $a gâteau $e $fix
+$svo homme $a manger $a baguette $e
+```
+
+*(Ici `gâteau` avait été créé par auto-push : son sommet de pile passe `suspect`, `g1` et ses arcs sont marqués `slip @t2`, tandis que `homme` n'est pas affecté s'il existait déjà avant `g1` — ou passe `suspect` uniquement s'il a été créé dans `g1`.)*
 
 ---
 
@@ -1077,17 +1114,17 @@ En régime binaire, la nature de la relation est portée par un lexème ordinair
 ```mermaid
 flowchart TD
     subgraph g1 [g1 - $pre 1]
-        v1(être-enfant) -->|sujet| m1([$me])
+        v1(être-enfant) -->|subj| m1([$me])
     end
 
     subgraph g2 [g2 - $pre 2]
-        v2(habiter) -->|sujet| m2([$me])
-        v2 -->|objet| n1(campagne)
+        v2(habiter) -->|subj| m2([$me])
+        v2 -->|obj| n1(campagne)
     end
 
     subgraph g3 [g3 - Bloc principal]
-        v3(boire) -->|sujet| m3([$me])
-        v3 -->|objet| n2(lait)
+        v3(boire) -->|subj| m3([$me])
+        v3 -->|obj| n2(lait)
     end
 
     subgraph g4 [g4 - $post 1]
@@ -1096,8 +1133,8 @@ flowchart TD
     end
 
     subgraph g5 [g5 - $post 2]
-        v4(commencer) -->|sujet| m4([$me])
-        v4 -->|objet| n4(journée)
+        v4(commencer) -->|subj| m4([$me])
+        v4 -->|obj| n4(journée)
     end
 
     g1 -->|temps| g3
@@ -1124,7 +1161,7 @@ Alors que le `$e` final est **toujours obligatoire en régime binaire**, la form
 
 1. **Élision devant toute particule grammaticale ($\in P$) :**
    * Pour **`$pre <op> [$e]`**, le `$e` est **toujours élidable** devant le bloc principal ou devant un autre `$pre`, puisque ceux-ci débutent obligatoirement par une particule de $P$ (`$v`, `$svo`, `$z`, `$pre`…).
-   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule de $P$ (autre `$post`, nouvelle phrase `$svo`/`$z`/`$abo`/`$acc`/`$opn`/`$opnmy`, fermeture `$cls`, ou ancre `$t` / locus `$l1`–`$l3` ouvrant un syntagme autonome comme `$t fatigué` ou `$l1 fatigué`).
+   * Pour **`$post <op> [$e]`** et **`$ins <op> [$e]`**, le `$e` est **élidable** dès que l'instruction suivante commence par une particule de $P$ (autre `$post`, nouvelle phrase `$svo`/`$z`/`$abo`/`$acc`/`$opn`/`$opnmy`, fermeture `$cls`, réparation `$fix`, ou ancre `$t` / locus `$l1`–`$l3` ouvrant un syntagme autonome comme `$t fatigué` ou `$l1 fatigué`).
 2. **Élision en fin de tour de parole :** à la fin d'un énoncé isolé, le `$e` final d'un `$post` unaire peut être omis sans ambiguïté.
 3. **Maintien obligatoire de `$e` devant un lexème nu ($\in L$) :** après un `$post` ou `$ins` unaire, le `$e` reste **obligatoire** uniquement si l'énoncé suivant commence directement par un lexème ($\in L$), c'est-à-dire une chaîne de qualification autonome dont l'encadrement `$x ... $e` a été élidé (`homme petit`). À défaut, le locuteur peut rétablir `$x` sur le syntagme suivant (`$v pleuvoir $e $post probable très $e homme petit` ou `$v pleuvoir $e $post probable très $x homme petit $e`).
 4. **Contraction `$ee` :** lorsqu'une proposition terminée par un `$post` unaire explicite est enchâssée dans un bloc binaire, les deux clôtures consécutives se contractent en **`$ee`**.
@@ -1147,7 +1184,7 @@ flowchart TD
     op1["op1 : probable @t3"] -->|mod @t3| g1
 
     subgraph g1 ["g1 @t2 - $v pleuvoir non $esto $l1 $post probable $e"]
-        v1(v1 pleuvoir @t1) -->|sujet @t1| ctx([$ctx])
+        v1(v1 pleuvoir @t1) -->|subj @t1| ctx([$ctx])
         q1[q1 non @t1] -->|qual @t1| v1
     end
 ```
@@ -1180,16 +1217,16 @@ flowchart TD
         end
 
         subgraph g1 [g1]
-            v1(marcher) -->|sujet| m1([$me])
+            v1(marcher) -->|subj| m1([$me])
         end
 
         subgraph c2 [c2 - $ins 2]
-            v2(tomber) -->|sujet| n2(pluie)
+            v2(tomber) -->|subj| n2(pluie)
         end
 
         subgraph g2 [g2]
-            v3(voir) -->|sujet| m2([$me])
-            v3 -->|objet| n3(cerf)
+            v3(voir) -->|subj| m2([$me])
+            v3 -->|obj| n3(cerf)
         end
 
         subgraph c3 [c3 - $ins 3]
@@ -1223,7 +1260,7 @@ Le Nuudiri ne reproduit pas l'enchâssement de surface des complétives françai
 #### b) Ordre cataphorique : verbe d'abord (`$new $l1` → `$esto $l1`)
 > **Énoncé cible :** « Je pense à ceci : un chien vole. »
 
-* *À $t_1$ :* `$svo $me $a penser $a $new $l1 $e` → crée `g1 @t1` avec un arc `objet` en attente sur `$l1`.
+* *À $t_1$ :* `$svo $me $a penser $a $new $l1 $e` → crée `g1 @t1` avec un arc `obj` en attente sur `$l1`.
 * *À $t_2$ :* `$sv chien $a voler $esto $l1` → crée `g2 @t2` et résout la promesse `$l1` vers `g2`.
 
 *(**14 mots** au total.)*
@@ -1235,14 +1272,14 @@ flowchart TD
     end
 
     subgraph g1 [g1 @t1]
-        v1(penser @t1) -->|sujet| m1([$me])
+        v1(penser @t1) -->|subj| m1([$me])
     end
 
     subgraph g2 [g2 @t2]
-        v2(voler @t2) -->|sujet| n1(chien @t2)
+        v2(voler @t2) -->|subj| n1(chien @t2)
     end
 
-    v1 -.->|objet coref @t2| g2
+    v1 -.->|obj coref @t2| g2
 ```
 
 #### c) Complétive sujet et thématisation d'une proposition (`$abo` + `$l1`)
@@ -1301,15 +1338,15 @@ flowchart TD
     end
 
     subgraph g2 ["g2 @t2 : $svo Pierre $a cueillir $ate"]
-        v2(v2 cueillir @t2) -->|sujet @t2| n2(n2 Pierre @t2)
+        v2(v2 cueillir @t2) -->|subj @t2| n2(n2 Pierre @t2)
     end
 
     subgraph g3 ["g3 @t3 : $svo $me $a manger $ate"]
-        v3(v3 manger @t3) -->|sujet @t3| m1([$me])
+        v3(v3 manger @t3) -->|subj @t3| m1([$me])
     end
 
-    v2 -.->|"objet coref ($t) @t2"| n1
-    v3 -.->|"objet coref ($t) @t3"| n1
+    v2 -.->|"obj coref ($t) @t2"| n1
+    v3 -.->|"obj coref ($t) @t3"| n1
 ```
 
 ##### Variante à pivots multiples (double relative en cascade)
@@ -1363,7 +1400,7 @@ $sv $me $a rester $e $post lieu $a maison $e
 ```mermaid
 flowchart TD
     subgraph g1 ["g1 @t3 - Hypothèse ($pre condition)"]
-        v1(v1 pleuvoir @t1) -->|sujet @t1| ctx([$ctx])
+        v1(v1 pleuvoir @t1) -->|subj @t1| ctx([$ctx])
         subgraph g_t ["g_t @t2 - $post temps"]
             n1(n1 demain @t2)
         end
@@ -1371,7 +1408,7 @@ flowchart TD
     end
 
     subgraph g2 ["g2 @t4 - Conséquence"]
-        v2(v2 rester @t4) -->|sujet @t4| m1([$me])
+        v2(v2 rester @t4) -->|subj @t4| m1([$me])
     end
 
     subgraph g_l ["g_l @t5 - $post lieu"]
