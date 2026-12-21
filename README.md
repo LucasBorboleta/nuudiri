@@ -33,8 +33,8 @@ Bien qu'à terme le Nuudiri vise à être parlé et appris comme une langue natu
 ```mermaid
 flowchart TD
     subgraph g1 [g1 Prédication qualifiée ; horodatage effacé]
-        n1(n1 porter) -->|sujet| n2(n2 homme)
-        n1 -->|objet| n3(n3 chapeau)
+        n1(n1 porter) -->|subj| n2(n2 homme)
+        n1 -->|obj| n3(n3 chapeau)
 
         q1[q1 petit] -->|qual| n2
         q2[q2 grand] -->|qual| n3
