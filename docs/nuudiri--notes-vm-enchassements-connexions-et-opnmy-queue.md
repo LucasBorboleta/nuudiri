@@ -1,6 +1,6 @@
 # Nuudiri : enchâssements, connexions linéaires et `$opnmy` en position de queue
 
-> *Statut : Nouveau mémo autonome de conception — pose le cadre typologique des enchâssements, affine les principes directeurs du Nuudiri et consigne les règles d'`$opnmy` anonyme en position de queue. Complète `nuudiri--discours-rapporte-opn-opnmy.md` (conservé pour les citations différées/nommées) sans l'écraser.*
+> *Statut : Nouveau mémo autonome de conception — pose le cadre typologique des enchâssements, affine les principes directeurs du Nuudiri et consigne les règles d'`$opnmy` anonyme en position de queue. Complète `nuudiri--notes-vm-discours-rapporte.md` (conservé pour les citations différées/nommées) sans l'écraser.*
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
