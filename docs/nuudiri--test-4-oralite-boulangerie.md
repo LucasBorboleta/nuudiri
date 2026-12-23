@@ -1,6 +1,6 @@
 # Nuudiri : test de dialogue chez la boulangère (v3 — `$opnmy` en position de queue)
 
-> *Statut : Mémo autonome de test / v3 intégrant `$opnmy` anonyme en position de queue (héritage `S → me, I → you`) et `$cls` nu. Prend la suite de `nuudiri--test-dialogue-boulangerie-v2.md`.*
+> *Statut : Mémo autonome de test / v3 intégrant `$opnmy` anonyme en position de queue (héritage `S → me, I → you`) et `$cls` nu. Prend la suite de `nuudiri--test-3-oralite-boulangerie.md`.*
 
 > **Licence :** Nuudiri, une langue construite. Copyright (C) 2015-2026 [lucas.borboleta@free.fr](mailto:lucas.borboleta@free.fr) — Licence Creative Commons BY-NC-SA. ![](../pictures/CC-BY-NC-SA.png)
 
